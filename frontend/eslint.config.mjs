@@ -11,7 +11,11 @@ const codeRules = {
   "no-magic-numbers": "off",
   "@typescript-eslint/no-unused-vars": [
     "error",
-    { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" },
+    {
+      argsIgnorePattern: "^_",
+      varsIgnorePattern: "^_",
+      caughtErrorsIgnorePattern: "^_",
+    },
   ],
   "@typescript-eslint/no-magic-numbers": [
     "error",
@@ -76,8 +80,11 @@ export default defineConfig([
     plugins: { jsdoc },
     rules: {
       "no-unused-vars": "error",
-      "no-magic-numbers": ["error", { ignore: [-1, 0, 1, 2], ignoreArrayIndexes: true }],
-      "camelcase": "error",
+      "no-magic-numbers": [
+        "error",
+        { ignore: [-1, 0, 1, 2], ignoreArrayIndexes: true },
+      ],
+      camelcase: "error",
       "jsdoc/require-jsdoc": codeRules["jsdoc/require-jsdoc"],
       "jsdoc/require-description": "error",
     },
