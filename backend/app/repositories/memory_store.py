@@ -11,6 +11,8 @@ from app.schemas.common import TaskIntent
 from pydantic import BaseModel
 
 Clock = Callable[[], datetime]
+# The RAG parts see at most this many recent messages (plan.md section 4).
+MAX_HISTORY_MESSAGES = 20
 
 
 def utcNow() -> datetime:
@@ -85,3 +87,24 @@ class MemoryStore:
                 "This request ID was already used with different details.",
             )
         return result
+
+    @staticmethod
+    def remember(
+        state: SessionState, key: str, payload: dict, result: BaseModel
+    ) -> None:
+        """Save a finished answer so a retry with the same request ID gets it back."""
+        state.requests[key] = (payload, result)
+
+    @staticmethod
+    def addTurn(
+        state: SessionState,
+        user_message: ChatMessage,
+        assistant_message: ChatMessage,
+        intent: TaskIntent | None,
+    ) -> None:
+        """Add one exchange to the history, keep the newest messages, update the task."""
+        context = state.context
+        context.messages.extend([user_message, assistant_message])
+        context.messages = context.messages[-MAX_HISTORY_MESSAGES:]
+        if intent is not None:
+            context.active_intent = intent
