@@ -8,6 +8,7 @@ from app.config import Settings
 from app.repositories.dev_records import DEV_RECORDS
 from app.repositories.memory_store import MemoryStore
 from app.schemas.knowledge import KnowledgeRecord
+from app.services.chat_service import ChatService
 from app.services.rag.local_retriever import LocalRetriever
 from app.services.rag.mock_generator import MockGenerator
 from app.services.rag.rule_based_intent import RuleBasedIntentDetector
@@ -51,3 +52,9 @@ def getRetriever() -> LocalRetriever:
 def getGenerator() -> MockGenerator:
     """Return the answer generator."""
     return MockGenerator()
+
+
+@lru_cache
+def getChatService() -> ChatService:
+    """Return the chat service, wired to the shared store and RAG parts."""
+    return ChatService(getStore(), getDetector(), getRetriever(), getGenerator())
