@@ -1,0 +1,30 @@
+{"id": "development-01", "split": "development", "question": "How do I open a chequing account?", "active_task": null, "expected_status": "answered", "expected_record": "mock-chequing"}
+{"id": "development-02", "split": "development", "question": "Can I start a checking account online?", "active_task": null, "expected_status": "answered", "expected_record": "mock-chequing"}
+{"id": "development-03", "split": "development", "question": "How can I replace my damaged debit card?", "active_task": null, "expected_status": "answered", "expected_record": "mock-debit"}
+{"id": "development-04", "split": "development", "question": "Can I replace a debit card online?", "active_task": null, "expected_status": "answered", "expected_record": "mock-debit"}
+{"id": "development-05", "split": "development", "question": "Do I need a branch to open a TFSA?", "active_task": null, "expected_status": "answered", "expected_record": "mock-tfsa"}
+{"id": "development-06", "split": "development", "question": "How do I open a tax-free savings account?", "active_task": null, "expected_status": "answered", "expected_record": "mock-tfsa"}
+{"id": "development-07", "split": "development", "question": "How do I withdraw cash?", "active_task": null, "expected_status": "answered", "expected_record": "mock-cash"}
+{"id": "development-08", "split": "development", "question": "Where should I go for a cash withdrawal?", "active_task": null, "expected_status": "answered", "expected_record": "mock-cash"}
+{"id": "development-09", "split": "development", "question": "How can I check my balance?", "active_task": null, "expected_status": "answered", "expected_record": "mock-balance"}
+{"id": "development-10", "split": "development", "question": "Can I see how much money is in my account online?", "active_task": null, "expected_status": "answered", "expected_record": "mock-balance"}
+{"id": "development-11", "split": "development", "question": "I am locked out of online banking. Can you help?", "active_task": null, "expected_status": "answered", "expected_record": "mock-access"}
+{"id": "development-12", "split": "development", "question": "Where can I get sign-in help?", "active_task": null, "expected_status": "answered", "expected_record": "mock-access"}
+{"id": "development-13", "split": "development", "question": "I want a branch appointment.", "active_task": null, "expected_status": "answered", "expected_record": "mock-appointment"}
+{"id": "development-14", "split": "development", "question": "How do I arrange a meeting at a branch?", "active_task": null, "expected_status": "answered", "expected_record": "mock-appointment"}
+{"id": "development-15", "split": "development", "question": "What should I bring?", "active_task": "open_tfsa", "expected_status": "answered", "expected_record": "mock-tfsa"}
+{"id": "development-16", "split": "development", "question": "What documents do I need?", "active_task": "replace_debit", "expected_status": "answered", "expected_record": "mock-debit"}
+{"id": "development-17", "split": "development", "question": "Can I do that online?", "active_task": "open_chequing", "expected_status": "answered", "expected_record": "mock-chequing"}
+{"id": "development-18", "split": "development", "question": "Please book an appointment for that.", "active_task": "open_tfsa", "expected_status": "answered", "expected_record": "mock-tfsa"}
+{"id": "development-19", "split": "development", "question": "Now how do I check my balance?", "active_task": "open_tfsa", "expected_status": "answered", "expected_record": "mock-balance"}
+{"id": "development-20", "split": "development", "question": "I need help opening an everyday account.", "active_task": null, "expected_status": "answered", "expected_record": "mock-chequing"}
+{"id": "development-21", "split": "development", "question": "What is the TFSA contribution limit?", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-22", "split": "development", "question": "What fee does replacing a debit card cost?", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-23", "split": "development", "question": "Can you confirm my appointment?", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-24", "split": "development", "question": "What is the weather tomorrow?", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-25", "split": "development", "question": "I lost my bank card.", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-26", "split": "development", "question": "What interest rate do you offer?", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-27", "split": "development", "question": "Who won the football match yesterday?", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-28", "split": "development", "question": "What is the capital of Japan?", "active_task": null, "expected_status": "unsupported", "expected_record": null}
+{"id": "development-29", "split": "development", "question": "What should I bring?", "active_task": null, "expected_status": "clarification_needed", "expected_record": null}
+{"id": "development-30", "split": "development", "question": "Open a TFSA and replace my debit card.", "active_task": null, "expected_status": "clarification_needed", "expected_record": null}
