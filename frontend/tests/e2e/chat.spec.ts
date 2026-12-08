@@ -45,7 +45,7 @@ test("unsupported question is honest and empty input cannot be sent", async ({
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Send message" })).toBeDisabled();
   await page
-    .getByLabel("Your banking question")
+    .getByLabel("What would you like to do?", { exact: true })
     .fill("What is the exact current TFSA limit?");
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText(/This preview uses scripted examples/)).toBeVisible();
@@ -62,7 +62,11 @@ test("reset invalidates an in-flight reply and refresh clears messages", async (
   await page.getByRole("button", { name: /Open a chequing account/ }).click();
   await page.getByRole("button", { name: "New conversation" }).click();
   await expect(
-    page.getByRole("heading", { name: "Let’s make your next move easier." }),
+    page.getByRole("heading", {
+      name: "How can we help with your banking today?",
+      exact: true,
+      level: 1,
+    }),
   ).toBeVisible();
   await page.waitForTimeout(REPLY_SETTLE_DELAY_MS);
   await expect(page.getByRole("log")).toHaveCount(0);

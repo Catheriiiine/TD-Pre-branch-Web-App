@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #2d632f;
-  --color-primary-hover: #244f26;
-  --color-ink: #25352c;
-  --color-muted: #707c70;
-  --color-line: #e3e8df;
-  --color-surface: #f3f6ef;
+  --color-primary: #007a42;
+  --color-primary-hover: #005f34;
+  --color-ink: #152b21;
+  --color-muted: #41564b;
+  --color-line: #dce5df;
+  --color-surface: #e6f2eb;
+  --color-notice: #123b2a;
   --font-sans: Arial, Helvetica, sans-serif;
 }
 
 :root {
+  --color-input-line: #899c91;
   color-scheme: light;
 }
 * {
@@ -18,9 +20,9 @@
 }
 body {
   margin: 0;
-  background: #f8faf5;
+  background: #fff;
   color: var(--color-ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 button,
@@ -37,7 +39,7 @@ button:disabled {
   cursor: not-allowed;
 }
 ::selection {
-  background: #d9e9cf;
+  background: #d0ebda;
 }
 .eyebrow {
   font-size: 9px;
@@ -140,5 +142,34 @@ button:disabled {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  :where(a, button, input, select, summary, textarea):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+.welcome-content {
+  width: 100%;
+  max-width: 37rem;
+  margin-inline: auto;
+  padding: 1.625rem clamp(1.25rem, 6vw, 2rem) 1.5rem;
+}
+
+.welcome-input {
+  border-color: var(--color-input-line);
+}
+
+.welcome-input:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+@media (min-width: 40rem) {
+  .welcome-content {
+    padding-block-start: 2.25rem;
   }
 }
