@@ -1,13 +1,157 @@
 {
-  "dataset": "official-public-reference-draft",
-  "loader_active": false,
+  "dataset": "mock-banking-scenarios-v1",
+  "loader_active": true,
   "schema_version": "1",
-  "provenance": "official_public_source_reference",
-  "review_status": "source_review_required",
-  "disclaimer": "This is a draft public-source reference catalog. It is not loader input and must not be presented as approved TD policy.",
+  "provenance": "mock",
+  "review_status": "draft",
+  "disclaimer": "These records are fictional mock scenarios. They are not official TD policy and must not be presented as verified banking advice.",
   "records": [
     {
-      "id": "mock-chequing"
+      "id": "mock-chequing",
+      "title": "Open a chequing account",
+      "intent": "open_chequing",
+      "keywords": [
+        "chequing",
+        "checking",
+        "everyday account",
+        "open an account"
+      ],
+      "content": "In this fictional demo, explain that chequing accounts are used for everyday banking and direct the user to official TD account information. Do not provide current fees, eligibility decisions, or application promises.",
+      "recommended_channel": "online",
+      "alternative_channels": [
+        "branch"
+      ],
+      "appointment_purpose": "open_chequing",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-debit",
+      "title": "Replace a TD Access Card",
+      "intent": "replace_debit",
+      "keywords": [
+        "debit",
+        "damaged card",
+        "lost card",
+        "stolen card",
+        "TD Access Card",
+        "bank card"
+      ],
+      "content": "In this fictional demo, direct a damaged-card request to official card-replacement information. For a lost or stolen card, advise the user to use official TD security procedures immediately. Never collect a PIN or security code.",
+      "recommended_channel": "official_security_channel",
+      "alternative_channels": [
+        "branch",
+        "phone"
+      ],
+      "appointment_purpose": "replace_debit",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-tfsa",
+      "title": "Explore or open a TFSA",
+      "intent": "open_tfsa",
+      "keywords": [
+        "TFSA",
+        "tax-free savings",
+        "tax free savings account",
+        "open a TFSA"
+      ],
+      "content": "In this fictional demo, explain the general process for exploring a TFSA and direct the user to official TD and CRA information. Do not provide current contribution limits, tax advice, or personal eligibility decisions.",
+      "recommended_channel": "online",
+      "alternative_channels": [
+        "branch"
+      ],
+      "appointment_purpose": "open_tfsa",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-cash",
+      "title": "Withdraw cash from a TD account",
+      "intent": "withdraw_cash",
+      "keywords": [
+        "cash",
+        "withdraw",
+        "ATM",
+        "cash withdrawal"
+      ],
+      "content": "In this fictional demo, explain that physical cash may be obtained through an ATM or branch. Do not perform a withdrawal or state live limits, fees, balances, or availability.",
+      "recommended_channel": "atm",
+      "alternative_channels": [
+        "branch"
+      ],
+      "appointment_purpose": null,
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-balance",
+      "title": "Check a TD account balance",
+      "intent": "check_balance",
+      "keywords": [
+        "balance",
+        "account balance",
+        "funds",
+        "money in account"
+      ],
+      "content": "In this fictional demo, direct the user to TD EasyWeb or the TD app for live balance information. Never collect credentials or pretend to retrieve a real balance.",
+      "recommended_channel": "online",
+      "alternative_channels": [
+        "phone",
+        "atm"
+      ],
+      "appointment_purpose": null,
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-access",
+      "title": "Get help signing in to TD online banking",
+      "intent": "online_access",
+      "keywords": [
+        "login",
+        "sign in",
+        "password",
+        "username",
+        "locked out",
+        "EasyWeb"
+      ],
+      "content": "In this fictional demo, direct the user to official TD sign-in and recovery resources. Do not collect or process passwords, PINs, security codes, or account credentials.",
+      "recommended_channel": "phone",
+      "alternative_channels": [
+        "official_online_support"
+      ],
+      "appointment_purpose": null,
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-appointment",
+      "title": "Book a TD branch appointment",
+      "intent": "general_appointment",
+      "keywords": [
+        "appointment",
+        "meeting",
+        "branch",
+        "book an appointment"
+      ],
+      "content": "In this fictional demo, explain that appointment requests must be made through official TD booking channels. Do not reserve a real slot or claim confirmation.",
+      "recommended_channel": "branch",
+      "alternative_channels": [
+        "phone",
+        "official_online_booking"
+      ],
+      "appointment_purpose": "general_appointment",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
     }
   ]
 }
