@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "statuses": [
+    {
+      "status": "answered",
+      "description": "The demo answered the request or returned guidance and optionally selected a knowledge record.",
+      "allows_record": true
+    },
+    {
+      "status": "unsupported",
+      "description": "The demo cannot verify, perform, or answer the live request.",
+      "allows_record": false
+    },
+    {
+      "status": "clarification_needed",
+      "description": "The request is ambiguous or combines multiple intents.",
+      "allows_record": false
+    },
+    {
+      "status": "answered_with_security_guidance",
+      "description": "The demo returned task guidance together with urgent security guidance.",
+      "allows_record": true
+    },
+    {
+      "status": "refuse_sensitive_information",
+      "description": "The demo refused passwords, PINs, security codes, or account credentials.",
+      "allows_record": false
+    }
+  ]
+}
