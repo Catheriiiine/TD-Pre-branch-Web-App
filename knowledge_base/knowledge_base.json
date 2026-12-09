@@ -3,19 +3,31 @@
     "id": "mock-chequing",
     "title": "Open a chequing account",
     "intent": "open_chequing",
-    "keywords": ["chequing", "checking", "everyday account", "open account", "bank account", "daily banking"],
-    "content": "This mock record explains that a chequing account application may start online or through a branch. This is not an approved TD procedure.",
+    "keywords": [
+      "chequing",
+      "checking",
+      "account",
+      "open",
+      "everyday",
+      "daily",
+      "banking",
+      "cheque",
+      "deposit"
+    ],
+    "content": "A fictional chequing account may be opened online or discussed at a branch. This mock record is not an approved TD procedure and does not confirm eligibility, account features, fees, or required documents.",
     "recommended_channel": "online",
-    "alternative_channels": ["branch"],
+    "alternative_channels": [
+      "branch"
+    ],
     "steps": [
-      "Compare the fictional account options.",
+      "Compare fictional account options.",
       "Review the mock identity-document checklist.",
-      "Use a real TD account-opening service separately if applying."
+      "Use a real bank's verified account-opening process separately if applying."
     ],
     "preparation_checklist": [
       "Questions about account features",
       "A list of everyday banking needs",
-      "A sample photo-identification checklist"
+      "A sample photo-identification document"
     ],
     "appointment_purpose": "open_chequing",
     "provenance": "mock"
@@ -24,14 +36,26 @@
     "id": "mock-debit",
     "title": "Replace a debit card",
     "intent": "replace_debit",
-    "keywords": ["debit", "bank card", "TD Access Card", "card replacement", "damaged card", "lost card", "stolen card"],
-    "content": "This mock record covers damaged-card replacement only. Lost or stolen cards are outside this fictional procedure.",
+    "keywords": [
+      "debit",
+      "card",
+      "replace",
+      "replacement",
+      "damaged",
+      "lost",
+      "stolen",
+      "access",
+      "pin"
+    ],
+    "content": "A fictional damaged-card replacement may be discussed through a branch. Lost or stolen cards require an immediate real-bank security process. This record does not replace a card, quote delivery times, or verify identity.",
     "recommended_channel": "branch",
-    "alternative_channels": ["phone"],
+    "alternative_channels": [
+      "phone"
+    ],
     "steps": [
-      "Review the mock replacement checklist.",
-      "Book a fictional branch appointment.",
-      "Confirm the card-replacement simulation."
+      "For a lost or stolen card, use the real bank's official security process immediately.",
+      "For a damaged card, review the mock replacement checklist.",
+      "Choose a fictional branch appointment only for a simulated discussion."
     ],
     "preparation_checklist": [
       "The existing or damaged card if available",
@@ -45,14 +69,27 @@
     "id": "mock-tfsa",
     "title": "Explore a TFSA",
     "intent": "open_tfsa",
-    "keywords": ["TFSA", "tax-free savings", "tax free savings account", "registered savings", "open TFSA"],
-    "content": "This mock record demonstrates a TFSA discussion through a branch appointment. It provides no tax, eligibility, contribution-limit, or investment advice.",
+    "keywords": [
+      "tfsa",
+      "tax",
+      "free",
+      "savings",
+      "registered",
+      "contribution",
+      "limit",
+      "open",
+      "invest"
+    ],
+    "content": "A fictional TFSA may be discussed at a branch. This mock record does not provide tax advice, investment advice, eligibility decisions, contribution-limit information, or real account-opening instructions.",
     "recommended_channel": "branch",
-    "alternative_channels": ["online"],
+    "alternative_channels": [
+      "online"
+    ],
     "steps": [
       "Prepare savings goals and questions.",
       "Review the mock preparation checklist.",
-      "Choose a fictional branch appointment."
+      "Choose a fictional branch appointment.",
+      "Use an official tax or banking source for current contribution limits."
     ],
     "preparation_checklist": [
       "Savings goals",
@@ -66,19 +103,31 @@
     "id": "mock-cash",
     "title": "Withdraw cash",
     "intent": "withdraw_cash",
-    "keywords": ["cash", "withdraw", "withdrawal", "ATM", "bank machine", "take out money"],
-    "content": "This mock record routes cash withdrawal to an ATM. It does not quote limits, fees, account restrictions, or process a real transaction.",
+    "keywords": [
+      "cash",
+      "withdraw",
+      "withdrawal",
+      "atm",
+      "money",
+      "machine",
+      "take",
+      "out"
+    ],
+    "content": "A fictional cash withdrawal route uses an ATM. This record does not process a withdrawal and does not confirm ATM availability, account eligibility, withdrawal limits, fees, or balances.",
     "recommended_channel": "atm",
-    "alternative_channels": ["branch"],
+    "alternative_channels": [
+      "branch"
+    ],
     "steps": [
-      "Find an appropriate ATM using a bank's verified location service.",
+      "Find an ATM using a real bank's verified location service.",
       "Follow the ATM instructions.",
-      "Review any fees and limits shown before continuing."
+      "Review any displayed fees and limits before continuing.",
+      "Do not enter a real withdrawal amount into this prototype."
     ],
     "preparation_checklist": [
-      "A TD Access Card for a real withdrawal",
+      "A bank card for a real withdrawal",
       "The intended withdrawal amount",
-      "Confirmation that ATM limits and fees are acceptable"
+      "Confirmation that the displayed limits and fees are acceptable"
     ],
     "appointment_purpose": null,
     "provenance": "mock"
@@ -87,14 +136,28 @@
     "id": "mock-balance",
     "title": "Check an account balance",
     "intent": "check_balance",
-    "keywords": ["balance", "account balance", "available funds", "how much money", "funds", "account summary"],
-    "content": "This mock record routes balance checking to online banking. The prototype cannot retrieve or display a real account balance.",
+    "keywords": [
+      "balance",
+      "account",
+      "funds",
+      "money",
+      "available",
+      "summary",
+      "checking",
+      "how",
+      "much"
+    ],
+    "content": "A fictional balance check is routed to online banking or another real bank channel. This prototype cannot retrieve or display a real account balance.",
     "recommended_channel": "online",
-    "alternative_channels": ["phone", "atm"],
+    "alternative_channels": [
+      "phone",
+      "atm"
+    ],
     "steps": [
-      "Open the bank's verified app or website.",
+      "Open the real bank's verified app or website.",
       "Sign in through the official service.",
-      "Open the account summary."
+      "Open the account summary.",
+      "Do not enter credentials into this prototype."
     ],
     "preparation_checklist": [
       "Access to the official banking app or website",
@@ -107,19 +170,36 @@
     "id": "mock-access",
     "title": "Get online-banking sign-in help",
     "intent": "online_access",
-    "keywords": ["login", "log in", "sign in", "password", "username", "locked out", "forgot password", "EasyWeb", "online banking access"],
-    "content": "This mock record routes online-banking sign-in help to phone support. It cannot reset passwords, verify identity, or process real account access.",
+    "keywords": [
+      "login",
+      "password",
+      "signin",
+      "sign",
+      "locked",
+      "forgot",
+      "username",
+      "access",
+      "easyweb",
+      "online",
+      "banking",
+      "reset",
+      "code"
+    ],
+    "content": "A fictional online-access problem is routed to an official support channel. This record cannot reset a password, verify identity, unlock an account, or collect passwords, PINs, security codes, or account credentials.",
     "recommended_channel": "phone",
-    "alternative_channels": ["online"],
+    "alternative_channels": [
+      "online"
+    ],
     "steps": [
-      "Locate TD support through a verified official source.",
+      "Locate support through a verified official bank source.",
       "Describe the sign-in issue without disclosing credentials.",
-      "Follow the support process provided by the bank."
+      "Follow the bank's official verification process.",
+      "For suspected fraud or account compromise, use the bank's official urgent fraud channel."
     ],
     "preparation_checklist": [
       "A non-sensitive description of the sign-in issue",
       "The non-sensitive error message",
-      "No passwords, PINs, or security codes"
+      "No passwords, PINs, security codes, or account credentials"
     ],
     "appointment_purpose": null,
     "provenance": "mock"
@@ -128,14 +208,27 @@
     "id": "mock-appointment",
     "title": "Book a branch appointment",
     "intent": "general_appointment",
-    "keywords": ["appointment", "book appointment", "branch meeting", "branch visit", "meeting", "schedule"],
-    "content": "This mock record demonstrates a fictional branch appointment. It does not reserve a real appointment or contact a bank.",
+    "keywords": [
+      "appointment",
+      "book",
+      "booking",
+      "branch",
+      "meeting",
+      "schedule",
+      "visit",
+      "availability",
+      "time"
+    ],
+    "content": "This fictional appointment record demonstrates branch scheduling only. It does not reserve a real appointment, contact a bank, confirm availability, or collect personal information.",
     "recommended_channel": "branch",
-    "alternative_channels": ["phone"],
+    "alternative_channels": [
+      "phone"
+    ],
     "steps": [
       "Choose an appointment purpose.",
-      "Select a fictional branch and available time.",
-      "Review the simulated confirmation."
+      "Select a fictional branch and time.",
+      "Review the simulated confirmation.",
+      "Use a real bank's official scheduling process for an actual appointment."
     ],
     "preparation_checklist": [
       "The discussion topic",
