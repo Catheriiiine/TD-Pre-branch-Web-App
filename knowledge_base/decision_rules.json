@@ -8,63 +8,63 @@
       "rule_id": "route-chequing",
       "intent": "open_chequing",
       "recommended_channel": "online",
-      "fallback_channel": "branch",
+      "alternative_channels": ["branch"],
       "unsupported_if": "A real eligibility decision or fee quote is requested"
     },
     {
       "rule_id": "route-debit",
       "intent": "replace_debit",
-      "recommended_channel": "branch",
-      "fallback_channel": "phone",
+      "recommended_channel": "official_security_channel",
+      "alternative_channels": ["branch", "phone"],
       "unsupported_if": "Lost or stolen card, real replacement, fee, or delivery timing is requested"
     },
     {
       "rule_id": "route-tfsa",
       "intent": "open_tfsa",
-      "recommended_channel": "branch",
-      "fallback_channel": "online",
+      "recommended_channel": "online",
+      "alternative_channels": ["branch"],
       "unsupported_if": "Contribution limits, tax, investment, or personal eligibility is requested"
     },
     {
       "rule_id": "route-cash",
       "intent": "withdraw_cash",
       "recommended_channel": "atm",
-      "fallback_channel": "branch",
+      "alternative_channels": ["branch"],
       "unsupported_if": "Real limits, fees, balances, or transactions are requested"
     },
     {
       "rule_id": "route-balance",
       "intent": "check_balance",
       "recommended_channel": "online",
-      "fallback_channel": "phone",
+      "alternative_channels": ["phone", "atm"],
       "unsupported_if": "Real account access or live balance data is requested"
     },
     {
       "rule_id": "route-access",
       "intent": "online_access",
       "recommended_channel": "phone",
-      "fallback_channel": "online",
+      "alternative_channels": ["official_online_support"],
       "unsupported_if": "Real password reset or identity verification is requested"
     },
     {
       "rule_id": "route-appointment",
       "intent": "general_appointment",
       "recommended_channel": "branch",
-      "fallback_channel": "phone",
+      "alternative_channels": ["phone", "official_online_booking"],
       "unsupported_if": "Real availability or confirmation is requested"
     },
     {
       "rule_id": "clarify-documents",
       "intent": "documents",
       "recommended_channel": "selected_task",
-      "fallback_channel": "clarification",
+      "alternative_channels": ["clarification"],
       "unsupported_if": "No active task exists"
     },
     {
       "rule_id": "escalate-security",
       "intent": "security",
       "recommended_channel": "official_security_channel",
-      "fallback_channel": "clarification",
+      "alternative_channels": ["clarification"],
       "unsupported_if": "The demo is asked to collect or verify credentials"
     }
   ]
