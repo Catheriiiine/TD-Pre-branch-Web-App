@@ -1,79 +1,292 @@
 [
   {
-    "id": "mock-chequing", "title": "Open a sample chequing account",
-    "task": "open_chequing", "keywords": ["chequing", "checking", "everyday account"],
-    "content": "In this fictional procedure, start a chequing account application in the online banking demo.",
+    "id": "mock-chequing",
+    "title": "Open a chequing account",
+    "task": "open_chequing",
+    "keywords": ["chequing", "checking", "everyday account", "open an account"],
+    "content": "Use TD's official chequing account page to compare current account options and choose an online or branch application route. Follow the selected product's application instructions. This record does not confirm eligibility or required documents.",
+    "recommended_channel": "online_or_branch",
+    "applicable_channels": ["online", "branch"],
+    "channel_reason": "The public product page provides account information and links to online and in-branch options. Confirm the available route on the selected account's page.",
+    "steps": [
+      "Review TD's chequing account page and select the account you want to explore.",
+      "Use the selected account's current Get started or branch option and follow its instructions.",
+      "Check the official application for current identity, eligibility, and document requirements before applying."
+    ],
+    "preparation_checklist": [
+      "Your questions about account features and fees",
+      "Information requested by the official application; do not send personal or account information in this demo",
+      "For a branch visit, confirm identification and document requirements with TD before you go"
+    ],
+    "eligibility_limitations_exceptions": [
+      "Eligibility and document requirements depend on the selected account and applicant; verify them in the current TD application.",
+      "Fees, features, and availability can change. This record does not quote current amounts or provide eligibility decisions."
+    ],
+    "appointment_purpose": "open_chequing",
+    "provenance": "official_public_source_reference",
+    "version": "2",
+    "review_status": "source_review_required",
+    "source_reference": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts",
+    "customer_facing_source": {
+      "title": "Chequing Account | Open an Account Online | TD Canada Trust",
+      "url": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts",
+      "citation_label": "TD Canada Trust — Chequing accounts",
+      "publisher": "TD Canada Trust",
+      "content_owner": null,
+      "page_last_updated": null,
+      "effective_date": null
+    },
+    "source_owner": "TD Canada Trust (publisher; page-level content owner not disclosed)",
+    "last_reviewed_at": "2026-12-09",
+    "review_notes": "Public page identified; no visible page owner or last-updated/effective date was reported. Internal approval has not been established. Recheck page and application instructions before customer-facing use."
+  },
+  {
+    "id": "mock-debit",
+    "title": "Replace a TD Access Card",
+    "task": "replace_debit",
+    "keywords": ["debit", "damaged card", "lost card", "stolen card", "TD Access Card", "bank card"],
+    "content": "Use TD's Access Card page for the current card-replacement options. If the card is lost or stolen, follow TD's official lost-or-stolen-card instructions promptly. Do not treat this guide as confirmation that a specific channel or replacement timeline applies to every case.",
+    "recommended_channel": "official_td_access_card_instructions",
+    "applicable_channels": ["online", "phone", "branch"],
+    "channel_reason": "The official Access Card page describes current service options. Check that page for the applicable route for a lost, stolen, or damaged card; this record does not assert a universal replacement channel.",
+    "steps": [
+      "Open TD's official Access Card page and follow the instructions for your card issue.",
+      "For a lost or stolen card, use TD's linked security instructions rather than waiting for a routine appointment.",
+      "Before visiting a branch or calling, confirm the current identification requirements and contact details on TD's official site."
+    ],
+    "preparation_checklist": [
+      "Your card issue (lost, stolen, or damaged)",
+      "A government-issued identification document if TD's current instructions request it; verify accepted documents first",
+      "Do not share your PIN, password, or one-time security code in this demo"
+    ],
+    "eligibility_limitations_exceptions": [
+      "Replacement steps may differ for lost, stolen, damaged, or compromised cards.",
+      "Do not rely on this record for replacement fees, delivery timing, or whether a particular channel can complete the request. Confirm on TD's page."
+    ],
+    "appointment_purpose": "replace_debit",
+    "provenance": "official_public_source_reference",
+    "version": "2",
+    "review_status": "source_review_required",
+    "source_reference": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/access-card",
+    "customer_facing_source": {
+      "title": "TD Access Card – Debit Cards | TD Canada Trust",
+      "url": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/access-card",
+      "citation_label": "TD Canada Trust — TD Access Card",
+      "publisher": "TD Canada Trust",
+      "content_owner": null,
+      "page_last_updated": null,
+      "effective_date": null
+    },
+    "source_owner": "TD Canada Trust (publisher; page-level content owner not disclosed)",
+    "last_reviewed_at": "2026-12-09",
+    "review_notes": "Public product page identified; page-level owner and last-updated/effective date were not disclosed. Verify lost/stolen procedures and requirements directly on the live page. Internal approval has not been established."
+  },
+  {
+    "id": "mock-tfsa",
+    "title": "Explore or open a TFSA",
+    "task": "open_tfsa",
+    "keywords": ["TFSA", "tax-free savings", "tax free savings account", "open a TFSA"],
+    "content": "Use TD's TFSA page to review the product and current online or appointment options. Check current eligibility and contribution rules with the Canada Revenue Agency and TD before making a decision. This guide is not tax, investment, or financial advice.",
+    "recommended_channel": "online_or_branch",
+    "applicable_channels": ["online", "branch"],
+    "channel_reason": "The public product page provides TFSA information and online/appointment routes. Choose the current option shown by TD; a branch visit is not stated here as a requirement.",
+    "steps": [
+      "Read TD's current TFSA product page and select the online or appointment option that suits your questions.",
+      "Review current TFSA eligibility and contribution information from the CRA and TD before applying or contributing.",
+      "Use the official application or appointment instructions for any required information and documents."
+    ],
+    "preparation_checklist": [
+      "Your savings goals and questions about account features",
+      "Questions about eligibility, contribution room, withdrawals, and investments for TD or a qualified tax professional",
+      "For an appointment, confirm identification and document requirements with TD in advance"
+    ],
+    "eligibility_limitations_exceptions": [
+      "Eligibility, contribution room, and tax treatment depend on personal circumstances and current rules; consult the CRA and TD.",
+      "Do not use this record for current contribution limits, investment recommendations, or tax advice.",
+      "The channel and application steps can change; follow the live TD page."
+    ],
+    "appointment_purpose": "open_tfsa",
+    "provenance": "official_public_source_reference",
+    "version": "2",
+    "review_status": "source_review_required",
+    "source_reference": "https://www.td.com/ca/en/personal-banking/products/savings-accounts/tax-free-savings-account",
+    "customer_facing_source": {
+      "title": "Tax-Free Savings Account (TFSA) | TD Canada Trust",
+      "url": "https://www.td.com/ca/en/personal-banking/products/savings-accounts/tax-free-savings-account",
+      "citation_label": "TD Canada Trust — Tax-Free Savings Account (TFSA)",
+      "publisher": "TD Canada Trust",
+      "content_owner": null,
+      "page_last_updated": null,
+      "effective_date": null
+    },
+    "source_owner": "TD Canada Trust (publisher; page-level content owner not disclosed)",
+    "last_reviewed_at": "2026-12-09",
+    "review_notes": "Public product page identified; no visible page owner or last-updated/effective date was reported. Internal approval has not been established. Verify eligibility and contribution rules with current CRA/TD sources."
+  },
+  {
+    "id": "mock-cash",
+    "title": "Withdraw cash from a TD account",
+    "task": "withdraw_cash",
+    "keywords": ["cash", "withdraw", "ATM", "cash withdrawal"],
+    "content": "Consult TD's withdrawal instructions for the current options. The official FAQ describes ATM and branch withdrawals and online/app transfers to another account; an account transfer is not the same as receiving cash. Confirm applicable fees, limits, and account restrictions before proceeding.",
+    "recommended_channel": "atm_or_branch",
+    "applicable_channels": ["atm", "branch", "online"],
+    "channel_reason": "Use an ATM or branch when you need physical cash. Online or mobile banking may support a transfer to another account, which does not itself dispense cash.",
+    "steps": [
+      "Open TD's withdrawal FAQ and choose the option that matches your need: physical cash or a transfer.",
+      "For a cash withdrawal, follow the current ATM or branch instructions and any on-screen prompts.",
+      "Review any fees, transaction limits, account restrictions, and displayed confirmation before proceeding."
+    ],
+    "preparation_checklist": [
+      "Your TD Access Card and PIN if required by the selected ATM or branch service; never share the PIN",
+      "The amount you intend to withdraw (do not enter it into this demo)",
+      "Check the current account balance, daily limits, fees, and service availability through TD"
+    ],
+    "eligibility_limitations_exceptions": [
+      "Access, fees, limits, and required credentials can vary by account, channel, and transaction.",
+      "Transfers move funds between accounts and may not provide immediate physical cash.",
+      "This guide does not initiate a withdrawal or transfer."
+    ],
+    "appointment_purpose": null,
+    "provenance": "official_public_source_reference",
+    "version": "2",
+    "review_status": "source_review_required",
+    "source_reference": "https://td.intelliresponse.com/index.jsp?requestType=normalRequest&source=3&id=3135&question=How+do+I+withdraw+funds+from+my+TD+account",
+    "customer_facing_source": {
+      "title": "How to withdraw funds from your TD account (FAQ page)",
+      "url": "https://td.intelliresponse.com/index.jsp?requestType=normalRequest&source=3&id=3135&question=How+do+I+withdraw+funds+from+my+TD+account",
+      "citation_label": "TD Canada Trust — How to withdraw funds from your TD account",
+      "publisher": "TD Canada Trust",
+      "content_owner": null,
+      "page_last_updated": null,
+      "effective_date": null
+    },
+    "source_owner": "TD Canada Trust (publisher; page-level content owner not disclosed)",
+    "last_reviewed_at": "2026-12-09",
+    "review_notes": "Official FAQ URL identified; no visible page owner or last-updated/effective date was reported. Confirm live instructions, restrictions, and fees before customer-facing use. Internal approval has not been established."
+  },
+  {
+    "id": "mock-balance",
+    "title": "Check a TD account balance",
+    "task": "check_balance",
+    "keywords": ["balance", "account balance", "funds", "money in account"],
+    "content": "Use TD EasyWeb or the TD app to view account information after signing in through TD's official service. TD also describes phone and ATM options. This prototype cannot access or display a real account balance.",
     "recommended_channel": "online",
-    "channel_reason": "The sample account-opening flow can start online. A simulated branch appointment is an alternative if you want help.",
-    "steps": ["Open the demo account application.", "Review the sample account information.", "Complete the simulated identity-review step without entering real personal data."],
-    "preparation_checklist": ["Review the sample identity-document checklist.", "Prepare questions about your everyday banking needs."],
-    "appointment_purpose": "open_chequing", "provenance": "mock", "version": "1",
-    "review_status": "sample_reviewed", "source_reference": "mock://banking/chequing"
+    "applicable_channels": ["online", "mobile_app", "phone", "atm"],
+    "channel_reason": "The TD balance FAQ lists online and app access and mentions phone and ATM alternatives. Confirm the options currently available for your account on TD's page.",
+    "steps": [
+      "Open the TD app or EasyWeb using a verified TD link, or review the official FAQ for other available channels.",
+      "Sign in only on TD's official service; never enter credentials in this demo or follow links from an unverified message.",
+      "Open the account view and check the balance information shown by TD."
+    ],
+    "preparation_checklist": [
+      "Access to a TD account and the official TD app or EasyWeb",
+      "Your usual sign-in method; do not share passwords, PINs, or security codes"
+    ],
+    "eligibility_limitations_exceptions": [
+      "Available balance details and access can depend on the account and channel.",
+      "This prototype has no connection to TD and cannot verify identity or retrieve balances."
+    ],
+    "appointment_purpose": null,
+    "provenance": "official_public_source_reference",
+    "version": "2",
+    "review_status": "source_review_required",
+    "source_reference": "https://td.intelliresponse.com/index.jsp?requestType=normalRequest&source=3&id=1366&question=How+do+I+view+my+account+balance",
+    "customer_facing_source": {
+      "title": "How do I view my account balance? – TD Canada Trust FAQ",
+      "url": "https://td.intelliresponse.com/index.jsp?requestType=normalRequest&source=3&id=1366&question=How+do+I+view+my+account+balance",
+      "citation_label": "TD Canada Trust — How do I view my account balance?",
+      "publisher": "TD Canada Trust",
+      "content_owner": null,
+      "page_last_updated": null,
+      "effective_date": null
+    },
+    "source_owner": "TD Canada Trust (publisher; page-level content owner not disclosed)",
+    "last_reviewed_at": "2026-12-09",
+    "review_notes": "Official FAQ URL identified; no visible page owner or last-updated/effective date was reported. Verify the current channel details on the live FAQ. Internal approval has not been established."
   },
   {
-    "id": "mock-debit", "title": "Replace a damaged sample debit card",
-    "task": "replace_debit", "keywords": ["debit", "damaged card", "bank card"],
-    "content": "This fictional procedure covers replacement of a damaged debit card at a simulated branch. Lost or stolen cards are outside this sample procedure.",
-    "recommended_channel": "branch",
-    "channel_reason": "The sample branch procedure includes an identity check and card replacement. It does not offer online replacement.",
-    "steps": ["Request a simulated card-replacement appointment.", "Review the sample identity checklist before the visit.", "Ask the fictional branch representative to replace the damaged card."],
-    "preparation_checklist": ["Bring the damaged sample card if available.", "Review the sample identity-document checklist."],
-    "appointment_purpose": "replace_debit", "provenance": "mock", "version": "1",
-    "review_status": "sample_reviewed", "source_reference": "mock://banking/debit"
+    "id": "mock-access",
+    "title": "Get help signing in to TD online banking",
+    "task": "online_access",
+    "keywords": ["login", "sign in", "password", "username", "locked out", "EasyWeb"],
+    "content": "Use the EasyWeb sign-in page's Login Help or account-recovery options, or consult TD's official online-banking support page. Contact TD only using contact details on its verified website. Never share a password, PIN, or one-time security code in this demo or with an unsolicited caller.",
+    "recommended_channel": "online_support",
+    "applicable_channels": ["online", "phone"],
+    "channel_reason": "The EasyWeb page offers sign-in help and recovery links. Use official TD support if self-service does not resolve the issue; verify contact details on TD's site rather than relying on this record for a phone number.",
+    "steps": [
+      "Go directly to TD EasyWeb using the official URL and select the relevant Login Help or recovery option.",
+      "Follow TD's current verification and recovery steps. Do not give credentials or security codes to anyone who contacts you unexpectedly.",
+      "If you still need help, find TD's current support contact through its official website."
+    ],
+    "preparation_checklist": [
+      "A description of the sign-in problem and any non-sensitive error message",
+      "Access to the email address or phone number associated with your profile, if TD's official recovery process requests it",
+      "Do not send account numbers, passwords, PINs, or security codes through this demo"
+    ],
+    "eligibility_limitations_exceptions": [
+      "Recovery steps may differ by username, password, verification method, and account status.",
+      "This record cannot unlock an account, reset a password, verify identity, or provide support contact details.",
+      "For suspected fraud or a compromised credential, use TD's current security instructions immediately."
+    ],
+    "appointment_purpose": null,
+    "provenance": "official_public_source_reference",
+    "version": "2",
+    "review_status": "source_review_required",
+    "source_reference": "https://easyweb.td.com/",
+    "customer_facing_source": {
+      "title": "EasyWeb Login – TD Canada Trust",
+      "url": "https://easyweb.td.com/",
+      "citation_label": "TD Canada Trust — EasyWeb sign-in and Login Help",
+      "publisher": "TD Canada Trust",
+      "content_owner": null,
+      "page_last_updated": null,
+      "effective_date": null
+    },
+    "source_owner": "TD Canada Trust (publisher; page-level content owner not disclosed)",
+    "last_reviewed_at": "2026-12-09",
+    "review_notes": "EasyWeb page identified; no visible page owner or last-updated/effective date was reported. Verify recovery links and support contacts on the live site. Internal approval has not been established."
   },
   {
-    "id": "mock-tfsa", "title": "Open a sample TFSA",
-    "task": "open_tfsa", "keywords": ["tfsa", "tax-free savings", "opening"],
-    "content": "This fictional TFSA-opening procedure starts with a simulated branch appointment. It does not provide tax, contribution-limit, eligibility or investment advice.",
-    "recommended_channel": "branch",
-    "channel_reason": "The mock TFSA scenario uses a branch appointment to discuss the sample account-opening steps.",
-    "steps": ["Request a simulated TFSA-opening appointment.", "Review the sample preparation checklist.", "Discuss account-opening questions with the fictional branch representative."],
-    "preparation_checklist": ["Review the sample identity-document checklist.", "Prepare questions about the sample TFSA-opening process."],
-    "appointment_purpose": "open_tfsa", "provenance": "mock", "version": "1",
-    "review_status": "sample_reviewed", "source_reference": "mock://banking/tfsa"
-  },
-  {
-    "id": "mock-cash", "title": "Withdraw sample cash",
-    "task": "withdraw_cash", "keywords": ["cash", "withdraw", "atm"],
-    "content": "Use the fictional ATM flow for a sample cash withdrawal. This record does not state withdrawal limits or fees.",
-    "recommended_channel": "atm",
-    "channel_reason": "The sample ATM supports the cash-withdrawal task without a branch appointment.",
-    "steps": ["Open the ATM simulation.", "Choose the sample cash-withdrawal option.", "Review the simulated transaction summary."],
-    "preparation_checklist": ["Use only demo credentials in the simulation."],
-    "appointment_purpose": null, "provenance": "mock", "version": "1",
-    "review_status": "sample_reviewed", "source_reference": "mock://banking/cash"
-  },
-  {
-    "id": "mock-balance", "title": "Check a sample account balance",
-    "task": "check_balance", "keywords": ["balance", "funds", "money in account"],
-    "content": "The fictional online banking dashboard displays a sample account balance.",
-    "recommended_channel": "online",
-    "channel_reason": "The sample balance is visible online without a branch visit.",
-    "steps": ["Open the online banking demo.", "Select a sample account.", "Read the displayed simulated balance."],
-    "preparation_checklist": ["Use the demo sign-in details only."],
-    "appointment_purpose": null, "provenance": "mock", "version": "1",
-    "review_status": "sample_reviewed", "source_reference": "mock://banking/balance"
-  },
-  {
-    "id": "mock-access", "title": "Get help with sample online banking access",
-    "task": "online_access", "keywords": ["login", "password", "locked out"],
-    "content": "For sign-in trouble in this fictional scenario, use the phone-banking support simulation. This demo cannot reset a real password.",
-    "recommended_channel": "phone",
-    "channel_reason": "The mock phone support flow helps with the sample online-access problem.",
-    "steps": ["Choose phone support in the demo.", "Describe the sample sign-in problem without sharing credentials.", "Follow the simulated access-help instructions."],
-    "preparation_checklist": ["Note the sample error message.", "Do not share a real password or PIN."],
-    "appointment_purpose": null, "provenance": "mock", "version": "1",
-    "review_status": "sample_reviewed", "source_reference": "mock://banking/access"
-  },
-  {
-    "id": "mock-appointment", "title": "Prepare a general sample branch appointment",
-    "task": "general_appointment", "keywords": ["appointment", "meeting", "branch"],
-    "content": "The fictional appointment panel lets you request a branch, purpose, date and time. Only the separate booking system can confirm a simulated booking.",
-    "recommended_channel": "branch",
-    "channel_reason": "This sample task is a general conversation with a fictional branch representative.",
-    "steps": ["Choose an appointment purpose.", "Open the simulated booking panel.", "Choose mock availability and confirm there if the booking feature is connected."],
-    "preparation_checklist": ["Prepare a short list of questions.", "Review the preparation checklist for your selected task."],
-    "appointment_purpose": "general_appointment", "provenance": "mock", "version": "1",
-    "review_status": "sample_reviewed", "source_reference": "mock://banking/appointment"
+    "id": "mock-appointment",
+    "title": "Book a TD branch appointment",
+    "task": "general_appointment",
+    "keywords": ["appointment", "meeting", "branch", "book an appointment"],
+    "content": "Use TD's appointment booking page to review current in-person and phone appointment options and submit a request through TD's form. Availability and confirmation must come from TD. The prototype's fictional booking flow does not reserve a real appointment.",
+    "recommended_channel": "online_booking",
+    "applicable_channels": ["online", "branch", "phone"],
+    "channel_reason": "The public booking page is the starting point for arranging an appointment and may offer in-person or phone options. Select from the options currently shown by TD.",
+    "steps": [
+      "Open TD's official appointment page and choose the currently available appointment type.",
+      "Follow TD's form instructions and provide information only on the official TD site.",
+      "Wait for TD's confirmation and check its date, time, branch or phone details; this demo cannot make or confirm a booking."
+    ],
+    "preparation_checklist": [
+      "The topic you want to discuss and a short list of questions",
+      "Your preferred appointment type and location, if requested by TD's form",
+      "Check TD's instructions for any identification or supporting documents; do not assume a generic document checklist applies"
+    ],
+    "eligibility_limitations_exceptions": [
+      "Appointment types, locations, availability, and required information can change.",
+      "A booking request is not confirmed until TD confirms it through its official process.",
+      "Do not enter personal information in this prototype's simulated appointment form."
+    ],
+    "appointment_purpose": "general_appointment",
+    "provenance": "official_public_source_reference",
+    "version": "2",
+    "review_status": "source_review_required",
+    "source_reference": "https://www.td.com/ca/en/personal-banking/book-appointment/",
+    "customer_facing_source": {
+      "title": "Book an appointment | TD Canada Trust",
+      "url": "https://www.td.com/ca/en/personal-banking/book-appointment/",
+      "citation_label": "TD Canada Trust — Book an appointment",
+      "publisher": "TD Canada Trust",
+      "content_owner": null,
+      "page_last_updated": null,
+      "effective_date": null
+    },
+    "source_owner": "TD Canada Trust (publisher; page-level content owner not disclosed)",
+    "last_reviewed_at": "2026-12-09",
+    "review_notes": "Public appointment page identified; no visible page owner or last-updated/effective date was reported. Confirm form fields, availability, and confirmation process on the live page. Internal approval has not been established."
   }
 ]
