@@ -1,0 +1,17 @@
+{
+  "ruleset_id":"mock-banking-routing-v1",
+  "provenance":"mock",
+  "review_status":"draft",
+  "disclaimer":"These simulated rules do not represent TD policy or a live service.",
+  "rules":[
+    {"rule_id":"route-chequing","intent":"open_chequing","recommended_channel":"online","fallback_channel":"branch","condition":"Customer wants to compare or start an account","unsupported_if":"A real eligibility decision or fee quote is requested"},
+    {"rule_id":"route-debit","intent":"replace_debit","recommended_channel":"branch","fallback_channel":"phone","condition":"Damaged card in a demo","unsupported_if":"Lost or stolen card, real replacement, fee, or delivery timing is requested"},
+    {"rule_id":"route-tfsa","intent":"open_tfsa","recommended_channel":"branch","fallback_channel":"online","condition":"Customer wants discussion about a TFSA","unsupported_if":"Contribution limit, tax, investment, or personal eligibility advice is requested"},
+    {"rule_id":"route-cash","intent":"withdraw_cash","recommended_channel":"atm","fallback_channel":"branch","condition":"Physical cash is requested","unsupported_if":"Real limit, fee, balance, or transaction is requested"},
+    {"rule_id":"route-balance","intent":"check_balance","recommended_channel":"online","fallback_channel":"phone","condition":"A balance-viewing demonstration is requested","unsupported_if":"Real account access or live balance data is requested"},
+    {"rule_id":"route-access","intent":"online_access","recommended_channel":"phone","fallback_channel":"online","condition":"Customer reports sign-in trouble in a demo","unsupported_if":"Password reset or identity verification is requested for a real account"},
+    {"rule_id":"route-appointment","intent":"general_appointment","recommended_channel":"branch","fallback_channel":"phone","condition":"Customer wants to simulate booking","unsupported_if":"Availability or confirmation of a real appointment is requested"},
+    {"rule_id":"clarify-documents","intent":"documents","recommended_channel":"selected_task","fallback_channel":"clarification","condition":"A document checklist is requested with an active task","unsupported_if":"No active task exists"},
+    {"rule_id":"escalate-security","intent":"security","recommended_channel":"official_security_channel","fallback_channel":"clarification","condition":"A credential, compromised account, fraud, or security incident is mentioned","unsupported_if":"The demo is asked to collect or verify credentials"}
+  ]
+}

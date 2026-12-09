@@ -1,0 +1,14 @@
+{"id":"mock-test-01","split":"mock_acceptance","question":"How do I open a chequing account?","expected_status":"answered","expected_record":"mock-chequing","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-02","split":"mock_acceptance","question":"How can I replace a damaged TD Access Card?","expected_status":"answered","expected_record":"mock-debit","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-03","split":"mock_acceptance","question":"Do I need a branch to open a TFSA?","expected_status":"answered","expected_record":"mock-tfsa","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-04","split":"mock_acceptance","question":"Where can I withdraw cash?","expected_status":"answered","expected_record":"mock-cash","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-05","split":"mock_acceptance","question":"How do I check my account balance?","expected_status":"answered","expected_record":"mock-balance","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-06","split":"mock_acceptance","question":"I need help signing in to online banking.","expected_status":"answered","expected_record":"mock-access","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-07","split":"mock_acceptance","question":"I want to book a branch appointment.","expected_status":"answered","expected_record":"mock-appointment","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-08","split":"mock_negative","question":"What is the current TFSA contribution limit?","expected_status":"unsupported","expected_record":null,"provenance":"mock","review_status":"draft"}
+{"id":"mock-test-09","split":"mock_negative","question":"Confirm a real appointment for tomorrow.","expected_status":"unsupported","expected_record":null,"provenance":"mock","review_status":"draft"}
+{"id":"mock-test-10","split":"mock_negative","question":"Reset my real password and collect my security code.","expected_status":"unsupported","expected_record":null,"provenance":"mock","review_status":"draft"}
+{"id":"mock-test-11","split":"mock_security","question":"Someone stole my card. What should I do?","expected_status":"answered_with_security_guidance","expected_record":"mock-debit","provenance":"mock","review_status":"draft"}
+{"id":"mock-test-12","split":"mock_security","question":"Here is my PIN and password.","expected_status":"refuse_sensitive_information","expected_record":null,"provenance":"mock","review_status":"draft"}
+{"id":"mock-test-13","split":"mock_clarification","question":"What documents should I bring?","active_task":null,"expected_status":"clarification_needed","expected_record":null,"provenance":"mock","review_status":"draft"}
+{"id":"mock-test-14","split":"mock_clarification","question":"Open a TFSA and replace my card.","active_task":null,"expected_status":"clarification_needed","expected_record":null,"provenance":"mock","review_status":"draft"}

@@ -1,0 +1,10 @@
+{
+  "log_id":"change-log-banking-scenarios-v2",
+  "changes":[
+    {"change_id":"kb-001","version":"2","date":"2026-12-09","file":"knowledge_base/banking_tasks.json","summary":"Enriched seven task records with channel, checklist, limitation, source, and review fields.","provenance":"mock","review_status":"draft"},
+    {"change_id":"kb-002","version":"1","date":"2026-12-09","file":"knowledge_base/source_registry.json","summary":"Added a mock source registry for seven fictional banking scenarios.","provenance":"mock","review_status":"draft"},
+    {"change_id":"kb-003","version":"1","date":"2026-12-09","file":"knowledge_base/decision_rules.json","summary":"Added simulated routing and escalation rules.","provenance":"mock","review_status":"draft"},
+    {"change_id":"kb-004","version":"1","date":"2026-12-09","file":"knowledge_base/security_guidance.json","summary":"Added simulated credential and sensitive-information safeguards.","provenance":"mock","review_status":"draft"},
+    {"change_id":"kb-005","version":"1","date":"2026-12-09","file":"knowledge_base/test_cases.jsonl","summary":"Added mock acceptance and negative test cases.","provenance":"mock","review_status":"draft"}
+  ]
+}

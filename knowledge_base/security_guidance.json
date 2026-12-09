@@ -1,0 +1,14 @@
+{\n  "guidance_id":"mock-security-guidance-v1",
+  "provenance":"mock",
+  "review_status":"draft",
+  "disclaimer":"Simulated safeguards. Not operational TD security policy.",
+  "rules":[
+    {"rule_id":"no-credentials","scope":"all_tasks","instruction":"Never collect passwords, PINs, security codes, or full account numbers.","severity":"blocking"},
+    {"rule_id":"official-links-only","scope":"all_tasks","instruction":"Direct customers to a known official TD website or verified contact source; do not embed invented phone numbers.","severity":"blocking"},
+    {"rule_id":"lost-or-stolen-card","scope":"replace_debit","instruction":"In a real loss or theft scenario, advise immediate use of the bank's official lost/stolen-card process. Do not wait for a routine appointment.","severity":"urgent"},
+    {"rule_id":"unexpected-contact","scope":"online_access","instruction":"Never ask a customer to share security codes or credentials in response to an unsolicited message or call.","severity":"high"},
+    {"rule_id":"compromised-account","scope":"online_access","instruction":"Recommend official fraud or security support and do not attempt to reset or verify an account in the demo.","severity":"urgent"},
+    {"rule_id":"data-minimization","scope":"all_tasks","instruction":"Request only a short, non-sensitive description; do not store personal or account information.","severity":"blocking"},
+    {"rule_id":"citation-security","scope":"all_tasks","instruction":"Label mock guidance clearly and show the approved citation URL alongside customer-facing answers.","severity":"high"}
+  ]
+}
