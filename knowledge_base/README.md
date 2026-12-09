@@ -1,32 +1,74 @@
-# Knowledge base — source-backed preparation records
+# Knowledge base — future milestone
 
-This folder contains documentation and data drafts for a future knowledge-base milestone. The current frontend does not load these files: there is no active policy loader, retrieval index, or connection to TD. The scripted frontend examples remain in `frontend/src/lib/demo/scenarios.ts` and are separate from these records.
+Documentation only. No policy corpus, loader, or retrieval index is active in this
+milestone.
 
-## Banking task records
+The current frontend presentation fixtures live in
+`frontend/src/lib/demo/scenarios.ts`. They are not verified bank policies and are
+not an operational knowledge base.
 
-`banking_tasks.json` contains seven enriched task records: chequing account opening, TD Access Card replacement, TFSA, cash withdrawal, balance lookup, online-banking sign-in help, and branch appointment booking. Each record keeps its stable ID and adds:
+## Mock banking records
 
-- A recommended channel and applicable channels, with actionable next steps.
-- A customer preparation checklist and eligibility, limitation, or exception notes.
-- A customer-facing source title, preferred URL, and citation label.
-- Publisher/source owner, page-level owner, last-reviewed date, and source effective/update dates where known.
-- Provenance and review status.
+`banking_tasks.json` contains source-backed-looking example records for:
 
-## Source and approval rules
+- Opening a chequing account
+- Replacing a debit card
+- Exploring or opening a TFSA
+- Withdrawing cash
+- Checking an account balance
+- Getting online-banking sign-in help
+- Booking a branch appointment
 
-- The links point to public TD customer-facing pages identified for these scenarios. A public page is not, by itself, evidence of internal approval for this product or chatbot.
-- All seven entries are marked `source_review_required`. Verify the live page, its exact instructions, and organizational approval before using these records to answer customers.
-- Where the page does not disclose a content owner or last-updated/effective date, the corresponding structured field is `null`; do not infer one. `last_reviewed_at` records when this repository's source reference was checked, not the bank's publication date.
-- Keep advice on fees, limits, eligibility, security, and required documents conditional unless a current, approved source explicitly supports it. Link customers to the source for details that may change.
-- Show `customer_facing_source.citation_label` alongside a clear link to `customer_facing_source.url` when an approved record is displayed.
-- Never present the simulated frontend appointment or sample response as a real bank transaction, appointment, or policy.
+Every record remains a mock or draft unless independently approved.
+
+## Supporting simulated files
+
+- `source_registry.json` — mock source and review metadata
+- `change_log.json` — record change history
+- `decision_rules.json` — mock routing and escalation rules
+- `security_guidance.json` — mock credential-handling safeguards
+- `test_cases.jsonl` — mock acceptance and negative tests
+
+These files are documentation fixtures. They must not be presented as TD policy,
+official procedures, or approved product guidance.
+
+## Required record fields
+
+Each operational record should contain:
+
+- Stable ID and title
+- Task type and keywords
+- Customer-facing content
+- Recommended and applicable channels
+- Next steps
+- Preparation checklist
+- Eligibility limitations and exceptions
+- Provenance and review status
+- Source title, URL, owner, and citation label
+- Effective, reviewed, and expiry dates
+- Approval and change history
+
+## Content rules
+
+- Keep mock and approved records explicitly separated.
+- Do not infer an owner or publication date that a source does not disclose.
+- Recheck official sources and obtain internal approval before customer use.
+- Cite the approved source alongside an answer.
+- Never collect passwords, PINs, security codes, or account credentials.
+- Do not promise fees, limits, eligibility, availability, or booking confirmation.
+- Do not present the simulated booking flow as a real appointment.
 
 ## Future organization
 
 ```text
 knowledge_base/
-  banking_tasks.json  Source-backed task drafts (not loaded by the current app)
-  concepts.json       Public education records
-  *.jsonl             Scenario/test examples
-  README.md           Content rules and provenance notes
+  banking_tasks.json
+  source_registry.json
+  change_log.json
+  decision_rules.json
+  security_guidance.json
+  test_cases.jsonl
+  concepts.json
+  *.jsonl
+  README.md
 ```
