@@ -1,0 +1,79 @@
+[
+  {
+    "id": "mock-chequing", "title": "Open a sample chequing account",
+    "task": "open_chequing", "keywords": ["chequing", "checking", "everyday account"],
+    "content": "In this fictional procedure, start a chequing account application in the online banking demo.",
+    "recommended_channel": "online",
+    "channel_reason": "The sample account-opening flow can start online. A simulated branch appointment is an alternative if you want help.",
+    "steps": ["Open the demo account application.", "Review the sample account information.", "Complete the simulated identity-review step without entering real personal data."],
+    "preparation_checklist": ["Review the sample identity-document checklist.", "Prepare questions about your everyday banking needs."],
+    "appointment_purpose": "open_chequing", "provenance": "mock", "version": "1",
+    "review_status": "sample_reviewed", "source_reference": "mock://banking/chequing"
+  },
+  {
+    "id": "mock-debit", "title": "Replace a damaged sample debit card",
+    "task": "replace_debit", "keywords": ["debit", "damaged card", "bank card"],
+    "content": "This fictional procedure covers replacement of a damaged debit card at a simulated branch. Lost or stolen cards are outside this sample procedure.",
+    "recommended_channel": "branch",
+    "channel_reason": "The sample branch procedure includes an identity check and card replacement. It does not offer online replacement.",
+    "steps": ["Request a simulated card-replacement appointment.", "Review the sample identity checklist before the visit.", "Ask the fictional branch representative to replace the damaged card."],
+    "preparation_checklist": ["Bring the damaged sample card if available.", "Review the sample identity-document checklist."],
+    "appointment_purpose": "replace_debit", "provenance": "mock", "version": "1",
+    "review_status": "sample_reviewed", "source_reference": "mock://banking/debit"
+  },
+  {
+    "id": "mock-tfsa", "title": "Open a sample TFSA",
+    "task": "open_tfsa", "keywords": ["tfsa", "tax-free savings", "opening"],
+    "content": "This fictional TFSA-opening procedure starts with a simulated branch appointment. It does not provide tax, contribution-limit, eligibility or investment advice.",
+    "recommended_channel": "branch",
+    "channel_reason": "The mock TFSA scenario uses a branch appointment to discuss the sample account-opening steps.",
+    "steps": ["Request a simulated TFSA-opening appointment.", "Review the sample preparation checklist.", "Discuss account-opening questions with the fictional branch representative."],
+    "preparation_checklist": ["Review the sample identity-document checklist.", "Prepare questions about the sample TFSA-opening process."],
+    "appointment_purpose": "open_tfsa", "provenance": "mock", "version": "1",
+    "review_status": "sample_reviewed", "source_reference": "mock://banking/tfsa"
+  },
+  {
+    "id": "mock-cash", "title": "Withdraw sample cash",
+    "task": "withdraw_cash", "keywords": ["cash", "withdraw", "atm"],
+    "content": "Use the fictional ATM flow for a sample cash withdrawal. This record does not state withdrawal limits or fees.",
+    "recommended_channel": "atm",
+    "channel_reason": "The sample ATM supports the cash-withdrawal task without a branch appointment.",
+    "steps": ["Open the ATM simulation.", "Choose the sample cash-withdrawal option.", "Review the simulated transaction summary."],
+    "preparation_checklist": ["Use only demo credentials in the simulation."],
+    "appointment_purpose": null, "provenance": "mock", "version": "1",
+    "review_status": "sample_reviewed", "source_reference": "mock://banking/cash"
+  },
+  {
+    "id": "mock-balance", "title": "Check a sample account balance",
+    "task": "check_balance", "keywords": ["balance", "funds", "money in account"],
+    "content": "The fictional online banking dashboard displays a sample account balance.",
+    "recommended_channel": "online",
+    "channel_reason": "The sample balance is visible online without a branch visit.",
+    "steps": ["Open the online banking demo.", "Select a sample account.", "Read the displayed simulated balance."],
+    "preparation_checklist": ["Use the demo sign-in details only."],
+    "appointment_purpose": null, "provenance": "mock", "version": "1",
+    "review_status": "sample_reviewed", "source_reference": "mock://banking/balance"
+  },
+  {
+    "id": "mock-access", "title": "Get help with sample online banking access",
+    "task": "online_access", "keywords": ["login", "password", "locked out"],
+    "content": "For sign-in trouble in this fictional scenario, use the phone-banking support simulation. This demo cannot reset a real password.",
+    "recommended_channel": "phone",
+    "channel_reason": "The mock phone support flow helps with the sample online-access problem.",
+    "steps": ["Choose phone support in the demo.", "Describe the sample sign-in problem without sharing credentials.", "Follow the simulated access-help instructions."],
+    "preparation_checklist": ["Note the sample error message.", "Do not share a real password or PIN."],
+    "appointment_purpose": null, "provenance": "mock", "version": "1",
+    "review_status": "sample_reviewed", "source_reference": "mock://banking/access"
+  },
+  {
+    "id": "mock-appointment", "title": "Prepare a general sample branch appointment",
+    "task": "general_appointment", "keywords": ["appointment", "meeting", "branch"],
+    "content": "The fictional appointment panel lets you request a branch, purpose, date and time. Only the separate booking system can confirm a simulated booking.",
+    "recommended_channel": "branch",
+    "channel_reason": "This sample task is a general conversation with a fictional branch representative.",
+    "steps": ["Choose an appointment purpose.", "Open the simulated booking panel.", "Choose mock availability and confirm there if the booking feature is connected."],
+    "preparation_checklist": ["Prepare a short list of questions.", "Review the preparation checklist for your selected task."],
+    "appointment_purpose": "general_appointment", "provenance": "mock", "version": "1",
+    "review_status": "sample_reviewed", "source_reference": "mock://banking/appointment"
+  }
+]
