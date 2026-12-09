@@ -1,8 +1,7 @@
 from typing import Literal
 
-from pydantic import Field
-
 from app.schemas.common import Channel, Schema, TaskIntent
+from pydantic import Field
 
 
 class SourceReference(Schema):
