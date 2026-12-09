@@ -1,0 +1,148 @@
+[
+  {
+    "id": "mock-chequing",
+    "title": "Open a chequing account",
+    "intent": "open_chequing",
+    "keywords": ["chequing", "checking", "everyday account", "open account", "bank account", "daily banking"],
+    "content": "This mock record explains that a chequing account application may start online or through a branch. This is not an approved TD procedure.",
+    "recommended_channel": "online",
+    "alternative_channels": ["branch"],
+    "steps": [
+      "Compare the fictional account options.",
+      "Review the mock identity-document checklist.",
+      "Use a real TD account-opening service separately if applying."
+    ],
+    "preparation_checklist": [
+      "Questions about account features",
+      "A list of everyday banking needs",
+      "A sample photo-identification checklist"
+    ],
+    "appointment_purpose": "open_chequing",
+    "provenance": "mock"
+  },
+  {
+    "id": "mock-debit",
+    "title": "Replace a debit card",
+    "intent": "replace_debit",
+    "keywords": ["debit", "bank card", "TD Access Card", "card replacement", "damaged card", "lost card", "stolen card"],
+    "content": "This mock record covers damaged-card replacement only. Lost or stolen cards are outside this fictional procedure.",
+    "recommended_channel": "branch",
+    "alternative_channels": ["phone"],
+    "steps": [
+      "Review the mock replacement checklist.",
+      "Book a fictional branch appointment.",
+      "Confirm the card-replacement simulation."
+    ],
+    "preparation_checklist": [
+      "The existing or damaged card if available",
+      "A sample photo-identification document",
+      "Questions about replacement timing"
+    ],
+    "appointment_purpose": "replace_debit",
+    "provenance": "mock"
+  },
+  {
+    "id": "mock-tfsa",
+    "title": "Explore a TFSA",
+    "intent": "open_tfsa",
+    "keywords": ["TFSA", "tax-free savings", "tax free savings account", "registered savings", "open TFSA"],
+    "content": "This mock record demonstrates a TFSA discussion through a branch appointment. It provides no tax, eligibility, contribution-limit, or investment advice.",
+    "recommended_channel": "branch",
+    "alternative_channels": ["online"],
+    "steps": [
+      "Prepare savings goals and questions.",
+      "Review the mock preparation checklist.",
+      "Choose a fictional branch appointment."
+    ],
+    "preparation_checklist": [
+      "Savings goals",
+      "TFSA questions",
+      "A sample photo-identification document"
+    ],
+    "appointment_purpose": "open_tfsa",
+    "provenance": "mock"
+  },
+  {
+    "id": "mock-cash",
+    "title": "Withdraw cash",
+    "intent": "withdraw_cash",
+    "keywords": ["cash", "withdraw", "withdrawal", "ATM", "bank machine", "take out money"],
+    "content": "This mock record routes cash withdrawal to an ATM. It does not quote limits, fees, account restrictions, or process a real transaction.",
+    "recommended_channel": "atm",
+    "alternative_channels": ["branch"],
+    "steps": [
+      "Find an appropriate ATM using a bank's verified location service.",
+      "Follow the ATM instructions.",
+      "Review any fees and limits shown before continuing."
+    ],
+    "preparation_checklist": [
+      "A TD Access Card for a real withdrawal",
+      "The intended withdrawal amount",
+      "Confirmation that ATM limits and fees are acceptable"
+    ],
+    "appointment_purpose": null,
+    "provenance": "mock"
+  },
+  {
+    "id": "mock-balance",
+    "title": "Check an account balance",
+    "intent": "check_balance",
+    "keywords": ["balance", "account balance", "available funds", "how much money", "funds", "account summary"],
+    "content": "This mock record routes balance checking to online banking. The prototype cannot retrieve or display a real account balance.",
+    "recommended_channel": "online",
+    "alternative_channels": ["phone", "atm"],
+    "steps": [
+      "Open the bank's verified app or website.",
+      "Sign in through the official service.",
+      "Open the account summary."
+    ],
+    "preparation_checklist": [
+      "Access to the official banking app or website",
+      "The correct sign-in method"
+    ],
+    "appointment_purpose": null,
+    "provenance": "mock"
+  },
+  {
+    "id": "mock-access",
+    "title": "Get online-banking sign-in help",
+    "intent": "online_access",
+    "keywords": ["login", "log in", "sign in", "password", "username", "locked out", "forgot password", "EasyWeb", "online banking access"],
+    "content": "This mock record routes online-banking sign-in help to phone support. It cannot reset passwords, verify identity, or process real account access.",
+    "recommended_channel": "phone",
+    "alternative_channels": ["online"],
+    "steps": [
+      "Locate TD support through a verified official source.",
+      "Describe the sign-in issue without disclosing credentials.",
+      "Follow the support process provided by the bank."
+    ],
+    "preparation_checklist": [
+      "A non-sensitive description of the sign-in issue",
+      "The non-sensitive error message",
+      "No passwords, PINs, or security codes"
+    ],
+    "appointment_purpose": null,
+    "provenance": "mock"
+  },
+  {
+    "id": "mock-appointment",
+    "title": "Book a branch appointment",
+    "intent": "general_appointment",
+    "keywords": ["appointment", "book appointment", "branch meeting", "branch visit", "meeting", "schedule"],
+    "content": "This mock record demonstrates a fictional branch appointment. It does not reserve a real appointment or contact a bank.",
+    "recommended_channel": "branch",
+    "alternative_channels": ["phone"],
+    "steps": [
+      "Choose an appointment purpose.",
+      "Select a fictional branch and available time.",
+      "Review the simulated confirmation."
+    ],
+    "preparation_checklist": [
+      "The discussion topic",
+      "A list of questions",
+      "The preparation checklist for the selected task"
+    ],
+    "appointment_purpose": "general_appointment",
+    "provenance": "mock"
+  }
+]
