@@ -14,22 +14,22 @@
     {
       "rule_id": "route-debit",
       "intent": "replace_debit",
-      "recommended_channel": "official_security_channel",
-      "alternative_channels": ["branch", "phone"],
+      "recommended_channel": "online",
+      "alternative_channels": ["phone", "branch"],
       "unsupported_if": "Lost or stolen card, real replacement, fee, or delivery timing is requested"
     },
     {
       "rule_id": "route-tfsa",
       "intent": "open_tfsa",
-      "recommended_channel": "online",
-      "alternative_channels": ["branch"],
+      "recommended_channel": "online_or_advisor",
+      "alternative_channels": ["branch", "phone"],
       "unsupported_if": "Contribution limits, tax, investment, or personal eligibility is requested"
     },
     {
       "rule_id": "route-cash",
       "intent": "withdraw_cash",
-      "recommended_channel": "atm",
-      "alternative_channels": ["branch"],
+      "recommended_channel": "in_person",
+      "alternative_channels": ["atm", "branch_foreign_currency_pickup"],
       "unsupported_if": "Real limits, fees, balances, or transactions are requested"
     },
     {
@@ -42,15 +42,15 @@
     {
       "rule_id": "route-access",
       "intent": "online_access",
-      "recommended_channel": "phone",
-      "alternative_channels": ["official_online_support"],
+      "recommended_channel": "online_support",
+      "alternative_channels": ["phone", "ai_assistant"],
       "unsupported_if": "Real password reset or identity verification is requested"
     },
     {
       "rule_id": "route-appointment",
       "intent": "general_appointment",
-      "recommended_channel": "branch",
-      "alternative_channels": ["phone", "official_online_booking"],
+      "recommended_channel": "online_booking",
+      "alternative_channels": ["branch", "phone"],
       "unsupported_if": "Real availability or confirmation is requested"
     },
     {
