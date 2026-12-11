@@ -2,6 +2,15 @@
   "log_id": "change-log-banking-scenarios-v2",
   "changes": [
     {
+      "change_id": "kb-006",
+      "version": "3",
+      "date": "2026-12-11",
+      "file": "knowledge_base/knowledge_base.json",
+      "summary": "Aligned seven mock banking scenarios with the supplied TD public URLs and channel guidance.",
+      "provenance": "mock",
+      "review_status": "draft"
+    },
+    {
       "change_id": "kb-001",
       "version": "2",
       "date": "2026-12-09",
