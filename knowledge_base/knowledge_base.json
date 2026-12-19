@@ -1,0 +1,160 @@
+{
+  "dataset": "mock-banking-scenarios-v1",
+  "loader_active": true,
+  "schema_version": "1",
+  "provenance": "mock",
+  "review_status": "draft",
+  "disclaimer": "These records are fictional mock scenarios. They are not official TD policy and must not be presented as verified banking advice.",
+  "records": [
+    {
+      "id": "mock-chequing",
+      "title": "Open a chequing account",
+      "intent": "open_chequing",
+      "keywords": [
+        "chequing",
+        "checking",
+        "everyday account",
+        "open an account"
+      ],
+      "content": "In this fictional demo, direct the user to TD's chequing account page to compare options and start an online application or visit a branch. The application is primarily online-friendly, but TD will require applicant credentials and some steps may still require a branch visit to complete signing. Do not provide current fees, eligibility decisions, or promise that an application is complete.",
+      "recommended_channel": "online",
+      "alternative_channels": [
+        "branch"
+      ],
+      "appointment_purpose": "open_chequing",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-debit",
+      "title": "Replace a TD Access Card",
+      "intent": "replace_debit",
+      "keywords": [
+        "debit",
+        "damaged card",
+        "lost card",
+        "stolen card",
+        "TD Access Card",
+        "bank card"
+      ],
+      "content": "In this fictional demo, direct the user to TD's debit-card management page for a replacement. The fastest routine route may be online, while calling is also common and a branch remains an alternative. Never collect a PIN or security code.",
+      "recommended_channel": "online",
+      "alternative_channels": [
+        "phone",
+        "branch"
+      ],
+      "appointment_purpose": "replace_debit",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-tfsa",
+      "title": "Explore or open a TFSA",
+      "intent": "open_tfsa",
+      "keywords": [
+        "TFSA",
+        "tax-free savings",
+        "tax free savings account",
+        "open a TFSA"
+      ],
+      "content": "In this fictional demo, explain that TD TFSA guidance may lead to an advisor or a self-directed approach. Routing can be online, over the phone, or in person depending on whether the user wants guided or self-directed investing. Do not provide contribution limits, tax advice, or personal eligibility decisions.",
+      "recommended_channel": "online_or_advisor",
+      "alternative_channels": [
+        "branch",
+        "phone"
+      ],
+      "appointment_purpose": "open_tfsa",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-cash",
+      "title": "Withdraw cash from a TD account",
+      "intent": "withdraw_cash",
+      "keywords": [
+        "cash",
+        "withdraw",
+        "ATM",
+        "cash withdrawal"
+      ],
+      "content": "In this fictional demo, explain that physical cash is obtained in person at a TD branch or ATM. Foreign currency can also be explored through TD's official ordering process for branch pickup. Do not perform a withdrawal or state live limits, fees, balances, or availability.",
+      "recommended_channel": "in_person",
+      "alternative_channels": [
+        "atm",
+        "branch_foreign_currency_pickup"
+      ],
+      "appointment_purpose": null,
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-balance",
+      "title": "Check a TD account balance",
+      "intent": "check_balance",
+      "keywords": [
+        "balance",
+        "account balance",
+        "funds",
+        "money in account"
+      ],
+      "content": "In this fictional demo, direct the user to the TD account-balance page or sign in to TD EasyWeb or the TD app for live balance information. Phone support is another common route. Never collect credentials or pretend to retrieve a real balance.",
+      "recommended_channel": "online",
+      "alternative_channels": [
+        "phone",
+        "atm"
+      ],
+      "appointment_purpose": null,
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-access",
+      "title": "Get help signing in to TD online banking",
+      "intent": "online_access",
+      "keywords": [
+        "login",
+        "sign in",
+        "password",
+        "username",
+        "locked out",
+        "EasyWeb"
+      ],
+      "content": "In this fictional demo, direct the user to TD EasyWeb login help or AI-assisted self-service first. Escalate to phone support when the issue remains unresolved or the user prefers a person. Do not collect or process passwords, PINs, security codes, or account credentials.",
+      "recommended_channel": "online",
+      "alternative_channels": [
+        "phone",
+        "ai_assistant"
+      ],
+      "appointment_purpose": null,
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    },
+    {
+      "id": "mock-appointment",
+      "title": "Book a TD branch appointment",
+      "intent": "general_appointment",
+      "keywords": [
+        "appointment",
+        "meeting",
+        "branch",
+        "book an appointment"
+      ],
+      "content": "In this fictional demo, explain that TD branch appointments can be booked directly through the official online appointment process. No contact with TD or prior branch visit is normally needed; the user simply selects the appointment type and available details. Do not reserve a real slot or claim confirmation.",
+      "recommended_channel": "online_booking",
+      "alternative_channels": [
+        "phone",
+        "branch"
+      ],
+      "appointment_purpose": "general_appointment",
+      "provenance": "mock",
+      "review_status": "draft",
+      "version": "1"
+    }
+  ]
+}

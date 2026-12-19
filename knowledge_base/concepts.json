@@ -1,0 +1,209 @@
+[
+  {
+    "id": "education-tfsa",
+    "title": "What is a TFSA?",
+    "kind": "education",
+    "topic": "tfsa",
+    "keywords": [
+      "TFSA",
+      "tax-free savings account",
+      "tax free savings"
+    ],
+    "sections": [
+      {
+        "type": "definition",
+        "text": "A TFSA is a Canadian registered account for holding savings and investments. TFSA means Tax-Free Savings Account. Investment income and withdrawals are generally tax-free, but contributions are not tax-deductible. A TFSA can hold cash savings or eligible investments; it is not only a conventional savings account."
+      }
+    ],
+    "coverage": [
+      "definition",
+      "basic purpose"
+    ],
+    "exclusions": [
+      "current amounts or rates",
+      "personal eligibility",
+      "bank-specific procedure",
+      "personal advice"
+    ],
+    "provenance": "public_education",
+    "version": "1",
+    "review_status": "source_reviewed",
+    "source_reference": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/what.html",
+    "source_title": "CRA — What is a TFSA",
+    "reviewed_at": "2026-11-21",
+    "published_at": null
+  },
+  {
+    "id": "education-chequing",
+    "title": "What is a chequing account?",
+    "kind": "education",
+    "topic": "chequing",
+    "keywords": [
+      "chequing account",
+      "checking account",
+      "everyday account",
+      "day-to-day banking"
+    ],
+    "sections": [
+      {
+        "type": "definition",
+        "text": "A chequing account is a bank account used for everyday transactions. Examples include receiving deposits, making purchases, paying bills, and taking out cash. Account features and charges vary; this explanation does not describe any particular bank product."
+      }
+    ],
+    "coverage": [
+      "definition",
+      "basic purpose"
+    ],
+    "exclusions": [
+      "current amounts or rates",
+      "personal eligibility",
+      "bank-specific procedure",
+      "personal advice"
+    ],
+    "provenance": "public_education",
+    "version": "1",
+    "review_status": "source_reviewed",
+    "source_reference": "https://www.canada.ca/en/financial-consumer-agency/services/banking/bank-accounts/chequing-accounts.html",
+    "source_title": "FCAC — Chequing accounts",
+    "reviewed_at": "2026-11-21",
+    "published_at": null
+  },
+  {
+    "id": "education-savings",
+    "title": "What is a savings account?",
+    "kind": "education",
+    "topic": "savings",
+    "keywords": [
+      "savings account",
+      "saving money",
+      "money set aside"
+    ],
+    "sections": [
+      {
+        "type": "definition",
+        "text": "A savings account holds money you set aside for later use and may pay interest on your deposits. It is generally designed for saving rather than frequent everyday transactions. Features and transaction charges depend on the account; this explanation does not specify an interest rate or recommend a product."
+      }
+    ],
+    "coverage": [
+      "definition",
+      "basic purpose"
+    ],
+    "exclusions": [
+      "current amounts or rates",
+      "personal eligibility",
+      "bank-specific procedure",
+      "personal advice"
+    ],
+    "provenance": "public_education",
+    "version": "1",
+    "review_status": "source_reviewed",
+    "source_reference": "https://www.canada.ca/en/financial-consumer-agency/services/banking/bank-accounts/savings-account.html",
+    "source_title": "FCAC — Savings accounts",
+    "reviewed_at": "2026-11-21",
+    "published_at": null
+  },
+  {
+    "id": "education-debit",
+    "title": "What is a debit card?",
+    "kind": "education",
+    "topic": "debit",
+    "keywords": [
+      "debit card",
+      "bank card",
+      "access card"
+    ],
+    "sections": [
+      {
+        "type": "definition",
+        "text": "A debit card lets you pay for purchases or withdraw money from your chequing or savings account. Financial institutions usually provide one when you open such an account. The card accesses money in that account. Its use and any charges depend on your financial institution."
+      }
+    ],
+    "coverage": [
+      "definition",
+      "basic purpose"
+    ],
+    "exclusions": [
+      "current amounts or rates",
+      "personal eligibility",
+      "bank-specific procedure",
+      "personal advice"
+    ],
+    "provenance": "public_education",
+    "version": "1",
+    "review_status": "source_reviewed",
+    "source_reference": "https://www.canada.ca/en/financial-consumer-agency/services/banking/using-debit.html",
+    "source_title": "FCAC — Using debit cards",
+    "reviewed_at": "2026-11-21",
+    "published_at": null
+  },
+  {
+    "id": "education-atm",
+    "title": "What is an ATM?",
+    "kind": "education",
+    "topic": "atm",
+    "keywords": [
+      "ATM",
+      "automated teller machine",
+      "cash machine",
+      "bank machine"
+    ],
+    "sections": [
+      {
+        "type": "definition",
+        "text": "ATM means automated teller machine. It is a machine used for banking transactions. A debit card may be used at an ATM for withdrawals, deposits, and bill payments. Most transactions require the card and a personal identification number (PIN). Services and charges vary; this explanation does not promise that a particular machine supports every transaction."
+      }
+    ],
+    "coverage": [
+      "definition",
+      "basic purpose"
+    ],
+    "exclusions": [
+      "current amounts or rates",
+      "personal eligibility",
+      "bank-specific procedure",
+      "personal advice"
+    ],
+    "provenance": "public_education",
+    "version": "1",
+    "review_status": "source_reviewed",
+    "source_reference": "https://www.canada.ca/en/financial-consumer-agency/services/banking/using-debit.html",
+    "source_title": "FCAC — Using debit cards: automated teller machine transactions",
+    "reviewed_at": "2026-11-21",
+    "published_at": null
+  },
+  {
+    "id": "education-online_banking",
+    "title": "What is online banking?",
+    "kind": "education",
+    "topic": "online_banking",
+    "keywords": [
+      "online banking",
+      "internet banking",
+      "mobile banking",
+      "banking online"
+    ],
+    "sections": [
+      {
+        "type": "definition",
+        "text": "Online banking lets you access accounts and complete banking transactions through the internet, using a computer or mobile device. Examples include paying bills and transferring money between accounts. Mobile access may use a banking app or a web browser. Available functions depend on the institution and service; this explanation does not provide account access or reset a password."
+      }
+    ],
+    "coverage": [
+      "definition",
+      "basic purpose"
+    ],
+    "exclusions": [
+      "current amounts or rates",
+      "personal eligibility",
+      "bank-specific procedure",
+      "personal advice"
+    ],
+    "provenance": "public_education",
+    "version": "1",
+    "review_status": "source_reviewed",
+    "source_reference": "https://www.canada.ca/en/financial-consumer-agency/services/banking/online-banking.html",
+    "source_title": "FCAC — Online banking",
+    "reviewed_at": "2026-11-21",
+    "published_at": null
+  }
+]
