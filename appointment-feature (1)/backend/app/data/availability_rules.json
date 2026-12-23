@@ -1,0 +1,7 @@
+{
+  "weekdays": [0, 1, 2, 3, 4],
+  "start_hour": 9,
+  "end_hour": 16,
+  "slot_minutes": 30,
+  "horizon_days": 14
+}

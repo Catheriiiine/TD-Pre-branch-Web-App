@@ -1,0 +1,132 @@
+import type { TaskId } from "@/types/demo";
+
+/**
+ * Backend base URL, e.g. http://127.0.0.1:8000/api/v1.
+ * When it is not set, the booking panel keeps using the local demo times.
+ */
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ?? "";
+
+export const BACKEND_ENABLED = API_BASE.length > 0;
+
+/** Frontend task IDs mapped to the backend's appointment purposes. */
+export const BOOKABLE_PURPOSES: Partial<Record<TaskId, string>> = {
+  chequing: "open_chequing",
+  debit: "replace_debit",
+  tfsa: "open_tfsa",
+  general: "general_appointment",
+};
+
+export interface ApiSlot {
+  id: string;
+  label: string;
+}
+
+export interface ApiBooking {
+  id: string;
+  slotId: string;
+}
+
+/** Error carrying the backend's error code, e.g. "slot_taken". */
+export class AppointmentApiError extends Error {
+  code: string;
+
+  /**
+   * Store the backend's code next to its customer-facing message.
+   * @param code Backend error code.
+   * @param message Message safe to show to the customer.
+   */
+  constructor(code: string, message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+/**
+ * Send one JSON request and turn backend errors into AppointmentApiError.
+ * @param path Path after the API base, starting with "/".
+ * @param init Optional fetch options.
+ * @returns The parsed JSON body.
+ */
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...init?.headers },
+    });
+  } catch {
+    throw new AppointmentApiError(
+      "network_error",
+      "We couldn't reach the booking service. Check that the backend is running and try again.",
+    );
+  }
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new AppointmentApiError(
+      body?.error?.code ?? "http_error",
+      body?.error?.message ?? "Something went wrong. Please try again.",
+    );
+  }
+  return body as T;
+}
+
+/**
+ * Start a backend session. Bookings are tied to a session.
+ * @returns The new session ID.
+ */
+export async function createSession(): Promise<string> {
+  const body = await request<{ session_id: string }>("/sessions", { method: "POST" });
+  return body.session_id;
+}
+
+/**
+ * Load the open times for one branch on one day.
+ * @param branchId Branch ID such as "harbour".
+ * @param date Local date as YYYY-MM-DD.
+ * @returns Slots with their ID and an "HH:MM" label.
+ */
+export async function fetchSlots(branchId: string, date: string): Promise<ApiSlot[]> {
+  const body = await request<{ slots: { id: string }[] }>(
+    `/branches/${encodeURIComponent(branchId)}/availability?date=${encodeURIComponent(date)}`,
+  );
+  return body.slots.map((slot) => ({
+    id: slot.id,
+    label: slot.id.split("T").pop() ?? slot.id,
+  }));
+}
+
+/**
+ * Confirm a simulated booking. Sending the same requestId again returns the same booking.
+ * @param input Session, request, branch, slot and purpose for the booking.
+ * @param input.sessionId Backend session ID.
+ * @param input.requestId One ID per booking attempt; reused on retry.
+ * @param input.branchId Branch ID such as "harbour".
+ * @param input.slotId Slot ID from fetchSlots.
+ * @param input.purpose Frontend task ID; must be bookable.
+ * @returns The confirmed booking ID and slot ID.
+ */
+export async function createBooking(input: {
+  sessionId: string;
+  requestId: string;
+  branchId: string;
+  slotId: string;
+  purpose: TaskId;
+}): Promise<ApiBooking> {
+  const purpose = BOOKABLE_PURPOSES[input.purpose];
+  if (!purpose)
+    throw new AppointmentApiError(
+      "purpose_not_supported",
+      "Choose an appointment type before confirming.",
+    );
+  const body = await request<{ booking: { id: string } }>("/appointments", {
+    method: "POST",
+    body: JSON.stringify({
+      session_id: input.sessionId,
+      request_id: input.requestId,
+      branch_id: input.branchId,
+      slot_id: input.slotId,
+      purpose,
+    }),
+  });
+  return { id: body.booking.id, slotId: input.slotId };
+}
