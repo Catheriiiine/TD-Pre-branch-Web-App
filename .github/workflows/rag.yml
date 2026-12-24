@@ -1,0 +1,41 @@
+name: RAG checks
+
+on:
+  pull_request:
+    paths:
+      - 'rag/**'
+      - 'knowledge_base/**'
+      - 'ruff.toml'
+      - '.pylintrc'
+      - '.github/workflows/rag.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated test dependencies
+        run: |
+          python -m venv rag/.venv
+          rag/.venv/bin/python -m pip install -c rag/constraints.txt -e './rag[dev]'
+      - name: Check style and naming
+        env:
+          PYLINTHOME: ${{ runner.temp }}/pylint
+        run: |
+          rag/.venv/bin/ruff check rag
+          rag/.venv/bin/ruff format --check rag
+          rag/.venv/bin/pylint --rcfile=.pylintrc --reports=n --score=n rag/src/td_rag rag/tests
+      - name: Validate the knowledge base and evaluation references
+        run: rag/.venv/bin/python -m td_rag validate-kb
+      - name: Test without model downloads or Ollama
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: rag/.venv/bin/python -m pytest rag/tests -m 'not embeddings and not ollama' -q

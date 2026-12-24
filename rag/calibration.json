@@ -1,0 +1,8 @@
+{
+  "min_score": 0.72,
+  "task_margin": 0.1,
+  "corpus_hash": "4526dc020001336dc2c4c1efb714cebbb41e069c1d924bbc82eb82ca0a80b912",
+  "model_identity": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "development_hash": "79468124e94c289c4325663bacabd943a41da2b39d14f9b767c4ce4dfe82f535",
+  "retrieval_version": "catalogue-sections-v4"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "template-education",
+    "title": "What is the example banking topic?",
+    "kind": "education",
+    "topic": "example_topic",
+    "keywords": [
+      "example banking topic"
+    ],
+    "sections": [
+      {
+        "type": "definition",
+        "text": "Replace this text with a short definition checked against the cited primary source. Keep conditions with the facts they limit."
+      }
+    ],
+    "coverage": [
+      "definition",
+      "basic purpose"
+    ],
+    "exclusions": [
+      "fees",
+      "limits",
+      "eligibility",
+      "timing"
+    ],
+    "provenance": "public_education",
+    "version": "1",
+    "review_status": "draft",
+    "source_reference": "https://example.invalid/replace-with-primary-source",
+    "source_title": "Replace with the source title",
+    "reviewed_at": null,
+    "published_at": null
+  }
+]
