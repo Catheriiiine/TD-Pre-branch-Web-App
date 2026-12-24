@@ -11,7 +11,8 @@ async def test_complete_followup_journey(make_pipeline):
         RagRequest(question="Do I need a branch to open a TFSA?")
     )
     assert first.status == "answered"
-    assert first.guidance.recommended_channel == "branch"
+    assert first.guidance.recommended_channel == "online"
+    assert first.guidance.alternative_channels == ["phone", "branch"]
     assert all(source.provenance == "mock" for source in first.sources)
     followup = await pipeline.answer(
         RagRequest(question="What should I bring?", active_task=first.resolved_task)

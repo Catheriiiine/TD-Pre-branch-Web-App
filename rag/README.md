@@ -27,30 +27,59 @@ rag/.venv/bin/python -m td_rag calibrate
 rag/.venv/bin/python -m td_rag evaluate --split development
 rag/.venv/bin/python -m td_rag evaluate --split acceptance
 rag/.venv/bin/python -m td_rag evaluate --split regression
+rag/.venv/bin/python -m td_rag evaluate --split compatibility
 ```
 
 Review and commit changed calibration with the data change. Calibration always uses development cases; never lower thresholds to fit acceptance labels. Reports in `.cache/rag/reports/` record case IDs, model identity, corpus/evaluation hashes, modes, and fallback warnings. `search --explain` reports scores and evidence-gate decisions. Reports include both original and added cases in their dataset hash. Models, indexes, reports, and virtual environments are ignored by Git.
 
-## Optional Gemma
+## Optional Ollama chat
 
-Ollama is a separate local application, not a Python dependency. Start a compatible Ollama server with `ollama serve`. In another terminal:
+After the one-time setup above, install Ollama and download the model once with `ollama pull qwen3:1.7b`. The normal workflow uses two terminals.
+
+**Terminal 1** — Start the local server if it is offline.
 
 ```bash
-ollama pull gemma4:e4b
-rag/.venv/bin/python -m td_rag chat --generator ollama
+ollama serve
 ```
 
-The adapter uses the loopback `/api/chat` endpoint, no streaming, temperature zero, a 4,096-token context, and a 384-token output limit. Thinking is disabled by default (`RAG_OLLAMA_THINK=false`) for short procedural answers. Connection timeout is five seconds; generation timeout defaults to 120 seconds, including any format-negotiation retry. The local HTTP client ignores proxy environment variables.
+**Terminal 2** — From the repository root, start chat and type at the prompt.
 
-The adapter first requests JSON-schema output. The tested Ollama 0.40.16 MLX runtime returns HTTP 501 with `structured output is unavailable` for this model. Only that exact response triggers one retry without the `format` field. The prompt still requires JSON, and the same local schema, citation, completion, and claim checks apply. The generator remembers this capability for its lifetime. Successful answers in this mode report `ollama_format: prompt_json; response validated locally`; this is not a template fallback.
+```bash
+PYTHONPATH=rag/src rag/.venv/bin/python -m td_rag chat --generator ollama
+```
 
-Copy `.env.example` to `rag/.env` only for overrides. Settings use the `RAG_` prefix. Relative paths resolve from the repository root. The default generator is `template`; use the CLI flag or `RAG_GENERATOR=ollama` to change it.
+Use `/sources` for the last reply's source URLs, chunk IDs, excerpts, versions and review dates. References are numbered by record. `/debug` toggles intent, generation mode, evidence IDs, fallback reasons and elapsed time. Use `--debug` at startup for the same diagnostics. `/reset` clears the conversation and sources. `/help` lists commands and `/quit` exits.
 
-Missing models, invalid JSON, unknown source IDs, oversized essential prompts, and provider failures return the canonical template answer with an `ollama_fallback: <reason>` warning. Reasons include `http_404`, `timeout`, `connection_error`, `invalid_json`, `unknown_source`, `unsupported_claim`, and `prompt_too_large`. Missing evidence never triggers an ungrounded model call.
+Python checks safety first. It handles clear requests and asks local Qwen for a possible interpretation of ambiguous messages, corrections and uncertain retrieval failures. Python verifies each match against the user's wording and the reviewed scope. If the user mentions a broken card without giving the type, the assistant can give conditional information and ask for the card type. This cannot start a replacement task or suggest a booking.
 
-The prompt removes oldest history first when its history limit or conservative UTF-8 byte budget is exceeded. It preserves the current question, resolved task, and complete selected evidence. This emits `context_trimmed`; only essential input that still does not fit causes fallback. The byte budget is conservative, not exact Gemma token counting. Appointment prose is restricted to preparation and requests because this package has no connected booking panel.
+The default generator remains `template`. With `--generator ollama`, every non-safety turn is eligible for one writing call. Qwen generates short sentences from a constrained set of approved phrasings for each part. These constraints limit variation. Python supplies all mandatory details, ordered lists, citations and actions. The terminal displays one combined reply. Source labels distinguish public education from simulated procedures.
 
-Live Gemma checks have now run on the user's installed Ollama 0.40.16 with `gemma4:e4b`. See the [fix log and measured results](../RAG_FIX_CHANGELOG.md) for exact model identity, timings, remaining limits, and before/after evidence. No model or application upgrade was performed during the fixes.
+Warm-up loads the local models and checks structured-output support before the prompt. Chat uses a shared 6.5-second allowance for at most one interpretation and one writing call, with no in-turn retries. Writing requires at least three seconds left. A nine-second processing deadline leaves a second for output. Slow or invalid generation uses the prepared answer. A search timeout produces temporary unavailability. Cancellation stops waiting and may leave work running on the provider. Output flush, operating system scheduling and concurrent callers can affect the observed time.
+
+Local settings are in `rag/.env.example`. Relative paths start at the repository root. The client uses loopback, ignores proxy settings, and keeps the model loaded for 15 minutes. Chat uses temperature zero, thinking off, a 4,096-token context and separate intent and writing limits. `RAG_GENERATION_TIMEOUT` can shorten the per-call deadline. A new `ask` process pays startup costs again.
+
+## Verify a chat release
+
+Run from the repository root with the local model prepared and Ollama running. Omit `--generator ollama` to use templates with the prepared embedding model.
+
+```bash
+export PYTHONPATH=rag/src HF_HUB_OFFLINE=1
+rag/.venv/bin/python -m td_rag benchmark-latency --generator ollama --turns 120
+rag/.venv/bin/python -m td_rag evaluate --split turn_development
+rag/.venv/bin/python -m td_rag evaluate-turns --suite dialog-dev
+rag/.venv/bin/python -m td_rag evaluate-turns --suite dialog --generator ollama --runs 3
+rag/.venv/bin/python -m td_rag evaluate-turns --suite intent --generator ollama --runs 3
+rag/.venv/bin/python -m td_rag evaluate-turns --suite quality --generator ollama --runs 3
+rag/.venv/bin/python -m td_rag evaluate-turns --suite holdout --generator ollama --runs 3
+rag/.venv/bin/python -m td_rag evaluate-turns --suite conversation --generator ollama --runs 3
+rag/.venv/bin/python -m td_rag evaluate-turns --suite compound --generator ollama --runs 3
+rag/.venv/bin/python -m td_rag evaluate-turns --suite concurrent --generator ollama
+rag/.venv/bin/python -m td_rag.evaluation.experiments
+```
+
+`evaluate-turns` uses the same turn handler and output function as interactive chat. Each run writes a numbered JSON file in `.cache/rag/reports/`. The new dialogue sets contain 150 development and 200 frozen synthetic questions. The intent suite reuses 50 vague and correction cases and checks that live interpretation ran. The earlier quality and holdout sets each have 200 synthetic questions. The conversation suite carries context through 30 conversations of six turns each. The compound suite cycles twenty labelled messages over fifty turns. The concurrency diagnostic sends two and then four simultaneous questions to the same pipeline. Its result does not establish a service capacity guarantee.
+
+`benchmark-latency` keeps the original 120-turn question mix, single-answer labels and display function for comparison. It retains the older single-answer generation policy for comparison. Use `evaluate-turns` for the current chat path. All timing suites start before request construction and end after output flush. They report startup, warm-up and Python memory separately. Timings overlap within a turn. A passing run requires a median below 6 seconds, 95th percentile below 9 seconds, every turn below 10 seconds, correct answers, and at least 90% valid generations when attempted. Python-only answers do not count as generations. See [results and limitations](../docs/rag-chat-evaluation.md).
 
 ## Python integration
 
@@ -58,23 +87,33 @@ Live Gemma checks have now run on the user's installed Ollama 0.40.16 with `gemm
 from td_rag import RagRequest, buildPipeline
 from td_rag.config import Settings
 
-# Load once at application startup, outside the request event loop.
+# Load once. Run the awaits inside an async function.
 pipeline = buildPipeline(Settings())
-
-# Inside an async service:
-response = await pipeline.answer(
-    RagRequest(question="What should I bring?", active_task="open_tfsa")
+turn = await pipeline.answerTurn(
+    RagRequest(question="What is a TFSA and how do I open one?")
 )
-payload = response.model_dump(mode="json")
+print(turn.answer, turn.citations)
+followup = await pipeline.answerTurn(
+    RagRequest(question="What should I bring?", **turn.next_context.model_dump())
+)
+# On shutdown with Ollama, await pipeline.generator.client.aclose().
 ```
 
-`RagRequest` accepts a question, optional active topic, optional active task, and at most six recent turns. Each text field is limited to 2,000 characters. The caller owns context; RAG stores no sessions. CLI context exists only until `/reset`, `/quit`, or process exit. An unsupported/ambiguous CLI turn clears both context fields. A definition sets `resolved_topic` without setting a task. Numbered clarification choices send an explicit complete question; the caller stores pending choices.
+`ask` prints the JSON version of `RagTurnResponse`. Display `answer` with the ordered `citations`. Group chunks by record ID in first-appearance order. Read the validated evidence, notice, status and optional booking action from each element of `parts`. Use `intent_method` and `response_mode` for turn diagnostics. The Python method `answer(request)` still returns one `RagResponse` for existing callers. It can request an optional introductory explanation for a procedure while retaining the complete Python instructions. Use `answerTurn` for the chat generation policy and compound questions.
+
+The caller owns `next_context`, including up to six messages of at most 2,000 characters each, the previous interpretation, the active topic and task, a pending question or numbered choices, a confirmed prerequisite and a booking decline. Reuse it only for that conversation. Safety events and `/reset` clear context. Two unrelated answers leave no implicit topic. A bare yes or no applies only to a pending condition. The CLI discards context at exit. Do not log or persist user messages.
 
 `RagResponse` contains status (`answered`, `clarification_needed`, `unsupported`), answer, resolved topic/task, question type, clarification choices, optional guidance, sources, optional booking suggestion, generation mode, warnings, and a provenance-specific notice. `RagError.code` identifies operational failures such as stale calibration or an unavailable index. The backend teammate must map these to HTTP contracts later.
 
-Sources reference actual indexed chunks. The pipeline selects one document and the requested section. Procedure answers also include the overview to support their channel recommendation. Preparation selects only the checklist; definitions select only educational text and never suggest booking. Channel, checklist, source labels, and booking purpose come from the record. Gemma cannot replace them. Booking suggestions are advisory; only a separate booking service may confirm a booking.
+Guidance carries `alternative_channels` alongside the primary recommendation. Safety refusals use `unsupported` with `refusal_reason` and a separate `security_guidance` message. The CLI discards those turns. Callers must also discard them. Detection covers common patterns only. Never enter real banking information.
+
+Sources reference actual indexed chunks. The pipeline selects one document and the requested section. Procedure answers also include the overview to support their channel recommendation. Preparation selects only the checklist; definitions select only educational text and never suggest booking. Channel, checklist, source labels, and booking purpose come from the record. The generator cannot replace them. Booking suggestions are advisory; only a separate booking service may confirm a booking.
 
 `questions.py` maps a small set of common synonyms before semantic retrieval and removes explicit declarations of topics the user does not want. Actual negative questions remain intact. It also rejects requested details absent from the mock schema (for example, joint-account rules, delivery times, residency, deposits, branch hours, and accepted identity-document types). A relevant task record alone is not proof that it answers these details. These rules are deliberately limited; they are not general natural-language understanding. Extend the schema, reviewed content, scope checks, and evaluation together when adding such details.
+
+## Implementation rules
+
+Keep the request path simple. Add defensive checks only for a concrete safety risk or a reproduced bug. Use the existing Pydantic and evidence checks before adding validation. Cover each fix with a regression test and measure performance before adding a cache.
 
 ## Checks
 
@@ -95,7 +134,7 @@ rag/.venv/bin/python -m td_rag evaluate --generator ollama
 
 Live evaluation fails if an answered case falls back to templates. Review generated prose against passages separately: source-ID validation does not prove factual agreement.
 
-`regression.jsonl` contains 25 diagnostic questions, including four same-topic requests that previously returned unrelated procedures. These cases informed fixes and are not a new held-out benchmark. Calibration accepts development cases only. The opt-in retrieval tests check every acceptance and regression result, not only aggregate coverage. The combined development and acceptance splits each contain 56 cases. See [current results and limitations](../docs/rag-evaluation.md); prior validation logs are historical.
+`regression.jsonl` contains 25 diagnostic questions, including four same-topic requests that previously returned unrelated procedures. These cases informed fixes and are not a new held-out benchmark. Calibration accepts development cases only. The opt-in retrieval tests check every acceptance and regression result, not only aggregate coverage. The original development and acceptance splits each contain 56 cases. Calibration also uses 20 conversation development questions. The two 200-case sets never enter calibration. The 14 compatibility cases retain the supplied mock labels. See [current results and limitations](../docs/rag-chat-evaluation.md).
 
 ## macOS editable-install troubleshooting
 
@@ -154,7 +193,7 @@ This is a response excerpt, not an HTTP endpoint. On click, the caller passes `p
 
 The RAG pipeline checks the retrieved procedure's action and conditions before it builds guidance. Both generators use this check. When a user asks where to replace a card without giving the reason, the pipeline returns the limited mock overview and asks about damage. In this case `guidance`, `resolved_task`, and `booking_suggestion` are null. A caller can show the sourced answer and retain the resolved topic. A new condition on a later turn can invalidate prior guidance. See the [coverage evaluation](../docs/rag-coverage-2026-11-29.md).
 
-The action is emitted for supported explicit appointment requests or supported procedure/channel guidance that recommends a branch. General requests use the existing general-appointment record. Definitions, preparation-only questions, declined bookings, and unresolved requests do not emit it. RAG constructs the action from validated records before generation. Ollama cannot write its fields; a template fallback preserves it with a visible warning. A correct button action does not depend on every model response passing prose validation.
+The action is emitted for supported explicit appointment requests or supported procedure/channel guidance that recommends a branch. General requests use the existing general-appointment record. Definitions, preparation-only questions, declined bookings, and unresolved requests do not emit it. RAG constructs the action from validated records before generation. Ollama cannot write its fields; a template fallback preserves it and records a warning for diagnostics. A correct button action does not depend on every model response passing prose validation.
 
 ```mermaid
 sequenceDiagram
@@ -174,7 +213,7 @@ No frontend or backend integration is included in this package. See the [catalog
 
 ### Catalogue migration
 
-The index schema is version 3 and retrieval contract is `catalogue-sections-v3`. Existing content files, record IDs and current chunk IDs are preserved. Old indexes/calibration require explicit rebuilding; requests never migrate them automatically:
+The index schema is version 3 and retrieval contract is `catalogue-sections-v4`. Existing content files, record IDs and current chunk IDs are preserved. Old indexes/calibration require explicit rebuilding; requests never migrate them automatically:
 
 ```bash
 PYTHONPATH=rag/src rag/.venv/bin/python -m td_rag validate-kb
@@ -182,6 +221,7 @@ PYTHONPATH=rag/src rag/.venv/bin/python -m td_rag index
 PYTHONPATH=rag/src rag/.venv/bin/python -m td_rag calibrate
 PYTHONPATH=rag/src rag/.venv/bin/python -m td_rag evaluate --split acceptance
 PYTHONPATH=rag/src rag/.venv/bin/python -m td_rag evaluate --split regression
+rag/.venv/bin/python -m td_rag evaluate --split compatibility
 ```
 
 Set `RAG_CATALOG_PATH` or use `--catalog PATH` for another catalogue. Record paths are relative to that catalogue's directory. Existing `Settings(corpus_path=..., education_path=...)` overrides remain supported with the default catalogue; combining them with a custom catalogue is rejected. New callers should use the catalogue instead. A running pipeline uses the validated catalogue loaded at startup; reload it after rebuilding to activate changes.

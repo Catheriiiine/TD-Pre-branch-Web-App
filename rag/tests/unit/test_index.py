@@ -42,7 +42,7 @@ def test_bad_vectors_are_rejected(chunks, vector):
 
 def test_duplicate_and_unlabelled_records_are_rejected(tmp_path, records):
     path = tmp_path / "records.json"
-    record = records[0].model_dump()
+    record = records[0].model_dump(mode="json")
     for payload in [
         [record, record],
         [record | {"provenance": "verified"}],

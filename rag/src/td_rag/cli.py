@@ -9,79 +9,102 @@ import httpx
 from pydantic import ValidationError
 
 from td_rag.catalog import KnowledgeCatalog
-from td_rag.config import MAX_HISTORY, MAX_MESSAGE, REPO_ROOT, Settings
+from td_rag.config import REPO_ROOT, Settings
 from td_rag.evaluation.benchmark import benchmark
-from td_rag.evaluation.runner import calibrate, casesHash, evaluate, loadSplit
+from td_rag.evaluation.latency import benchmarkLatency, displaySources, displayTurn
+from td_rag.evaluation.runner import (
+    calibrate,
+    calibrationCases,
+    casesHash,
+    evaluate,
+    loadSplit,
+)
+from td_rag.evaluation.turns import evaluateTurns
+from td_rag.generation.ollama import OllamaGenerator
 from td_rag.ingestion.chunker import chunkRecords
 from td_rag.ingestion.contracts import recordSchema
 from td_rag.ingestion.loader import loadKnowledgeBase
+from td_rag.ingestion.validation import validateBundle
 from td_rag.intent import resolveIntent
 from td_rag.pipeline import RagPipeline
 from td_rag.retrieval.embeddings import LocalEmbedder, prepareModel
 from td_rag.retrieval.vector_index import VectorIndex
 from td_rag.runtime import buildPipeline
-from td_rag.schemas import ConversationTurn, RagError, RagRequest
+from td_rag.schemas import ConversationContext, RagError, RagRequest, RagTurnResponse
+from td_rag.security import safetyReason, safetyResponse
+from td_rag.timing import measurements
 
 
-async def interactiveChat(pipeline: RagPipeline) -> None:
+async def interactiveChat(pipeline: RagPipeline, debug: bool = False) -> None:
     """Keep only bounded in-process context; quit or restart clears it."""
     print(
-        "Educational and mock banking RAG. Do not enter personal data. /reset clears context; /quit exits."
+        "Public education and simulated procedures only. No verified TD policy or personal advice. Do not enter personal data. /help for commands."
     )
-    active_task = None
-    active_topic = None
-    choices = []
-    history = []
+    context = ConversationContext()
+    response = None
     while True:
         try:
             question = await asyncio.to_thread(input, "You: ")
         except EOFError:
             break
+        started = time.perf_counter()
         if question == "/quit":
             break
+        if question == "/help":
+            print(
+                "/sources  Full references    /debug  Toggle diagnostics    /reset  Clear chat    /quit  Exit"
+            )
+            continue
+        if question == "/debug":
+            debug = not debug
+            print("Diagnostics on." if debug else "Diagnostics off.")
+            continue
+        if question == "/sources":
+            displaySources(response, detailed=True)
+            continue
         if question == "/reset":
-            active_task, active_topic, history, choices = None, None, [], []
+            response = None
+            context = ConversationContext()
             print("Context cleared.")
             continue
-        if question.isdigit() and 1 <= int(question) <= len(choices):
-            question = choices[int(question) - 1].question
+        times = {}
+        timer = measurements.set(times if debug else None)
         try:
-            response = await pipeline.answer(
-                RagRequest(
-                    question=question,
-                    active_task=active_task,
-                    active_topic=active_topic,
-                    history=history[-MAX_HISTORY:],
-                )
+            response = await pipeline.answerTurn(
+                RagRequest(question=question, **context.model_dump()), started=started
             )
-        except (ValidationError, RagError) as exc:
+        except ValidationError:
+            print("Enter a non-empty question of up to 2,000 characters.")
+            continue
+        except RagError as exc:
             print(f"Request failed: {exc}")
             continue
-        print(response.answer)
-        print(f"Mode: {response.generation_mode}; status: {response.status}")
-        for source in response.sources:
+        finally:
+            measurements.reset(timer)
+        displayTurn(response)
+        if debug:
+            times["total"] = time.perf_counter() - started
             print(
-                f"  Source: {source.chunk_id} [{source.provenance}] {source.source_reference}"
+                json.dumps(
+                    dict(
+                        intent_method=response.intent_method,
+                        response_mode=response.response_mode,
+                        parts=[
+                            dict(
+                                intent=p.question_type,
+                                status=p.status,
+                                topic=p.resolved_topic,
+                                evidence=[s.chunk_id for s in p.sources],
+                                warnings=p.warnings,
+                            )
+                            for p in response.parts
+                        ],
+                        seconds={k: round(v, 4) for k, v in times.items()},
+                    ),
+                    indent=2,
+                )
             )
-        for warning in response.warnings:
-            print(f"  Warning: {warning}")
-        if response.booking_suggestion:
-            print(response.booking_suggestion.model_dump_json())
-        # Clear context after unsupported/ambiguous turns rather than reuse a stale task.
-        active_task = response.resolved_task
-        active_topic = response.resolved_topic
-        choices = response.clarification_choices
-        for number, choice in enumerate(choices, 1):
-            print(f"  {number}. {choice.label}")
-        history.extend(
-            [
-                ConversationTurn(role="user", content=question),
-                ConversationTurn(
-                    role="assistant", content=response.answer[:MAX_MESSAGE]
-                ),
-            ]
-        )
-        history = history[-MAX_HISTORY:]
+        context = response.next_context
 
 
 async def modelMetadata(settings: Settings) -> dict:
@@ -117,6 +140,11 @@ async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
         return 0
     if args.command == "validate-kb":
         knowledge = loadKnowledgeBase(settings, allow_drafts=args.allow_drafts)
+        if (
+            settings.catalog_path == REPO_ROOT / "knowledge_base/catalog.json"
+            and not args.allow_drafts
+        ):
+            validateBundle(knowledge)
         drafts = sum(record.review_status == "draft" for record in knowledge.records)
         print(
             json.dumps(
@@ -146,14 +174,98 @@ async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
         index.save(settings.cache_dir / "index")
         print(f"Indexed {len(records)} reviewed documents in {len(chunks)} chunks.")
         return 0
+    if args.command in {"ask", "search"} and (
+        reason := safetyReason(
+            args.question,
+            card_context=getattr(args, "active_topic", None) == "debit"
+            or getattr(args, "active_task", None) == "replace_debit",
+        )
+    ):
+        result = safetyResponse(reason)
+        if args.command == "ask":
+            result = RagTurnResponse(
+                parts=[result], answer=result.answer, next_context=ConversationContext()
+            )
+        print(result.model_dump_json(indent=2))
+        return 0
+    start = time.perf_counter()
     pipeline = buildPipeline(
         settings,
         uncalibrated=args.command == "calibrate"
         or (args.command == "search" and not args.explain),
     )
+    load_time = time.perf_counter() - start
+    try:
+        return await runPipeline(args, settings, pipeline, load_time)
+    finally:
+        if isinstance(pipeline.generator, OllamaGenerator):
+            await pipeline.generator.client.aclose()
+
+
+async def runPipeline(
+    args: argparse.Namespace,
+    settings: Settings,
+    pipeline: RagPipeline,
+    load_time: float,
+) -> int:
+    """Reuse one loaded pipeline and measure startup separately from chat turns."""
+    if args.command in {"chat", "benchmark-latency", "evaluate-turns"}:
+        warm_start = time.perf_counter()
+        await asyncio.to_thread(pipeline.search, "bank account")
+        if isinstance(pipeline.generator, OllamaGenerator):
+            print("Loading local Ollama model…", flush=True)
+            try:
+                await pipeline.generator.warmUp()
+            except httpx.HTTPError:
+                print("Ollama warm-up failed. Template fallback is available.")
+        warm_time = time.perf_counter() - warm_start
+        if args.command == "evaluate-turns":
+            reports = settings.cache_dir / "reports"
+            reports.mkdir(parents=True, exist_ok=True)
+            passed = True
+            for i in range(1, args.runs + 1):
+                report = await evaluateTurns(
+                    pipeline, args.suite, live=settings.generator == "ollama"
+                )
+                report.update(
+                    pipeline_load=load_time,
+                    warm_up=warm_time,
+                    output_tokens=settings.output_tokens,
+                    context_tokens=settings.context_tokens,
+                    **await modelMetadata(settings),
+                )
+                path = reports / f"turns-{args.suite}-{settings.generator}-{i}.json"
+                path.write_text(json.dumps(report, indent=2) + "\n")
+                print(
+                    json.dumps(
+                        {k: v for k, v in report.items() if k != "turns"}, indent=2
+                    )
+                )
+                passed = passed and report["passed"]
+            return 0 if passed else 1
+        if args.command == "benchmark-latency":
+            if args.turns < 1:
+                raise RagError("invalid_benchmark", "Select at least one turn.")
+            report = await benchmarkLatency(
+                pipeline, args.turns, live=settings.generator == "ollama", chat=True
+            )
+            report.update(
+                pipeline_load=load_time,
+                warm_up=warm_time,
+                context_tokens=settings.context_tokens,
+                output_tokens=settings.output_tokens,
+                **await modelMetadata(settings),
+            )
+            path = settings.cache_dir / "reports" / f"latency-{settings.generator}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(report, indent=2) + "\n")
+            print(
+                json.dumps({k: v for k, v in report.items() if k != "turns"}, indent=2)
+            )
+            return 0 if report["passed"] else 1
     if args.command == "search":
         hint = resolveIntent(RagRequest(question=args.question), pipeline.catalog)
-        hits = await asyncio.to_thread(pipeline.search, hint.query)
+        hits = await asyncio.to_thread(pipeline.search, hint.search_query)
         calibrated = args.explain
         diagnostics = []
         for hit in hits:
@@ -185,7 +297,7 @@ async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
             )
         )
     elif args.command == "ask":
-        response = await pipeline.answer(
+        response = await pipeline.answerTurn(
             RagRequest(
                 question=args.question,
                 active_task=args.active_task,
@@ -194,11 +306,11 @@ async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
         )
         print(response.model_dump_json(indent=2))
     elif args.command == "chat":
-        await interactiveChat(pipeline)
+        await interactiveChat(pipeline, args.debug)
     elif args.command == "calibrate":
         path = REPO_ROOT / "knowledge_base/evaluation/development.jsonl"
         settings.calibration_path.parent.mkdir(parents=True, exist_ok=True)
-        calibration = await calibrate(loadSplit("development"), pipeline, path)
+        calibration = await calibrate(calibrationCases(), pipeline, path)
         settings.calibration_path.write_text(
             calibration.model_dump_json(indent=2) + "\n"
         )
@@ -231,11 +343,15 @@ async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(report.model_dump_json(indent=2) + "\n")
         print(report.model_dump_json(indent=2))
-        # A live evaluation must actually exercise Ollama, not pass through fallback alone.
-        live_ok = settings.generator != "ollama" or all(
-            case.generation_mode == "ollama"
-            for case in report.cases
-            if case.actual_status == "answered"
+        # Preparation is always rendered locally. Check every attempted generation.
+        attempts = [
+            c
+            for c in report.cases
+            if c.generation_mode == "ollama"
+            or any(w.startswith("ollama_fallback:") for w in c.warnings)
+        ]
+        live_ok = settings.generator != "ollama" or (
+            bool(attempts) and all(c.generation_mode == "ollama" for c in attempts)
         )
         return 0 if report.passed and live_ok else 1
     return 0
@@ -256,6 +372,8 @@ def main() -> int:
         "chat",
         "evaluate",
         "benchmark",
+        "benchmark-latency",
+        "evaluate-turns",
     ):
         command = subcommands.add_parser(name)
         if name != "kb-schema":
@@ -280,17 +398,43 @@ def main() -> int:
                 action="store_true",
                 help="Apply saved semantic and section gates to diagnostics",
             )
+        if name == "chat":
+            command.add_argument("--debug", action="store_true")
         if name == "ask":
             command.add_argument("--active-task")
             command.add_argument("--active-topic")
-        if name in {"ask", "chat", "evaluate"}:
+        if name == "evaluate-turns":
+            command.add_argument(
+                "--suite",
+                choices=[
+                    "quality",
+                    "holdout",
+                    "conversation",
+                    "compound",
+                    "concurrent",
+                    "dialog",
+                    "dialog-dev",
+                    "intent",
+                ],
+                default="quality",
+            )
+            command.add_argument("--runs", type=int, choices=range(1, 11), default=1)
+        if name == "benchmark-latency":
+            command.add_argument("--turns", type=int, default=120)
+        if name in {"ask", "chat", "evaluate", "benchmark-latency", "evaluate-turns"}:
             command.add_argument("--generator", choices=["template", "ollama"])
         if name in {"search", "ask", "chat", "evaluate", "calibrate"}:
             command.add_argument("--retrieval", choices=["dense", "bm25", "hybrid"])
         if name in {"evaluate", "benchmark"}:
             command.add_argument(
                 "--split",
-                choices=["development", "acceptance", "regression"],
+                choices=[
+                    "development",
+                    "turn_development",
+                    "acceptance",
+                    "regression",
+                    "compatibility",
+                ],
                 default="acceptance",
             )
     args = parser.parse_args()

@@ -18,16 +18,17 @@ REFERENCE_WORDS = frozenset(
     that this there one for of on at in to with by instead then please how what
     which where need want like help get go getting arrange make request book
     schedule reserve appointment appointments time meeting meet speak talk
-    someone branch visit simulated sample general online phone banking from home
+    someone branch visit simulated sample demo general online phone banking from home
     available possible channel bring prepare preparation paperwork documents
-    identification take about some so person card physically was has been now""".split()
+    identification take about some so person card physically was has been now yes next steps must required necessary optional without
+    have will any use along may another not don't anything right i'd problem problems i'm""".split()
 )
 QUALIFIER = re.compile(
     r"\b(?:with|without|while|if|when|for|under|on behalf of|using)\b([^.!?;]*)"
 )
 NEGATION = re.compile(
-    r"\b(?:not|never|no longer|isn't|wasn't|isnt|wasnt)\s+"
-    r"(?:(?:physically|actually|really|badly|visibly|even)\s+)*$"
+    r"\b(?:not|never|don't|no longer|isn't|wasn't|isnt|wasnt)\s+"
+    r"(?:(?:want to|need to|physically|actually|really|badly|visibly|even)\s+)*$"
 )
 
 
@@ -81,7 +82,7 @@ def procedureCoverage(
     if record.kind == "education":
         return "covered"
     scope = record.scope
-    text = normalizeQuery(requestedQuestion(request.question)).casefold()
+    text = hint.text or normalizeQuery(requestedQuestion(request.question)).casefold()
     if scope is None or phraseMatches(text, scope.excludes):
         return "outside"
     reference = simpleReference(text, hint, catalog)
@@ -95,7 +96,7 @@ def procedureCoverage(
         return "outside"
     named_request = (
         hint.topic == record.topic
-        and hint.question_type in {"appointment", "preparation"}
+        and hint.question_type in {"appointment", "preparation", "channel"}
         and reference
     )
     # A damage report alone can imply replacement. An unrelated question that
@@ -124,7 +125,9 @@ def procedureCoverage(
     ):
         return "outside"
     if condition and not condition_matches:
-        if inherited and hint.question_type == "preparation":
+        if (inherited and hint.question_type == "preparation") or (
+            hint.task == record.task == request.confirmed_condition
+        ):
             # The caller can request the checklist for an already selected task.
             return "covered"
         if not (inherited and priorCondition(request, record, hint, catalog)):

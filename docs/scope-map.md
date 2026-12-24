@@ -29,10 +29,11 @@ The original full-stack plan was narrowed during implementation. This inventory 
 | `rag/pyproject.toml`, `.env.example`, `calibration.json` | Isolated dependencies, configuration examples, and development-derived retrieval thresholds. |
 | `knowledge_base/mock/banking_tasks.json` | Seven reviewed sample procedures; all records are mock. |
 | `knowledge_base/catalog.json`, `rag/src/td_rag/catalog.py` | Data-defined topic/task catalogue, file selection and reference/context checks. |
+| `knowledge_base/rules/`, `knowledge_base/sources/` | Safety messages and mock citation metadata. Original proposals remain inactive under `drafts/`. |
 | `knowledge_base/templates/`, `knowledge_base/schemas/` | Draft authoring examples and generated editor schemas; excluded from active content. |
 | `rag/src/td_rag/ingestion/contracts.py`, `validate-kb`, `kb-schema` | Shared record validation models and offline authoring commands. |
 | `knowledge_base/education/concepts.json` | Six authored definitions with CRA/FCAC sources and review metadata; no bank-specific procedures. |
-| `knowledge_base/evaluation/` | Original 30-case development/acceptance sets, 26 new cases per split, and 21 historical regression cases. |
+| `knowledge_base/evaluation/` | 56 development, 56 acceptance, 25 regression and 14 draft compatibility cases. |
 | `rag/src/td_rag/retrieval/{lexical,retriever,vector_index}.py` | BM25, dense cosine, equal-weight RRF, source/version checks and atomic snapshots. |
 | `rag/src/td_rag/{intent,evidence,pipeline}.py` | Question form, source selection, clarification and source-backed answer assembly. |
 | `docs/rag-evaluation.md`, `RAG_HYBRID_CHANGELOG.md` | Measured results, known limits and exact task-relative changes. |

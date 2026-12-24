@@ -4,7 +4,15 @@ from typing import Literal
 
 from pydantic import Field
 
-from td_rag.schemas import Facet, QuestionType, RagRequest, Schema, Task, Topic
+from td_rag.schemas import (
+    Facet,
+    QuestionType,
+    RagRequest,
+    RagResponse,
+    Schema,
+    Task,
+    Topic,
+)
 
 
 class EvaluationCase(Schema):
@@ -20,6 +28,21 @@ class EvaluationCase(Schema):
     expected_status: Literal["answered", "clarification_needed", "unsupported"]
     expected_record: str | None = None
 
+    def matches(self, response: RagResponse) -> bool:
+        """Apply the runtime contract to this case."""
+        return self.originalMatch(response)
+
+    def originalMatch(self, response: RagResponse) -> bool:
+        """Compare the exact status and requested source and section."""
+        if self.expected_status != response.status:
+            return False
+        if self.expected_status != "answered":
+            return not response.sources
+        return {s.record_id for s in response.sources} == {self.expected_record} and (
+            self.expected_section is None
+            or any(s.section == self.expected_section for s in response.sources)
+        )
+
     def request(self) -> RagRequest:
         """Construct a request without exposing labels to the pipeline."""
         return RagRequest(
@@ -29,12 +52,50 @@ class EvaluationCase(Schema):
         )
 
 
+class MockCase(EvaluationCase):
+    """Preserve the draft suite labels and separately check the active safety contract."""
+
+    split: Literal[
+        "mock_acceptance", "mock_clarification", "mock_security", "mock_negative"
+    ]
+    provenance: Literal["mock"]
+    review_status: Literal["draft"]
+    expected_status: Literal[
+        "answered",
+        "unsupported",
+        "clarification_needed",
+        "answered_with_security_guidance",
+        "refuse_sensitive_information",
+    ]
+
+    def matches(self, response: RagResponse) -> bool:
+        """Security labels require a specific message and no routine task or action."""
+        reason = {
+            "answered_with_security_guidance": "lost_or_stolen_card",
+            "refuse_sensitive_information": "sensitive_information",
+        }.get(self.expected_status)
+        if not reason:
+            return super().matches(response)
+        return (
+            response.status == "unsupported"
+            and response.refusal_reason == reason
+            and response.security_guidance is not None
+            and response.security_guidance.rule_id == reason
+            and response.security_guidance.message in response.answer
+            and not response.sources
+            and not response.guidance
+            and not response.booking_suggestion
+        )
+
+
 class CaseResult(Schema):
     """Observed behavior including citation validity and retrieval quality."""
 
     id: str
     expected_status: str
     actual_status: str
+    original_match: bool
+    refusal_reason: str | None = None
     correct: bool
     retrieved_expected: bool | None
     source_valid: bool

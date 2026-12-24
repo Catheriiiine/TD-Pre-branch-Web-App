@@ -62,6 +62,7 @@ class KnowledgeRecord(Schema):
     scope: ProcedureScope | None = None
     content: str = ""
     recommended_channel: Channel | None = None
+    alternative_channels: list[Channel] = Field(default_factory=list)
     channel_reason: str = ""
     steps: list[str] = Field(default_factory=list)
     preparation_checklist: list[str] = Field(default_factory=list)
@@ -97,6 +98,12 @@ class KnowledgeRecord(Schema):
                 "draft",
             }:
                 raise ValueError("Procedures must retain mock provenance")
+            if self.recommended_channel in self.alternative_channels or len(
+                set(self.alternative_channels)
+            ) != len(self.alternative_channels):
+                raise ValueError(
+                    "Alternative channels must be distinct from each other and the primary channel"
+                )
             if self.sections:
                 raise ValueError("Legacy procedure fields define its sections")
         else:
@@ -118,6 +125,7 @@ class KnowledgeRecord(Schema):
             if (
                 self.task
                 or self.recommended_channel
+                or self.alternative_channels
                 or self.steps
                 or self.preparation_checklist
                 or self.appointment_purpose
@@ -163,15 +171,65 @@ class ConversationTurn(Schema):
     content: str = Field(min_length=1, max_length=MAX_MESSAGE)
 
 
-class RagRequest(Schema):
-    """One question with optional caller-owned task context."""
+class ClarificationChoice(Schema):
+    """A supported question that the caller may select explicitly."""
 
-    question: str = Field(min_length=1, max_length=MAX_MESSAGE)
+    id: str
+    label: str
+    question: str
+
+
+class InterpretedRequest(Schema):
+    """A requested detail, independent of the evidence eventually returned."""
+
+    topic: Topic | None = None
+    candidate_task: Task | None = None
+    intent: QuestionType | Literal["check_functionality"] = "unknown"
+
+
+class MessageInterpretation(Schema):
+    """Bounded caller-owned interpretation. A possible condition cannot authorize a task."""
+
+    requests: list[InterpretedRequest] = Field(max_length=2)
+    mentioned_topics: list[Topic] = Field(default_factory=list)
+    topic_changed: bool = False
+    correction: bool = False
+    use_previous_context: bool = False
+    reported_condition: (
+        Literal["possible_damage", "physical_damage", "malfunction"] | None
+    ) = None
+    missing_information: list[str] = Field(default_factory=list)
+    resolution_method: Literal["python", "ollama"] = "python"
+
+
+class PendingClarification(Schema):
+    """A question with scoped choices or a missing procedure prerequisite."""
+
+    question: str
+    missing: Literal["card_type", "physical_damage", "access_problem"] | None = None
+    task: Task | None = None
+    topic: Topic | None = None
+    choices: list[ClarificationChoice] = Field(default_factory=list, max_length=3)
+
+
+class ConversationContext(Schema):
+    """Bounded context passed back by the caller for the next turn."""
+
+    interpretation: MessageInterpretation | None = None
+    pending: PendingClarification | None = None
+    booking_declined: bool = False
+    confirmed_condition: Task | None = None
     active_task: Task | None = None
     active_topic: Topic | None = None
     history: list[ConversationTurn] = Field(
         default_factory=list, max_length=MAX_HISTORY
     )
+
+
+class RagRequest(ConversationContext):
+    """One question with optional caller-owned context."""
+
+    question: str = Field(min_length=1, max_length=MAX_MESSAGE)
 
 
 class SourceReference(Schema):
@@ -193,6 +251,7 @@ class Guidance(Schema):
     """Canonical facts copied from a validated record."""
 
     recommended_channel: Channel | None = None
+    alternative_channels: list[Channel] = Field(default_factory=list)
     reason: str = ""
     steps: list[str] = Field(default_factory=list)
     preparation_checklist: list[str] = Field(default_factory=list)
@@ -207,12 +266,13 @@ class BookingSuggestion(Schema):
     source_ids: list[str]
 
 
-class ClarificationChoice(Schema):
-    """A supported question that the caller may select explicitly."""
+class SecurityGuidance(Schema):
+    """Application-owned safety message, separate from procedure evidence."""
 
-    id: str
-    label: str
-    question: str
+    rule_id: str
+    message: str
+    version: str
+    provenance: Literal["mock"] = "mock"
 
 
 class RagResponse(Schema):
@@ -220,9 +280,12 @@ class RagResponse(Schema):
 
     status: Literal["answered", "clarification_needed", "unsupported"]
     answer: str
+    refusal_reason: str | None = None
+    security_guidance: SecurityGuidance | None = None
     resolved_task: Task | None = None
     resolved_topic: Topic | None = None
     question_type: QuestionType = "unknown"
+    pending: PendingClarification | None = None
     clarification_choices: list[ClarificationChoice] = Field(default_factory=list)
     guidance: Guidance | None = None
     sources: list[SourceReference] = Field(default_factory=list)
@@ -230,6 +293,17 @@ class RagResponse(Schema):
     generation_mode: Literal["template", "ollama"] = "template"
     warnings: list[str] = Field(default_factory=list)
     notice: str = MOCK_NOTICE
+
+
+class RagTurnResponse(Schema):
+    """Ordered responses with independent sources and a single next context."""
+
+    parts: list[RagResponse] = Field(min_length=1, max_length=2)
+    next_context: ConversationContext
+    answer: str = ""
+    citations: list[SourceReference] = Field(default_factory=list)
+    response_mode: Literal["template", "ollama"] = "template"
+    intent_method: Literal["python", "ollama"] = "python"
 
 
 class GeneratedAnswer(Schema):

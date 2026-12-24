@@ -153,7 +153,7 @@ def catalogFiles(catalog: KnowledgeCatalog, path: Path) -> list[Path]:
             or relative.is_absolute()
             or not candidate.is_relative_to(root)
             or candidate.suffix != ".json"
-            or "templates" in candidate.relative_to(root).parts
+            or {"templates", "drafts"}.intersection(candidate.relative_to(root).parts)
         ):
             raise RagError(
                 "invalid_catalog", f"{path}: files: disallowed content path {name}"

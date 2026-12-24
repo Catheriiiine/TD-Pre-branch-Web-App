@@ -8,11 +8,17 @@ from pathlib import Path
 
 from td_rag.catalog import KnowledgeCatalog
 from td_rag.config import MAX_SOURCES, REPO_ROOT
-from td_rag.evaluation.metrics import CaseResult, EvaluationCase, EvaluationReport
+from td_rag.evaluation.metrics import (
+    CaseResult,
+    EvaluationCase,
+    EvaluationReport,
+    MockCase,
+)
 from td_rag.intent import resolveIntent
 from td_rag.interfaces import Retriever, SearchHit
 from td_rag.pipeline import Calibration, RagPipeline
 from td_rag.schemas import RagError
+from td_rag.security import safetyReason
 
 RECALL_TARGET = 0.9
 QUESTION_TYPE_TARGET = 0.95
@@ -25,8 +31,9 @@ MARGIN_STEP = 0.02
 
 def loadCases(path: Path) -> list[EvaluationCase]:
     """Load distinct cases and require labels for answerable questions."""
+    case_type = MockCase if path.name == "test_cases.jsonl" else EvaluationCase
     cases = [
-        EvaluationCase.model_validate_json(line)
+        case_type.model_validate_json(line)
         for line in path.read_text().splitlines()
         if line.strip()
     ]
@@ -44,7 +51,7 @@ def effectiveQuery(
     case: EvaluationCase, catalog: KnowledgeCatalog | None = None
 ) -> str:
     """Use the same explicit follow-up expansion as the request pipeline."""
-    return resolveIntent(case.request(), catalog).query
+    return resolveIntent(case.request(), catalog).search_query
 
 
 @dataclass
@@ -66,6 +73,8 @@ async def cacheSearches(
     """Measure each development or evaluation query once with the selected model."""
     values = {}
     for case in cases:
+        if safetyReason(case.question):
+            continue
         query = effectiveQuery(case, catalog)
         values[query] = await asyncio.to_thread(
             getattr(retriever, "candidates", retriever.search), query
@@ -81,8 +90,12 @@ async def evaluate(
     valid_chunks = {chunk.id: chunk for chunk in pipeline.source_chunks}
     for case in cases:
         start = time.perf_counter()
-        hits = await asyncio.to_thread(
-            pipeline.search, effectiveQuery(case, pipeline.catalog)
+        hits = (
+            []
+            if safetyReason(case.question)
+            else await asyncio.to_thread(
+                pipeline.search, effectiveQuery(case, pipeline.catalog)
+            )
         )
         retrieval_seconds = time.perf_counter() - start
         top_five = hits[:5]
@@ -135,6 +148,8 @@ async def evaluate(
                             "overview" in facets
                             and guidance.recommended_channel
                             == record.recommended_channel
+                            and guidance.alternative_channels
+                            == record.alternative_channels
                         )
                     )
                     and (
@@ -179,23 +194,19 @@ async def evaluate(
                 and response.booking_suggestion is None
                 and response.resolved_task is None
             )
-        correct = response.status == case.expected_status
-        if case.expected_status == "answered":
-            correct = correct and cited == {case.expected_record}
-            if case.expected_section:
-                correct = correct and any(
-                    source.section == case.expected_section
-                    for source in response.sources
-                )
+        correct = case.matches(response)
+        expects_source = case.expected_status == "answered"
         results.append(
             CaseResult(
                 id=case.id,
                 expected_status=case.expected_status,
                 actual_status=response.status,
                 correct=correct,
+                original_match=case.originalMatch(response),
+                refusal_reason=response.refusal_reason,
                 source_valid=source_valid,
                 retrieved_expected=(case.expected_record in record_ids)
-                if case.expected_record
+                if expects_source
                 else None,
                 unsupported_answer=case.expected_status != "answered"
                 and response.status == "answered",
@@ -208,10 +219,10 @@ async def evaluate(
                 record_recalled_at_5=any(
                     hit.chunk.record_id == case.expected_record for hit in top_five
                 )
-                if case.expected_record
+                if expects_source
                 else None,
-                section_recalled=bool(ranks) if case.expected_record else None,
-                reciprocal_rank=reciprocal if case.expected_record else None,
+                section_recalled=bool(ranks) if expects_source else None,
+                reciprocal_rank=reciprocal if expects_source else None,
                 retrieval_seconds=retrieval_seconds,
                 answer_seconds=answer_seconds,
             )
@@ -326,10 +337,19 @@ async def calibrate(
 def loadSplit(split: str) -> list[EvaluationCase]:
     """Keep original labels intact while adding the frozen milestone cases."""
     path = REPO_ROOT / "knowledge_base/evaluation"
+    if split == "turn_development":
+        return loadCases(path / "turn_development.jsonl")
+    if split == "compatibility":
+        return loadCases(path / "test_cases.jsonl")
     cases = loadCases(path / f"{split}.jsonl")
     if split in {"development", "acceptance"}:
         cases += loadCases(path / f"hybrid_{split}.jsonl")
     return cases
+
+
+def calibrationCases() -> list[EvaluationCase]:
+    """Extend the original benchmark with conversation development cases only."""
+    return loadSplit("development") + loadSplit("turn_development")
 
 
 def casesHash(cases: list[EvaluationCase]) -> str:

@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "mock-chequing",
+    "source_reference": "mock://banking/chequing",
+    "title": "Open a sample chequing account",
+    "provenance": "mock",
+    "version": "2",
+    "reviewed_at": "2026-12-18"
+  },
+  {
+    "source_id": "mock-debit",
+    "source_reference": "mock://banking/debit",
+    "title": "Replace a damaged sample debit card",
+    "provenance": "mock",
+    "version": "3",
+    "reviewed_at": "2026-12-19"
+  },
+  {
+    "source_id": "mock-tfsa",
+    "source_reference": "mock://banking/tfsa",
+    "title": "Open a sample TFSA",
+    "provenance": "mock",
+    "version": "2",
+    "reviewed_at": "2026-12-18"
+  },
+  {
+    "source_id": "mock-cash",
+    "source_reference": "mock://banking/cash",
+    "title": "Withdraw sample cash",
+    "provenance": "mock",
+    "version": "2",
+    "reviewed_at": "2026-12-18"
+  },
+  {
+    "source_id": "mock-balance",
+    "source_reference": "mock://banking/balance",
+    "title": "Check a sample account balance",
+    "provenance": "mock",
+    "version": "2",
+    "reviewed_at": "2026-12-18"
+  },
+  {
+    "source_id": "mock-access",
+    "source_reference": "mock://banking/access",
+    "title": "Get help with sample online banking access",
+    "provenance": "mock",
+    "version": "3",
+    "reviewed_at": "2026-12-19"
+  },
+  {
+    "source_id": "mock-appointment",
+    "source_reference": "mock://banking/appointment",
+    "title": "Prepare a general sample branch appointment",
+    "provenance": "mock",
+    "version": "2",
+    "reviewed_at": "2026-12-18"
+  }
+]

@@ -12,7 +12,16 @@ def chunkRecords(records: list[KnowledgeRecord], embedder: Embedder) -> list[Chu
     chunks = []
     for record in records:
         sections = {
-            "overview": [record.content, record.channel_reason],
+            "overview": [
+                record.content,
+                record.channel_reason,
+                f"Primary channel: {record.recommended_channel}."
+                + (
+                    f" Alternatives: {', '.join(record.alternative_channels)}."
+                    if record.alternative_channels
+                    else ""
+                ),
+            ],
             "procedure": [f"{i}. {step}" for i, step in enumerate(record.steps, 1)],
             "preparation": record.preparation_checklist,
         }

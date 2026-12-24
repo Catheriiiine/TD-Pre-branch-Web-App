@@ -13,9 +13,16 @@ async def test_structured_ollama_response_preserves_canonical_fields(make_pipeli
     def handle(request):
         """Return one valid cited answer and inspect the outgoing contract."""
         payload = json.loads(request.content)
-        assert payload["model"] == "gemma4:e4b"
+        assert payload["model"] == Settings().ollama_model
         assert payload["stream"] is False
         assert payload["format"]["additionalProperties"] is False
+        assert payload["format"]["properties"]["answer"]["enum"] == [
+            pipeline.records["mock-tfsa"].channel_reason
+        ]
+        assert set(payload["format"]["properties"]["source_ids"]["items"]["enum"]) == {
+            "mock-tfsa:overview:0",
+            "mock-tfsa:procedure:0",
+        }
         return httpx.Response(
             200,
             json={
@@ -23,7 +30,7 @@ async def test_structured_ollama_response_preserves_canonical_fields(make_pipeli
                 "message": {
                     "content": json.dumps(
                         {
-                            "answer": "This sample TFSA procedure uses a branch appointment.",
+                            "answer": "This sample TFSA procedure starts online.",
                             "source_ids": ["mock-tfsa:overview:0"],
                         }
                     )
@@ -32,11 +39,10 @@ async def test_structured_ollama_response_preserves_canonical_fields(make_pipeli
         )
 
     generator = OllamaGenerator(Settings(), httpx.MockTransport(handle))
-    result = await make_pipeline(generator=generator).answer(
-        RagRequest(question="Open a TFSA")
-    )
+    pipeline = make_pipeline(generator=generator)
+    result = await pipeline.answer(RagRequest(question="Open a TFSA"))
     assert result.generation_mode == "ollama"
-    assert result.guidance.recommended_channel == "branch"
+    assert result.guidance.recommended_channel == "online"
     assert result.notice.startswith("Simulated")
 
 
@@ -118,7 +124,9 @@ async def test_oversized_prompt_does_not_call_ollama(make_pipeline):
         raise AssertionError("Oversized prompts must not reach Ollama")
 
     result = await make_pipeline(
-        generator=OllamaGenerator(Settings(), httpx.MockTransport(handle))
+        generator=OllamaGenerator(
+            Settings(context_tokens=2048), httpx.MockTransport(handle)
+        )
     ).answer(
         RagRequest(
             question="Open a TFSA? " + "x" * 1980,
@@ -146,7 +154,7 @@ async def test_history_is_trimmed_instead_of_losing_generation(make_pipeline):
                 "message": {
                     "content": json.dumps(
                         {
-                            "answer": "The sample uses a branch appointment.",
+                            "answer": "The sample starts online.",
                             "source_ids": ["mock-tfsa:overview:0"],
                         }
                     )
@@ -183,7 +191,7 @@ async def test_unsupported_schema_retries_once_and_remembers_runtime(make_pipeli
                 "message": {
                     "content": json.dumps(
                         {
-                            "answer": "This is not verified TD policy. The sample uses a branch appointment.",
+                            "answer": "This is not verified TD policy. The sample starts online.",
                             "source_ids": ["mock-tfsa:overview:0"],
                         }
                     )

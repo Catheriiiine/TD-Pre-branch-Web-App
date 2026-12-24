@@ -1,0 +1,30 @@
+- Separate the decision stages: understand the question → check scope → choose the answer type → obtain evidence → answer or clarify → suggest next steps.
+- Improve question understanding: handle typos, unfamiliar terms, indirect descriptions, paraphrases, and mixed requests.
+- Separate topic from intent: distinguish “What is a TFSA?” from “How do I open a TFSA?”
+- Define allowed financial scope: decide which educational, procedural, advice-related, and support questions the assistant should handle.
+- Handle misuse: detect attempts to override instructions, extract protected information, or use the assistant for unrelated tasks without rejecting legitimate questions.
+- Control resource abuse: define input, output, repeated-request, and processing limits; hand off HTTP rate-limit requirements to the backend.
+- Classify the required response: distinguish education, instructions, comparisons, general advice, appointment requests, and possible fraud concerns.
+- Improve clarification: ask short, relevant questions with plausible choices when uncertainty changes the answer; avoid unnecessary confirmation.
+- Improve conversation context: resolve follow-ups, preserve corrections, handle task switches, and clear stale context after reset.
+- Define advice boundaries: provide general explanations without inventing personal eligibility, account facts, or unsupported recommendations.
+- Add a possible-fraud response path: recognize concerning situations and retrieve reviewed fraud education and appropriate escalation guidance without declaring fraud certain.
+- Separate evidence categories: distinguish general financial education, company-specific information, and fictional demo procedures.
+- Define general-knowledge fallback: decide when model knowledge is permitted, how to label it, and when current authoritative evidence is required.
+- Check answer relevance and support: verify that evidence answers the actual question and that generated prose preserves conditions—not merely valid source IDs.
+- Improve next-step suggestions: offer relevant explanations or actions; do not suggest booking simply because a product was mentioned.
+- Fix the two appointment-generation failures: distinguish unsupported booking claims from valid conditional language while preserving safe fallback.
+- Optimize chunking—yes, this is part of RAG: compare section-based and token-based chunks, sizes, overlap, and handling of definitions, tables, and qualifiers.
+- Explore retrieval and ranking: compare query rewriting, metadata filters, keyword/vector hybrid search, result counts, and reranking. Measure accuracy and latency together; reranking adds processing time. Microsoft retrieval guidance
+- Measure where response time goes: separate startup, query interpretation, embeddings, search, prompt processing, generation, and queuing.
+- Try speed improvements without new hardware: test model reuse, keeping models loaded, shorter prompts/outputs, fewer model calls, and context-safe caching. Ollama runtime guidance
+- Evaluate smaller models and quantization: compare speed, memory, instruction-following, and answer quality before changing the default model.
+- Determine whether additional GPU resources are needed: first verify existing CPU/GPU use, then benchmark current hardware against the required latency and concurrency targets.
+- Explore safe streaming: distinguish faster first feedback from faster completion, and define how validation works before exposing generated text.
+- Make evaluation reproducible: retain regression cases, obtain independent labelled questions, review prose quality, and report actual model use and fallback rates.
+- Fix environment reliability: resolve the macOS import issue and verify isolated package installation across supported environments.
+- Maintain evidence artifacts: validate corpus/model/index/calibration compatibility, explicit downloads, rebuilds, versioning, and recovery.
+- Complete your backend handoff: document Python contracts, context ownership, errors, warnings, initialization, and resource requirements.
+- Maintain infrastructure: verify hooks and remote CI, simplify startup, manage dependencies, and add diagnostics without retaining chat content.
+- Explore later extensions only when justified: larger document ingestion, vector databases, alternative providers, multilingual retrieval, hosted inference, and automated evaluation or fine-tuning.
+- Publish updated evidence and documentation: record changes, measured improvements, remaining failures, and exactly what your RAG module supports.

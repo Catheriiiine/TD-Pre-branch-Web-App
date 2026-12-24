@@ -1,0 +1,45 @@
+[
+  {
+    "id": "template-procedure",
+    "title": "Complete the example banking task",
+    "kind": "procedure",
+    "topic": "example_topic",
+    "task": "example_task",
+    "scope": {
+      "actions": ["complete the example task"],
+      "excludes": ["cancel the example task"]
+    },
+    "keywords": [
+      "example banking topic",
+      "example banking task"
+    ],
+    "content": "Replace with the simulated procedure overview.",
+    "recommended_channel": "branch",
+    "channel_reason": "Replace with the reason this sample procedure uses this channel.",
+    "steps": [
+      "Replace with an ordered simulated step."
+    ],
+    "preparation_checklist": [
+      "Replace with a sample preparation item."
+    ],
+    "appointment_purpose": "example_task",
+    "coverage": [
+      "procedure",
+      "channel",
+      "preparation"
+    ],
+    "exclusions": [
+      "fees",
+      "limits",
+      "eligibility",
+      "timing"
+    ],
+    "provenance": "mock",
+    "version": "1",
+    "review_status": "draft",
+    "source_reference": "mock://templates/example",
+    "source_title": "Example simulated procedure",
+    "reviewed_at": null,
+    "published_at": null
+  }
+]

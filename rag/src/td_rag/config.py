@@ -15,7 +15,7 @@ BM25_B = 0.75
 RRF_K = 60
 DENSE_TEXT_VERSION = "source-sections-v1"
 LEXICAL_VERSION = "unicode-bm25-v1"
-RETRIEVAL_VERSION = "catalogue-sections-v3"
+RETRIEVAL_VERSION = "catalogue-sections-v4"
 MAX_SOURCES = 3
 MAX_HISTORY = 6
 MAX_MESSAGE = 2000
@@ -26,7 +26,7 @@ OUTPUT_TOKENS = 384
 PROMPT_OVERHEAD_TOKENS = 256
 CONNECT_TIMEOUT = 5
 SCHEMA_VERSION = 3
-CHUNK_VERSION = "sections-v2"
+CHUNK_VERSION = "sections-v3"
 MOCK_NOTICE = "Simulated guidance from mock records; not verified TD policy."
 
 
@@ -51,9 +51,12 @@ class Settings(BaseSettings):
     model_revision: str = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
     generator: Literal["template", "ollama"] = "template"
     ollama_url: str = "http://127.0.0.1:11434"
-    ollama_model: str = "gemma4:e4b"
+    ollama_model: str = "qwen3:1.7b"
     ollama_think: bool = False
-    generation_timeout: float = Field(default=120, gt=0)
+    generation_timeout: float = Field(default=9, gt=0)
+    context_tokens: int = Field(default=CONTEXT_TOKENS, ge=2048)
+    intent_tokens: int = Field(default=32, ge=16, le=128)
+    output_tokens: int = Field(default=64, gt=0, le=OUTPUT_TOKENS)
 
     @field_validator(
         "catalog_path", "corpus_path", "education_path", "cache_dir", "calibration_path"

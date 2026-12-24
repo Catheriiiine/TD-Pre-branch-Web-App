@@ -1,12 +1,14 @@
 """Comparable dense, lexical and fused retrieval with separate evidence scores."""
 
 from dataclasses import dataclass
+from time import perf_counter
 from typing import Literal
 
 from td_rag.config import CANDIDATE_CHUNKS, RRF_K, TOP_CHUNKS
 from td_rag.interfaces import Embedder, SearchHit
 from td_rag.retrieval.vector_index import VectorIndex, normalizeVectors
 from td_rag.schemas import RagError
+from td_rag.timing import recordTime
 
 
 @dataclass
@@ -23,11 +25,17 @@ class LocalRetriever:
 
     def candidates(self, query: str) -> list[SearchHit]:
         """Keep the candidate pool available for section selection after search."""
+        start = perf_counter()
         vector = normalizeVectors(self.embedder.encode([query], query=True))[0]
+        recordTime("embedding", start)
         if len(vector) != self.index.vectors.shape[1]:
             raise RagError("model_mismatch", "Query model and index dimensions differ")
+        start = perf_counter()
         dense = self.index.vectors @ vector
+        recordTime("dense", start)
+        start = perf_counter()
         lexical = self.index.lexical.score(query)
+        recordTime("bm25", start)
         dense_order = sorted(
             range(len(dense)), key=lambda i: (-float(dense[i]), self.index.chunks[i].id)
         )[:CANDIDATE_CHUNKS]

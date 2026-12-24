@@ -1,0 +1,550 @@
+{
+  "$defs": {
+    "DefinitionSection": {
+      "additionalProperties": false,
+      "description": "The supported educational section type.",
+      "properties": {
+        "type": {
+          "const": "definition",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "title": "DefinitionSection",
+      "type": "object"
+    },
+    "EducationRecord": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "review_status": {
+                "const": "source_reviewed"
+              }
+            },
+            "required": [
+              "review_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reviewed_at": {
+                "format": "date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "reviewed_at"
+            ]
+          }
+        }
+      ],
+      "description": "A sourced definition, with no procedural or booking fields.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "const": "education",
+          "title": "Kind",
+          "type": "string"
+        },
+        "topic": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Topic",
+          "type": "string"
+        },
+        "task": {
+          "default": null,
+          "title": "Task",
+          "type": "null"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Keywords",
+          "type": "array"
+        },
+        "scope": {
+          "default": null,
+          "title": "Scope",
+          "type": "null"
+        },
+        "content": {
+          "const": "",
+          "default": "",
+          "title": "Content",
+          "type": "string"
+        },
+        "recommended_channel": {
+          "default": null,
+          "title": "Recommended Channel",
+          "type": "null"
+        },
+        "alternative_channels": {
+          "items": {
+            "enum": [
+              "online",
+              "atm",
+              "phone",
+              "branch"
+            ],
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Alternative Channels",
+          "type": "array"
+        },
+        "channel_reason": {
+          "const": "",
+          "default": "",
+          "title": "Channel Reason",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Steps",
+          "type": "array"
+        },
+        "preparation_checklist": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Preparation Checklist",
+          "type": "array"
+        },
+        "appointment_purpose": {
+          "default": null,
+          "title": "Appointment Purpose",
+          "type": "null"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/DefinitionSection"
+          },
+          "minItems": 1,
+          "title": "Sections",
+          "type": "array"
+        },
+        "coverage": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Coverage",
+          "type": "array"
+        },
+        "exclusions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "provenance": {
+          "const": "public_education",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "review_status": {
+          "enum": [
+            "source_reviewed",
+            "draft"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "source_reference": {
+          "pattern": "^https://[^/\\s]+(?:/.*)?$",
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "source_title": {
+          "minLength": 1,
+          "title": "Source Title",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "topic",
+        "keywords",
+        "sections",
+        "provenance",
+        "version",
+        "review_status",
+        "source_reference",
+        "source_title"
+      ],
+      "title": "EducationRecord",
+      "type": "object"
+    },
+    "KnowledgeSection": {
+      "additionalProperties": false,
+      "description": "One authored section whose qualifiers stay with its evidence.",
+      "properties": {
+        "type": {
+          "enum": [
+            "definition",
+            "overview",
+            "procedure",
+            "preparation"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "title": "KnowledgeSection",
+      "type": "object"
+    },
+    "ProcedureRecord": {
+      "additionalProperties": false,
+      "description": "A mock procedure; its topic can be resolved through the task catalogue.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "const": "procedure",
+          "default": "procedure",
+          "title": "Kind",
+          "type": "string"
+        },
+        "topic": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Topic"
+        },
+        "task": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Task",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Keywords",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/ProcedureScope"
+        },
+        "content": {
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "recommended_channel": {
+          "enum": [
+            "online",
+            "atm",
+            "phone",
+            "branch"
+          ],
+          "title": "Recommended Channel",
+          "type": "string"
+        },
+        "alternative_channels": {
+          "items": {
+            "enum": [
+              "online",
+              "atm",
+              "phone",
+              "branch"
+            ],
+            "type": "string"
+          },
+          "title": "Alternative Channels",
+          "type": "array"
+        },
+        "channel_reason": {
+          "minLength": 1,
+          "title": "Channel Reason",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "preparation_checklist": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Preparation Checklist",
+          "type": "array"
+        },
+        "appointment_purpose": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Appointment Purpose"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/KnowledgeSection"
+          },
+          "maxItems": 0,
+          "title": "Sections",
+          "type": "array"
+        },
+        "coverage": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Coverage",
+          "type": "array"
+        },
+        "exclusions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "provenance": {
+          "const": "mock",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "review_status": {
+          "enum": [
+            "sample_reviewed",
+            "draft"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "source_reference": {
+          "pattern": "^mock://.+",
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "source_title": {
+          "default": "",
+          "title": "Source Title",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "task",
+        "keywords",
+        "scope",
+        "content",
+        "recommended_channel",
+        "channel_reason",
+        "steps",
+        "preparation_checklist",
+        "provenance",
+        "version",
+        "review_status",
+        "source_reference"
+      ],
+      "title": "ProcedureRecord",
+      "type": "object"
+    },
+    "ProcedureScope": {
+      "additionalProperties": false,
+      "description": "Literal action cues and conditions used after semantic retrieval.",
+      "properties": {
+        "actions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        },
+        "excludes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Excludes",
+          "type": "array"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequiredCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "actions"
+      ],
+      "title": "ProcedureScope",
+      "type": "object"
+    },
+    "RequiredCondition": {
+      "additionalProperties": false,
+      "description": "One source prerequisite, with alternative ways a customer can state it.",
+      "properties": {
+        "phrases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Phrases",
+          "type": "array"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phrases",
+        "question"
+      ],
+      "title": "RequiredCondition",
+      "type": "object"
+    }
+  },
+  "items": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/ProcedureRecord"
+      },
+      {
+        "$ref": "#/$defs/EducationRecord"
+      }
+    ]
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "minItems": 1
+}

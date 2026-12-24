@@ -185,7 +185,8 @@ async def test_definition_opening_and_preparation_have_distinct_evidence(
         )
     )
     assert opening.resolved_task == "open_tfsa"
-    assert opening.booking_suggestion
+    assert opening.booking_suggestion is None
+    assert opening.guidance.recommended_channel == "online"
     assert {s.section for s in opening.sources} == {"procedure", "overview"}
     assert opening.guidance.preparation_checklist == []
     preparation = await education_pipeline.answer(

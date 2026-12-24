@@ -13,6 +13,15 @@ EXCLUDED_TOPIC = re.compile(
     re.IGNORECASE,
 )
 QUERY_ALIASES = (
+    (r"\baccts?\b", "account"),
+    (r"\bdocs?\b", "documents"),
+    (r"\bneed 2\b", "need to"),
+    (r"\bgo in\b", "visit a branch"),
+    (r"\blost (my |the )?password\b", "forgot my password"),
+    (r"\bwhat(?:'s| is) next\b", "next steps"),
+    (r"\bit's\b", "it is"),
+    (r"\b(?:actually|sorry),? (?:i meant |i mean )?", ""),
+    (r"\b(?:signing|logging) in\b", "sign in"),
     (r"\bwhat's\b", "what is"),
     (r"\bget into (?:my |the )?banking profile\b", "sign in to online banking"),
     (r"\b(savings|chequing|checking) accounts\b", r"\1 account"),

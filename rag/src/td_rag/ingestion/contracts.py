@@ -48,6 +48,7 @@ class EducationRecord(KnowledgeRecord):
     content: Literal[""] = ""
     channel_reason: Literal[""] = ""
     recommended_channel: None = None
+    alternative_channels: list[Channel] = Field(default_factory=list, max_length=0)
     appointment_purpose: None = None
     steps: list[str] = Field(default_factory=list, max_length=0)
     preparation_checklist: list[str] = Field(default_factory=list, max_length=0)

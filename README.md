@@ -1,8 +1,8 @@
 # TD-Pre-branch-Web-App
 
-A TD-inspired **university frontend prototype**. Explore scripted banking questions, sample service-channel recommendations, and a simulated branch appointment.
+A TD-inspired **university prototype** with a standalone frontend and a separate local RAG package. Explore scripted banking questions, sample service-channel recommendations, and a simulated branch appointment.
 
-**Not affiliated with TD. All guidance, branches, and appointments are simulated. Do not enter personal or account information.**
+**Not affiliated with TD. Procedures, branches, and appointments are simulated. Standalone RAG also includes source-backed financial definitions. Do not enter personal or account information.**
 
 ## Pre commits
 Before you start, run the pre commit setup to make sure our code style matches, check out the PRECOMMIT.md file.
@@ -34,7 +34,7 @@ pre-commit run --all-files
 
 ## Current milestone
 
-The only runnable application is `frontend/`. It works without Python, an API key, environment variables, or a backend server.
+The web application is `frontend/`. It works without Python, an API key, environment variables, or a backend server.
 
 - Responsive Next.js interface with reusable components and a green-and-white theme.
 - Seven scripted banking examples, covering online banking, ATM, phone, and branch channels.
@@ -44,9 +44,29 @@ The only runnable application is `frontend/`. It works without Python, an API ke
 - Loading, unsupported-question, validation, and empty-availability states.
 - Temporary React state only. Refresh or New conversation clears the demo.
 
-This is **not an AI chatbot yet**. Typed questions match the displayed scripts exactly, ignoring case and terminal punctuation. Other input gets an explicit unsupported response. There is no intent detection, retrieval, LLM inference, account access, real reservation, or persistence.
+The **web interface is not connected to AI yet**. Typed questions match the displayed scripts exactly, ignoring case and terminal punctuation. Other input gets an explicit unsupported response. The frontend has no intent detection, retrieval, LLM inference, account access, real reservation, or persistence. The separate `rag/` package now provides local hybrid semantic/BM25 retrieval, source-backed definitions, mock procedure responses, and an optional Ollama generator through Python and CLI interfaces.
 
-## Run locally
+## Run the standalone RAG
+
+Python 3.12 is required. Run from the repository root:
+
+```bash
+python3.12 -m venv rag/.venv
+rag/.venv/bin/python -m pip install -c rag/constraints.txt -e './rag[dev,embeddings]'
+rag/.venv/bin/python -m td_rag prepare
+rag/.venv/bin/python -m td_rag index
+rag/.venv/bin/python -m td_rag chat --generator template
+```
+
+`prepare` explicitly downloads the pinned BGE model. Later queries work offline. The committed calibration applies to the current 13-document corpus; after changing data, run `calibrate` with development cases before evaluation.
+
+For conversational answers, start local Ollama, run `ollama pull qwen3:1.7b` once, and select `chat --generator ollama`. Wait for the prompt before submitting a question. See the [timing and compatibility report](docs/rag-compatibility.md) and [RAG setup](rag/README.md#macos-editable-install-troubleshooting).
+
+For the JSON catalogue, authoring templates, and appointment-button contract, see the [catalogue milestone report](docs/rag-catalogue-validation.md).
+
+See [RAG setup, tests, and integration](rag/README.md) and [RAG architecture](docs/rag-architecture.md). RAG dependencies stay in `rag/.venv`. No FastAPI service is included.
+
+## Run the frontend locally
 
 Prerequisites: Node.js 22 or newer compatible with the installed Next.js release, and npm. The project was validated with Node.js 22.
 
@@ -93,8 +113,8 @@ npm run start
 ```text
 frontend/          Active Next.js app, mock fixtures, and frontend tests
 backend/           Future backend documentation and preserved inactive Python drafts
-rag/               Future RAG ownership and integration notes; documentation only
-knowledge_base/    Future source-data requirements; documentation only
+rag/               Active standalone Python RAG package, CLI, tests, and calibration
+knowledge_base/    Mock procedures, public educational definitions, evaluation datasets
 docs/              Architecture, milestone inventory, and demo guide
 AGENTS.md          Current scope and conventions for future coding sessions
 plan.md            User-owned original full-stack plan; preserved unchanged
@@ -121,7 +141,7 @@ For online, ATM, and phone examples, try chequing accounts, cash withdrawal, and
 - [Current MVP and future milestones](docs/scope-map.md)
 - [Demo guide and limitations](docs/demo-guide.md)
 - [Backend status](backend/README.md)
-- [Future RAG design](rag/README.md)
-- [Future knowledge-base requirements](knowledge_base/README.md)
+- [RAG setup and integration](rag/README.md)
+- [Knowledge-base format and review rules](knowledge_base/README.md)
 
 The existing [MIT license](LICENSE) is preserved.

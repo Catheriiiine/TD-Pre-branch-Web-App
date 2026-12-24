@@ -8,6 +8,7 @@ from td_rag.schemas import (
     ClarificationChoice,
     Guidance,
     KnowledgeRecord,
+    PendingClarification,
     RagResponse,
     SourceReference,
 )
@@ -21,12 +22,13 @@ def clarification(records: list[KnowledgeRecord], hint: IntentHint) -> RagRespon
     for record in records:
         if hint.topic and record.topic != hint.topic:
             continue
+        action = record.title[0].lower() + record.title[1:]
         if record.kind == "education":
             question = record.title
         elif hint.question_type == "preparation":
-            question = f"What should I bring for {record.title.lower()}?"
+            question = f"What should I bring to {action}?"
         else:
-            question = f"What is the procedure to {record.title.lower()}?"
+            question = f"How do I {action}?"
         choices.append(
             ClarificationChoice(id=record.id, label=question, question=question)
         )
@@ -39,6 +41,13 @@ def clarification(records: list[KnowledgeRecord], hint: IntentHint) -> RagRespon
         if choices
         else "Please clarify the banking topic and what you want to know.",
         clarification_choices=choices,
+        pending=PendingClarification(
+            question="Which question would you like help with?",
+            topic=hint.topic,
+            choices=choices,
+        )
+        if choices
+        else None,
     )
 
 
@@ -72,6 +81,11 @@ def conditionalChannel(
         question_type=hint.question_type,
         answer=f"{MOCK_NOTICE}\n\n{record.content} {record.channel_reason} {record.scope.condition.question}",
         resolved_topic=record.topic,
+        pending=PendingClarification(
+            question=f"How do I {record.title[0].lower() + record.title[1:]}?",
+            topic=record.topic,
+            task=record.task,
+        ),
         sources=sourceReferences(record, chunks),
     )
 
@@ -98,16 +112,24 @@ def assembleResponse(
             )
         elif hint.facet == "overview":
             guidance.recommended_channel = record.recommended_channel
+            guidance.alternative_channels = record.alternative_channels
             guidance.reason = record.channel_reason
-            text = f"Sample channel: {record.recommended_channel}. {record.content} {record.channel_reason}"
+            text = f"{record.content} {record.channel_reason}"
+            channels = ", ".join(
+                [record.recommended_channel, *record.alternative_channels]
+            )
+            text += f"\nChannels in the demo: {channels}."
+            if hint.booking_info and "appointment" not in record.content.casefold():
+                text += " The sample does not state that an appointment is required."
         else:
             guidance.recommended_channel = record.recommended_channel
+            guidance.alternative_channels = record.alternative_channels
             guidance.reason = record.channel_reason
             guidance.steps = record.steps
             text = "Sample procedure:\n" + "\n".join(
                 f"{i}. {step}" for i, step in enumerate(record.steps, 1)
             )
-        if not hint.declines_booking and (
+        if not (hint.declines_booking or hint.booking_info or hint.corrected) and (
             hint.question_type == "appointment"
             or (
                 hint.question_type in {"procedure", "channel"}

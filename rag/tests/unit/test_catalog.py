@@ -44,6 +44,7 @@ def customSettings(tmp_path, records):
         "task": "open_pocket_safe",
         "appointment_purpose": "open_pocket_safe",
         "recommended_channel": "branch",
+        "alternative_channels": [],
         "keywords": ["pocket safe"],
         "content": "This fictional pocket safe procedure starts with a sample branch discussion.",
         "channel_reason": "The fictional procedure uses a branch.",
@@ -178,8 +179,8 @@ async def test_unknown_or_conflicting_caller_context_needs_clarification(
     ("question", "has_action"),
     [
         ("Please book an appointment for a TFSA", True),
-        ("How do I open a TFSA?", True),
-        ("Does opening a TFSA need a branch?", True),
+        ("How do I open a TFSA?", False),
+        ("Does opening a TFSA need a branch?", False),
         ("What should I bring for a TFSA appointment?", False),
         ("How do I open a TFSA? Do not book an appointment.", False),
     ],

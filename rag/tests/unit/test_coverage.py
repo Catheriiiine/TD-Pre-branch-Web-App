@@ -60,7 +60,8 @@ async def test_only_established_damage_can_activate_replacement(make_pipeline):
     question = "Please replace my cracked debit card."
     damaged = await pipeline.answer(RagRequest(question=question))
     assert damaged.status == "answered" and damaged.guidance.steps
-    assert damaged.booking_suggestion.purpose == "replace_debit"
+    assert damaged.booking_suggestion is None
+    assert damaged.guidance.recommended_channel == "online"
     assert {s.record_id for s in damaged.sources} == {"mock-debit"}
 
     history = [ConversationTurn(role="user", content=question)]
@@ -114,7 +115,8 @@ async def test_action_match_cannot_cover_another_service_or_condition(
 async def test_condition_report_without_action_verb_uses_current_turn(make_pipeline):
     pipeline = make_pipeline(task="replace_debit")
     damaged = await pipeline.answer(RagRequest(question="My debit card is broken."))
-    assert damaged.booking_suggestion.purpose == "replace_debit"
+    assert damaged.booking_suggestion is None
+    assert damaged.guidance.recommended_channel == "online"
     correction = await pipeline.answer(
         RagRequest(
             question="Actually someone took it.", active_task=damaged.resolved_task
