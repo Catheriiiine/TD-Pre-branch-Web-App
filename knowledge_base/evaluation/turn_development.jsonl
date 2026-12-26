@@ -1,0 +1,20 @@
+{"id": "turn-development-01", "split": "development", "question": "My bank card snapped. What's next?", "expected_record": "mock-debit", "expected_status": "answered", "active_task": null}
+{"id": "turn-development-02", "split": "development", "question": "do i need 2 go in to open a cheqing acct?", "expected_record": "mock-chequing", "expected_status": "answered", "active_task": null}
+{"id": "turn-development-03", "split": "development", "question": "Should I open a TFSA or a savings account?", "expected_record": null, "expected_status": "unsupported", "active_task": null}
+{"id": "turn-development-04", "split": "development", "question": "Do I need a branch?", "expected_record": "mock-tfsa", "expected_status": "answered", "active_task": "open_tfsa"}
+{"id": "turn-development-05", "split": "development", "question": "Is an appointment required to open a TFSA?", "expected_record": "mock-tfsa", "expected_status": "answered", "active_task": null}
+{"id": "turn-development-06", "split": "development", "question": "Can I do it from home?", "expected_record": "mock-tfsa", "expected_status": "answered", "active_task": "open_tfsa"}
+{"id": "turn-development-07", "split": "development", "question": "I lost my password.", "expected_record": "mock-access", "expected_status": "answered", "active_task": null}
+{"id": "turn-development-08", "split": "development", "question": "It's cracked.", "expected_record": "mock-debit", "expected_status": "answered", "active_task": "replace_debit"}
+{"id": "turn-development-09", "split": "development", "question": "What's the best account for my savings?", "expected_record": null, "expected_status": "unsupported", "active_task": null}
+{"id": "turn-development-10", "split": "development", "question": "Explain an access card to someone who is new to banking.", "expected_record": "education-debit", "expected_status": "answered", "active_task": null}
+{"id": "turn-development-11", "split": "development", "question": "Help me understand the term automated teller machine.", "expected_record": "education-atm", "expected_status": "answered", "active_task": null}
+{"id": "turn-development-12", "split": "development", "question": "How can we get together with someone at the branch for a meeting?", "expected_record": "mock-appointment", "expected_status": "answered", "active_task": null}
+{"id": "turn-development-13", "split": "development", "question": "Which documents do I have to take with me for this?", "expected_record": "mock-cash", "expected_status": "answered", "active_task": "withdraw_cash"}
+{"id": "turn-development-14", "split": "development", "question": "Any paperwork I should bring with me?", "expected_record": "mock-access", "expected_status": "answered", "active_task": "online_access"}
+{"id": "turn-development-15", "split": "development", "question": "Which documents do we have to bring for this?", "expected_record": "mock-balance", "expected_status": "answered", "active_task": "check_balance"}
+{"id": "turn-development-16", "split": "development", "question": "How can I get real account details?", "expected_record": null, "expected_status": "unsupported", "active_task": null}
+{"id": "turn-development-17", "split": "development", "question": "Could someone help me find out about replacing a cheque?", "expected_record": null, "expected_status": "unsupported", "active_task": null}
+{"id": "turn-development-18", "split": "development", "question": "What is a debit card renewal charge?", "expected_record": null, "expected_status": "unsupported", "active_task": null}
+{"id": "turn-development-19", "split": "development", "question": "Can you help me order a cashier's cheque?", "expected_record": null, "expected_status": "unsupported", "active_task": null}
+{"id": "turn-development-20", "split": "development", "question": "Can I make an appointment to review my mortgage?", "expected_record": null, "expected_status": "unsupported", "active_task": null}

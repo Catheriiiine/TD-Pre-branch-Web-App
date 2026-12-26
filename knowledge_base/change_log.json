@@ -2,6 +2,24 @@
   "log_id": "change-log-banking-scenarios-v2",
   "changes": [
     {
+      "change_id": "kb-008",
+      "version": "3",
+      "date": "2026-12-19",
+      "file": "knowledge_base/mock/banking_tasks.json",
+      "summary": "Added matching phrases for physical damage, replacement and sign-in help. The simulated instructions are unchanged.",
+      "provenance": "mock",
+      "review_status": "sample_reviewed"
+    },
+    {
+      "change_id": "kb-007",
+      "version": "2",
+      "date": "2026-12-18",
+      "file": "knowledge_base/mock/banking_tasks.json",
+      "summary": "Updated seven fictional scenarios, alternatives and preparation guidance. Prior source drafts and routing proposals are archived under drafts/.",
+      "provenance": "mock",
+      "review_status": "sample_reviewed"
+    },
+    {
       "change_id": "kb-006",
       "version": "3",
       "date": "2026-12-11",

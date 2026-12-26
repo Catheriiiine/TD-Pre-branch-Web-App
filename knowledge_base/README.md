@@ -1,105 +1,64 @@
-# Knowledge base — future milestone
+# Standalone RAG knowledge base
 
-This directory contains documentation and future source-data records.
-It is **not loaded by the active Next.js frontend**.
+The catalogue selects seven fictional procedures and six public educational definitions. This university prototype cannot access accounts, verify banking policy or reserve appointments. The scripted frontend is separate.
 
-## Active records
+## Catalogue and authoring tools
 
-The future backend loader is designed to read:
-
-```text
-knowledge_base/knowledge_base.json
+```mermaid
+flowchart LR
+    Catalog[catalog.json] --> Mock[Mock procedures]
+    Catalog --> Education[Reviewed definitions]
+    Mock --> Validate[validate-kb]
+    Education --> Validate
+    Registry[Mock source registry] --> Validate
+    Tests[Evaluation labels] --> Validate
+    Validate --> Index[Explicit index build]
+    Rules[Safety messages] --> Safety[Before retrieval]
+    Safety -->|Ordinary question| Search[Hybrid search]
+    Index --> Search
+    Safety -->|Sensitive or urgent| Stop[Decline and show safety message]
 ```
 
-That file contains complete mock records with `loader_active: true`.
+- `catalog.json` owns task IDs, topic IDs, aliases and paths to active content. Paths are relative to the catalogue. Aliases help retrieval and cannot support citations.
+- `mock/banking_tasks.json` contains reviewed sample procedures. Use `task` for a catalogue ID. The migration mapped the former `intent` field to `task`. Keep stable document IDs, `mock` provenance, `mock://` citations and `sample_reviewed` status. Sample review covers the fictional scenario only.
+- `education/concepts.json` contains authored definitions. Keep the public source title, URL, review date, version and `public_education` provenance. Definitions cannot contain procedure, routing or appointment data.
+- `sources/source_registry.json` mirrors each mock document's ID, version, review date, title, provenance and source reference. Change the record and its registry entry together.
+- `rules/security_guidance.json` supplies the reviewed messages for the application safety checks. These messages are separate from retrieval evidence. Restart the process after changing them.
+- `drafts/` preserves the original scenarios, routing proposals, source metadata and public references for review. The old `loader_active` flag has no runtime effect. Neither this directory nor `templates/` can be selected by the active catalogue. Public references require owner, dates, approval evidence, visible citations and an explicit scope decision before customer-facing use.
+- `templates/` contains draft authoring examples. `schemas/` contains editor schemas exported from the RAG models. Keep all generated files synchronized.
 
-Records in `banking_tasks.json` remain public-source drafts.
-They must not be loaded as mock records and must not be presented as approved TD policy.
+## Procedure scope
 
-## Record status
+Use literal `scope.actions` phrases, optional `scope.excludes` phrases and a condition with explicit phrases and a clarification question when needed. Supply overview text, a channel reason, ordered steps and preparation items. The four allowed channels are `online`, `phone`, `atm` and `branch`. Alternatives must be unique and exclude the primary channel.
 
-- **Mock content:** explicitly identified with `provenance: "mock"`
-- **Public education:** stored separately in `concepts.json`
-- **Official public references:** draft only and not yet approved
-- **Source metadata:** not a substitute for internal policy approval
+| Simulated task | Primary | Alternatives |
+| --- | --- | --- |
+| Open chequing | Online | Branch |
+| Replace a physically damaged debit card | Online | Phone, branch |
+| Open TFSA | Online | Phone, branch |
+| Withdraw cash | ATM | Branch |
+| Check balance | Online | Phone, ATM |
+| Get sign-in help | Online | Phone |
+| Request a branch meeting | Online | Phone, branch |
 
-Mock records must never be presented as verified TD policies.
+A branch alternative alone does not trigger a button. A supported explicit appointment request or a procedure recommending a branch as the primary channel can produce `booking_suggestion`. The caller owns the appointment feature. Loss and theft are outside routine replacement.
 
-## File roles
+## Validation and evaluation
 
-- `knowledge_base.json` — active mock task records
-- `banking_tasks.json` — draft public-source reference records
-- `concepts.json` — public educational definitions
-- `decision_rules.json` — simulated channel-routing rules
-- `security_guidance.json` — simulated safety rules
-- `source_registry.json` — source metadata
-- `test_cases.jsonl`, `acceptance.jsonl`, `development.jsonl`, `regression.jsonl`, and the `hybrid_*` JSONL files — test expectations
-- `change_log.json` — knowledge-base change history
-- `test_statuses.json` — response-status definitions
-- `validate.py` — structural and cross-reference validation
-
-## Terminology
-
-Use these field names consistently:
-
-- `intent`: normalized task identifier
-- `active_task`: active task identifier or `null`
-- `active_topic`: active educational topic or `null`
-- `keywords`: matching keywords
-- `recommended_channel`: primary mock channel
-- `alternative_channels`: fallback mock channels
-- `appointment_purpose`: normalized task identifier or `null`
-- `provenance`: `"mock"`, `"public_education"`, or `"official_public_source_reference"`
-- `review_status`: review state
-- `expected_record`: matching record ID or `null`
-
-Do not use `task` and `intent` interchangeably.
-
-Use `active_task` for task-oriented conversations and `active_topic` for educational conversations. Unknown or ambiguous context should use `null`; implementations must not infer unrelated records.
-
-## Data rules
-
-1. Every active record must have a unique `id`.
-2. Every test reference must point to an existing mock or educational record.
-3. Unsupported or ambiguous requests must not answer using an unrelated record.
-4. Never collect passwords, PINs, security codes, or full account numbers.
-5. Never present mock, public-reference, or draft content as live TD policy.
-6. Live account balances, availability, fees, rates, and eligibility must not be fabricated.
-7. `banking_tasks.json` is not loader input unless separately approved and copied into the active loader format.
-8. Public-source records require owner, effective date, internal approval evidence, and a visible citation before promotion.
-
-## Test statuses
-
-The JSONL test suites use these statuses:
-
-- `answered` — return an answer or mock record
-- `unsupported` — explain that the demo cannot perform or verify the live request
-- `clarification_needed` — ask the user to select or clarify an intent or topic
-- `answered_with_security_guidance` — return task guidance and urgent security guidance
-- `refuse_sensitive_information` — do not accept or process credentials or security information
-
-Tests with `expected_record: null` must not retrieve an unrelated record.
-
-## Source promotion
-
-Before moving a public-source draft into active customer-facing use:
-
-1. Recheck the live source.
-2. Confirm publication and effective dates.
-3. Record a page owner or content owner.
-4. Record internal approval and approver.
-5. Keep the approved source reference visible in the response.
-6. Replace or revise conflicting channel-routing fields.
-7. Run `python knowledge_base/validate.py`.
-8. Re-run the full test suite.
-
-Draft status is not promotion. Source metadata is not a substitute for internal approval.
-
-## Validation
-
-Run:
+From the repository root, with the dependencies in `rag/.venv`, run
 
 ```bash
-python knowledge_base/validate.py
+export PYTHONPATH=rag/src
+rag/.venv/bin/python knowledge_base/validate.py
+rag/.venv/bin/python -m td_rag validate-kb --catalog knowledge_base/templates/catalog.json --allow-drafts
+rag/.venv/bin/python -m td_rag kb-schema --kind records > knowledge_base/schemas/records.schema.json
+rag/.venv/bin/python -m td_rag kb-schema --kind catalog > knowledge_base/schemas/catalog.schema.json
 ```
-```
+
+The wrapper runs the same offline checks as `td_rag validate-kb`. The bundled catalogue also checks the source registry, safety messages, evaluation IDs and references. Draft validation never activates a record.
+
+After changing the corpus or catalogue, run `index`, then `calibrate`, then `evaluate --split` for development, acceptance, regression and compatibility. Calibration reads development labels only. Preserve original acceptance data. Record any cases that inform a fix.
+
+The compatibility split loads `evaluation/test_cases.jsonl` without changing the draft labels in `test_statuses.json`. Results show both `original_match` and the active contract check. For a sensitive disclosure or theft, RAG returns `unsupported` with the corresponding `refusal_reason` and `security_guidance`. It returns no routine procedure, citation or booking action. A generic refusal fails the security check.
+
+See [RAG setup and checks](../rag/README.md) and [performance and compatibility results](../docs/rag-compatibility.md).
