@@ -1,0 +1,360 @@
+[
+  {
+    "id": "mock-chequing",
+    "title": "Open a sample chequing account",
+    "task": "open_chequing",
+    "scope": {
+      "actions": [
+        "open",
+        "opening",
+        "start",
+        "set up",
+        "apply",
+        "get started"
+      ],
+      "excludes": [
+        "two owners",
+        "two account holders",
+        "two people",
+        "both names",
+        "joint",
+        "together",
+        "shared ownership",
+        "co-owner"
+      ]
+    },
+    "keywords": [
+      "chequing",
+      "checking",
+      "everyday account"
+    ],
+    "content": "Start the sample chequing account application online. A branch visit may be needed for signing.",
+    "recommended_channel": "online",
+    "channel_reason": "You can compare account options online or ask for help at a simulated branch.",
+    "steps": [
+      "Compare the sample chequing accounts online.",
+      "Start the demo application without entering personal data.",
+      "Check whether the sample application asks for a branch visit for signing."
+    ],
+    "preparation_checklist": [
+      "Review the sample identity-document checklist.",
+      "Prepare questions about your everyday banking needs."
+    ],
+    "appointment_purpose": "open_chequing",
+    "provenance": "mock",
+    "version": "2",
+    "review_status": "sample_reviewed",
+    "source_reference": "mock://banking/chequing",
+    "reviewed_at": "2026-12-18",
+    "alternative_channels": [
+      "branch"
+    ]
+  },
+  {
+    "id": "mock-debit",
+    "title": "Replace a damaged sample debit card",
+    "task": "replace_debit",
+    "scope": {
+      "actions": [
+        "replace",
+        "replaced",
+        "replacing",
+        "replacement",
+        "get another",
+        "new card",
+        "new debit card",
+        "new bank card"
+      ],
+      "excludes": [
+        "taken",
+        "took",
+        "missing",
+        "misplaced",
+        "disappeared",
+        "without permission",
+        "unauthorized",
+        "unrecognized",
+        "dispute",
+        "challenge",
+        "purchase",
+        "transaction",
+        "expired",
+        "expires",
+        "expiry",
+        "renew",
+        "renewal"
+      ],
+      "condition": {
+        "phrases": [
+          "damaged",
+          "broken",
+          "cracked",
+          "snapped",
+          "bent",
+          "split in half",
+          "broke",
+          "split",
+          "chipped"
+        ],
+        "question": "Is your debit card physically damaged?"
+      }
+    },
+    "keywords": [
+      "debit",
+      "damaged card",
+      "bank card",
+      "access card"
+    ],
+    "content": "Request a replacement for a physically damaged debit card online. Lost or stolen cards are outside this sample procedure.",
+    "recommended_channel": "online",
+    "channel_reason": "The online card manager handles damage. Phone and branch support are alternatives.",
+    "steps": [
+      "Open the online card manager in the demo.",
+      "Select the damaged debit card and choose replacement.",
+      "Review the sample request. For help, use phone support or request a branch appointment."
+    ],
+    "preparation_checklist": [
+      "Bring the damaged sample card if available.",
+      "Review the sample identity-document checklist."
+    ],
+    "appointment_purpose": "replace_debit",
+    "provenance": "mock",
+    "version": "3",
+    "review_status": "sample_reviewed",
+    "source_reference": "mock://banking/debit",
+    "reviewed_at": "2026-12-19",
+    "alternative_channels": [
+      "phone",
+      "branch"
+    ]
+  },
+  {
+    "id": "mock-tfsa",
+    "title": "Open a sample TFSA",
+    "task": "open_tfsa",
+    "scope": {
+      "actions": [
+        "open",
+        "opening",
+        "start",
+        "set up",
+        "apply",
+        "get started"
+      ]
+    },
+    "keywords": [
+      "tfsa",
+      "tax-free savings",
+      "opening"
+    ],
+    "content": "Start the sample TFSA application online. A branch visit is optional.",
+    "recommended_channel": "online",
+    "channel_reason": "Use the online process for a self-directed application or ask an advisor for help by phone or at a branch.",
+    "steps": [
+      "Review the sample TFSA options online.",
+      "Start a self-directed application in the demo or request help from an advisor by phone or at a branch.",
+      "Review the sample TFSA preparation checklist."
+    ],
+    "preparation_checklist": [
+      "Review the sample identity-document checklist.",
+      "Prepare questions about the sample TFSA-opening process."
+    ],
+    "appointment_purpose": "open_tfsa",
+    "provenance": "mock",
+    "version": "2",
+    "review_status": "sample_reviewed",
+    "source_reference": "mock://banking/tfsa",
+    "reviewed_at": "2026-12-18",
+    "alternative_channels": [
+      "phone",
+      "branch"
+    ]
+  },
+  {
+    "id": "mock-cash",
+    "title": "Withdraw sample cash",
+    "task": "withdraw_cash",
+    "scope": {
+      "actions": [
+        "withdraw",
+        "withdrawing",
+        "withdrawal",
+        "get cash",
+        "take cash out",
+        "cash out"
+      ],
+      "excludes": [
+        "deposit",
+        "buy",
+        "sell",
+        "purchase",
+        "pay",
+        "transfer"
+      ]
+    },
+    "keywords": [
+      "cash",
+      "withdraw",
+      "atm"
+    ],
+    "content": "Use the fictional ATM flow for a sample cash withdrawal. This record does not state withdrawal limits or fees.",
+    "recommended_channel": "atm",
+    "channel_reason": "Use the sample ATM for routine cash withdrawals or ask at a simulated branch.",
+    "steps": [
+      "Choose Withdraw cash at the sample ATM.",
+      "Select the demo account and a sample amount.",
+      "Review the simulated cash withdrawal."
+    ],
+    "preparation_checklist": [
+      "Use only demo credentials in the simulation."
+    ],
+    "appointment_purpose": null,
+    "provenance": "mock",
+    "version": "2",
+    "review_status": "sample_reviewed",
+    "source_reference": "mock://banking/cash",
+    "reviewed_at": "2026-12-18",
+    "alternative_channels": [
+      "branch"
+    ]
+  },
+  {
+    "id": "mock-balance",
+    "title": "Check a sample account balance",
+    "task": "check_balance",
+    "scope": {
+      "actions": [
+        "check",
+        "see",
+        "view",
+        "look up",
+        "find out",
+        "how much money",
+        "how much is left"
+      ],
+      "excludes": [
+        "transfer",
+        "increase",
+        "move money",
+        "send money"
+      ]
+    },
+    "keywords": [
+      "balance",
+      "funds",
+      "money in account"
+    ],
+    "content": "The fictional online banking dashboard displays a sample account balance.",
+    "recommended_channel": "online",
+    "channel_reason": "Check online for a sample balance, or use the demo phone or ATM option.",
+    "steps": [
+      "Open the online banking demo.",
+      "Select your sample account.",
+      "Check the available funds in the account balance section."
+    ],
+    "preparation_checklist": [
+      "Use the demo sign-in details only."
+    ],
+    "appointment_purpose": null,
+    "provenance": "mock",
+    "version": "2",
+    "review_status": "sample_reviewed",
+    "source_reference": "mock://banking/balance",
+    "reviewed_at": "2026-12-18",
+    "alternative_channels": [
+      "phone",
+      "atm"
+    ]
+  },
+  {
+    "id": "mock-access",
+    "title": "Get help with sample online banking access",
+    "task": "online_access",
+    "scope": {
+      "actions": [
+        "locked out",
+        "sign-in",
+        "sign in",
+        "forgot",
+        "reset my password",
+        "reset a password",
+        "cannot log in",
+        "signing in",
+        "logging in",
+        "forgotten",
+        "password help",
+        "trouble accessing"
+      ]
+    },
+    "keywords": [
+      "login",
+      "password",
+      "locked out",
+      "sign in",
+      "signing in",
+      "EasyWeb"
+    ],
+    "content": "For sign-in trouble, start with online banking help in the demo. This demo cannot reset a real password.",
+    "recommended_channel": "online",
+    "channel_reason": "Online help covers sign-in problems. Phone support is available if you still need help.",
+    "steps": [
+      "Open sign-in help in the online banking demo.",
+      "Select the sample sign-in problem without sharing credentials.",
+      "Use phone support if you still need help."
+    ],
+    "preparation_checklist": [
+      "Note the sample error message.",
+      "Do not share a real password or PIN."
+    ],
+    "appointment_purpose": null,
+    "provenance": "mock",
+    "version": "3",
+    "review_status": "sample_reviewed",
+    "source_reference": "mock://banking/access",
+    "reviewed_at": "2026-12-19",
+    "alternative_channels": [
+      "phone"
+    ]
+  },
+  {
+    "id": "mock-appointment",
+    "title": "Prepare a general sample branch appointment",
+    "task": "general_appointment",
+    "scope": {
+      "actions": [
+        "appointment",
+        "meeting",
+        "meet",
+        "speak to someone at a branch",
+        "talk to someone at a branch"
+      ]
+    },
+    "keywords": [
+      "appointment",
+      "meeting",
+      "branch"
+    ],
+    "content": "To speak with someone at a branch, request a meeting in the online appointment panel. This demo cannot reserve a time.",
+    "recommended_channel": "online",
+    "channel_reason": "Start online without a prior visit. Phone and branch assistance are alternatives.",
+    "steps": [
+      "Request a meeting with a branch representative in the online appointment panel.",
+      "Select the branch and what you want to discuss.",
+      "Review the simulated appointment options. No appointment has been made."
+    ],
+    "preparation_checklist": [
+      "Prepare a short list of questions.",
+      "Review the preparation checklist for your selected task."
+    ],
+    "appointment_purpose": "general_appointment",
+    "provenance": "mock",
+    "version": "2",
+    "review_status": "sample_reviewed",
+    "source_reference": "mock://banking/appointment",
+    "reviewed_at": "2026-12-18",
+    "alternative_channels": [
+      "phone",
+      "branch"
+    ]
+  }
+]

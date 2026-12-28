@@ -1,0 +1,203 @@
+{
+  "format_version": 1,
+  "files": [
+    "mock/banking_tasks.json",
+    "education/concepts.json"
+  ],
+  "topics": [
+    {
+      "id": "tfsa",
+      "name": "TFSA",
+      "aliases": [
+        "tfsa",
+        "tax-free savings account",
+        "tax free savings account"
+      ]
+    },
+    {
+      "id": "chequing",
+      "name": "Chequing account",
+      "aliases": [
+        "chequing",
+        "checking",
+        "everyday account",
+        "daily banking account"
+      ]
+    },
+    {
+      "id": "savings",
+      "name": "Savings account",
+      "aliases": [
+        "savings account",
+        "savings accounts"
+      ]
+    },
+    {
+      "id": "debit",
+      "name": "Debit card",
+      "aliases": [
+        "debit",
+        "bank card",
+        "access card",
+        "replace my card",
+        "replace a card",
+        "card replacement"
+      ]
+    },
+    {
+      "id": "atm",
+      "name": "ATM cash withdrawal",
+      "aliases": [
+        "atm",
+        "automated teller machine",
+        "cash",
+        "withdraw",
+        "withdrawal",
+        "withdrawals",
+        "withdrawing",
+        "banknotes"
+      ]
+    },
+    {
+      "id": "balance",
+      "name": "Account balance",
+      "aliases": [
+        "balance",
+        "funds available",
+        "how much money"
+      ]
+    },
+    {
+      "id": "online_banking",
+      "name": "Online banking",
+      "aliases": [
+        "online banking",
+        "internet banking",
+        "mobile banking",
+        "sign-in",
+        "sign in",
+        "login",
+        "log in",
+        "password",
+        "banking profile",
+        "signing in",
+        "logging in",
+        "easyweb"
+      ],
+      "channel_modifier": true
+    },
+    {
+      "id": "appointment",
+      "name": "General appointment",
+      "aliases": [
+        "general appointment",
+        "branch appointment"
+      ],
+      "channel_modifier": true
+    },
+    {
+      "id": "mortgage",
+      "name": "Mortgage",
+      "aliases": [
+        "mortgage",
+        "mortgages"
+      ]
+    },
+    {
+      "id": "loan",
+      "name": "Loan",
+      "aliases": [
+        "loan",
+        "loans"
+      ]
+    },
+    {
+      "id": "credit_card",
+      "name": "Credit card",
+      "aliases": [
+        "credit card",
+        "credit cards"
+      ]
+    },
+    {
+      "id": "stocks",
+      "name": "Stocks",
+      "aliases": [
+        "stock",
+        "stocks"
+      ]
+    },
+    {
+      "id": "crypto",
+      "name": "Cryptocurrency",
+      "aliases": [
+        "crypto",
+        "cryptocurrency"
+      ]
+    },
+    {
+      "id": "transfers",
+      "name": "Money transfers",
+      "aliases": [
+        "transfer",
+        "transfers",
+        "wire",
+        "wires",
+        "wire transfer"
+      ]
+    },
+    {
+      "id": "overdraft",
+      "name": "Overdraft",
+      "aliases": [
+        "overdraft"
+      ]
+    },
+    {
+      "id": "account_closure",
+      "name": "Account closure",
+      "aliases": [
+        "close",
+        "closing",
+        "account closure"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "open_chequing",
+      "name": "Open a sample chequing account",
+      "topic": "chequing"
+    },
+    {
+      "id": "replace_debit",
+      "name": "Replace a damaged sample debit card",
+      "topic": "debit"
+    },
+    {
+      "id": "open_tfsa",
+      "name": "Open a sample TFSA",
+      "topic": "tfsa"
+    },
+    {
+      "id": "withdraw_cash",
+      "name": "Withdraw sample cash",
+      "topic": "atm"
+    },
+    {
+      "id": "check_balance",
+      "name": "Check a sample account balance",
+      "topic": "balance"
+    },
+    {
+      "id": "online_access",
+      "name": "Get help with sample online banking access",
+      "topic": "online_banking"
+    },
+    {
+      "id": "general_appointment",
+      "name": "Prepare a general sample branch appointment",
+      "topic": "appointment"
+    }
+  ]
+}
