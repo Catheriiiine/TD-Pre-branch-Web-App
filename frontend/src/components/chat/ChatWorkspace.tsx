@@ -14,7 +14,6 @@ import { SuggestedTasks } from "@/components/chat/SuggestedTasks";
 import { WelcomeScreen } from "@/components/chat/WelcomeScreen";
 import { MessageList } from "@/components/chat/MessageList";
 import { MessageComposer } from "@/components/chat/MessageComposer";
-import { JourneyOverview } from "@/components/chat/JourneyOverview";
 import { AppointmentPanel } from "@/components/appointments/AppointmentPanel";
 import { Button } from "@/components/ui/button";
 import { useConversation } from "@/hooks/useConversation";
@@ -41,6 +40,7 @@ export function ChatWorkspace() {
     booking.reset();
     setVersion((value) => value + 1);
     setShowExamples(false);
+    requestAnimationFrame(() => document.getElementById("chat-message")?.focus());
   };
   /** Closes the appointment panel and returns focus to the composer. */
   const closePanel = () => {
@@ -53,164 +53,116 @@ export function ChatWorkspace() {
     else void send(followUpQuestions.booking);
   };
 
+  const active = conversation.messages.length > 0;
+
   return (
-    <>
+    <div className={active ? "service-shell service-shell-active" : "service-shell"}>
       <PrototypeNotice />
-      <AppHeader onReset={reset} />
-      {conversation.messages.length === 0 ? (
+      <AppHeader onReset={active ? reset : undefined} />
+      {!active ? (
         <WelcomeScreen key={version} onSend={send} disabled={busy} />
       ) : (
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto max-w-[1320px] px-5 pb-8 pt-8 sm:px-9 sm:pt-10"
+          className={`conversation-workspace ${conversation.panelOpen ? "conversation-workspace-booking" : ""}`}
         >
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
-            <div>
-              <p className="eyebrow mb-3 text-primary">
-                A warm welcome. A clear way forward.
-              </p>
-              <h1 className="text-[32px] font-semibold leading-[1.14] tracking-[-1.3px] text-ink sm:text-[42px]">
-                Your next step,
-                <br className="sm:hidden" />{" "}
-                <span className="text-primary">made simple.</span>
-              </h1>
+          <section
+            aria-label="Banking assistant"
+            className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-white"
+          >
+            <div className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface text-primary">
+                <Landmark size={19} aria-hidden="true" />
+              </span>
+              <h1 className="text-base font-bold text-ink">Your conversation</h1>
             </div>
-            <p className="max-w-[330px] text-xs leading-6 text-muted sm:pb-1">
-              A little guidance before you bank.
-              <br className="hidden sm:block" /> Explore your options and arrive
-              prepared.
-            </p>
-          </div>
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_330px] xl:grid-cols-[minmax(0,1fr)_350px]">
-            <section
-              aria-label="Banking assistant"
-              className="chat-shell flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_6px_28px_-18px_rgba(33,60,33,.22)]"
-            >
-              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-5 py-4 sm:px-7">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-xl bg-[#eaf1e4] text-primary">
-                    <Landmark size={19} strokeWidth={1.5} />
-                  </span>
-                  <div>
-                    <h2 className="text-sm font-semibold text-ink">
-                      Your banking guide
-                    </h2>
-                    <p className="mt-1 flex items-center gap-1.5 text-[10px] text-muted">
-                      <span className="size-1.5 rounded-full bg-[#7b9d64]" />
-                      Here to help you explore
-                    </p>
-                  </div>
-                </div>
-                <span className="rounded-full border border-[#e0e7d8] bg-[#f7f9f2] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#6a7c59]">
-                  Demo mode
-                </span>
-              </div>
-              <MessageList
-                messages={conversation.messages}
-                pending={conversation.pending}
-              />
-              {conversation.error && (
-                <div
-                  role="alert"
-                  className="mx-5 mb-3 flex items-center justify-between gap-3 rounded-lg bg-red-50 p-3 text-xs text-red-800"
+            <MessageList
+              messages={conversation.messages}
+              pending={conversation.pending}
+            />
+            {conversation.error && (
+              <div
+                role="alert"
+                className="mx-5 mb-3 flex items-center justify-between gap-3 rounded-lg bg-red-50 p-3 text-xs text-red-800"
+              >
+                <p>{conversation.error}</p>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void conversation.retry()}
+                  disabled={busy}
                 >
-                  <p>{conversation.error}</p>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => void conversation.retry()}
-                    disabled={busy}
-                  >
-                    <RotateCcw size={12} />
-                    Retry
-                  </Button>
-                </div>
-              )}
-              <div className="shrink-0 border-t border-line/70 px-5 py-3 sm:px-7">
-                <div className="flex flex-wrap gap-2">
-                  {conversation.activeTask && (
-                    <button
-                      className="suggestion-chip"
-                      disabled={busy}
-                      onClick={() => void send(followUpQuestions.documents)}
-                    >
-                      What should I bring?
-                    </button>
-                  )}
-                  {conversation.activeTask && (
-                    <button
-                      className="suggestion-chip"
-                      disabled={busy}
-                      onClick={() => void send(followUpQuestions.steps)}
-                    >
-                      Next steps <ArrowRight size={11} />
-                    </button>
-                  )}
-                  {conversation.booking && (
-                    <button
-                      className="suggestion-chip"
-                      disabled={busy}
-                      onClick={() => void send(followUpQuestions.location)}
-                    >
-                      Where is my appointment?
-                    </button>
-                  )}
+                  <RotateCcw size={12} />
+                  Retry
+                </Button>
+              </div>
+            )}
+            <div className="shrink-0 border-t border-line/70 px-5 py-3 sm:px-7">
+              <div className="flex flex-wrap gap-2">
+                {conversation.activeTask && (
                   <button
                     className="suggestion-chip"
                     disabled={busy}
-                    aria-expanded={showExamples}
-                    onClick={() => setShowExamples((value) => !value)}
+                    onClick={() => void send(followUpQuestions.documents)}
                   >
-                    <CircleHelp size={12} />
-                    Explore another task
+                    What should I bring?
                   </button>
-                </div>
-                {showExamples && (
-                  <div className="mt-3 border-t border-line pt-3">
-                    <SuggestedTasks compact onSelect={send} disabled={busy} />
-                  </div>
+                )}
+                {conversation.activeTask && (
+                  <button
+                    className="suggestion-chip"
+                    disabled={busy}
+                    onClick={() => void send(followUpQuestions.steps)}
+                  >
+                    Next steps <ArrowRight size={11} />
+                  </button>
+                )}
+                {conversation.booking && (
+                  <button
+                    className="suggestion-chip"
+                    disabled={busy}
+                    onClick={() => void send(followUpQuestions.location)}
+                  >
+                    Where is my appointment?
+                  </button>
+                )}
+                <button
+                  className="suggestion-chip"
+                  disabled={busy}
+                  aria-expanded={showExamples}
+                  onClick={() => setShowExamples((value) => !value)}
+                >
+                  <CircleHelp size={12} />
+                  Explore another task
+                </button>
+                {!conversation.panelOpen && (
+                  <button className="suggestion-chip" onClick={book} disabled={busy}>
+                    <CalendarDays size={14} aria-hidden="true" />
+                    {booking.confirmation
+                      ? "View simulated booking"
+                      : "Explore an appointment"}
+                  </button>
                 )}
               </div>
-              <MessageComposer key={version} onSend={send} disabled={busy} />
-            </section>
-            {conversation.panelOpen ? (
-              <AppointmentPanel
-                open
-                onClose={closePanel}
-                booking={booking}
-                disabled={conversation.pending}
-              />
-            ) : (
-              <JourneyOverview
-                taskId={conversation.activeTask}
-                onBook={book}
-                disabled={busy}
-              />
-            )}
-          </div>
-          <div className="mt-4 flex justify-center lg:hidden">
-            <Button
-              variant="outline"
-              className="w-full max-w-sm text-xs"
-              onClick={book}
-              disabled={busy}
-            >
-              <CalendarDays size={15} />
-              {booking.confirmation
-                ? "View simulated booking"
-                : "Explore an appointment"}
-            </Button>
-          </div>
-          <footer className="mt-7 flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted">
-            <p>Built for learning. Designed around you.</p>
-            <p>
-              TD-inspired university project{" "}
-              <span className="mx-2 text-[#b6bfb0]">·</span> No bank connection
-            </p>
-          </footer>
+              {showExamples && (
+                <div className="mt-3 border-t border-line pt-3">
+                  <SuggestedTasks compact onSelect={send} disabled={busy} />
+                </div>
+              )}
+            </div>
+            <MessageComposer key={version} onSend={send} disabled={busy} />
+          </section>
+          {conversation.panelOpen && (
+            <AppointmentPanel
+              open
+              onClose={closePanel}
+              booking={booking}
+              disabled={conversation.pending}
+            />
+          )}
         </main>
       )}
-    </>
+    </div>
   );
 }

@@ -11,11 +11,11 @@ import {
 } from "@/components/ui/dialog";
 
 /** Shows the assistant identity and provides access to help and reset. */
-export function AppHeader({ onReset }: { onReset: () => void }) {
+export function AppHeader({ onReset }: { onReset?: () => void }) {
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto flex min-h-16 max-w-[1320px] items-center justify-between gap-3 px-5 sm:px-9">
-        <a href="#main" className="flex min-w-0 items-center gap-3 rounded-sm">
+      <div className="mx-auto flex min-h-16 max-w-[1320px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-9">
+        <a href="#main" className="flex min-w-0 items-center gap-2 rounded-sm sm:gap-3">
           <span
             className="flex size-9 shrink-0 items-center justify-center border-2 border-primary bg-primary text-base font-extrabold tracking-tight text-white ring-1 ring-white ring-inset"
             aria-hidden="true"
@@ -26,7 +26,7 @@ export function AppHeader({ onReset }: { onReset: () => void }) {
             <span className="block text-base leading-5 font-bold text-ink">
               Service Assistant
             </span>
-            <span className="block text-xs leading-4 text-muted">
+            <span className="hidden text-xs leading-4 text-muted min-[360px]:block">
               Find the right way to bank
             </span>
           </span>
@@ -51,16 +51,19 @@ export function AppHeader({ onReset }: { onReset: () => void }) {
               </p>
             </DialogContent>
           </Dialog>
-          <Button
-            onClick={onReset}
-            variant="ghost"
-            size="icon"
-            className="size-11 text-primary"
-            aria-label="New conversation"
-            title="New conversation"
-          >
-            <RotateCcw size={17} aria-hidden="true" />
-          </Button>
+          {onReset && (
+            <Button
+              onClick={onReset}
+              variant="outline"
+              size="sm"
+              className="h-11 border-primary/40 px-2.5 text-primary sm:px-4"
+              aria-label="New conversation"
+              title="New conversation"
+            >
+              <RotateCcw size={16} aria-hidden="true" />
+              <span>New conversation</span>
+            </Button>
+          )}
         </nav>
       </div>
     </header>

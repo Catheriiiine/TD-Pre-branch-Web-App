@@ -15,7 +15,7 @@ export function GuidanceCard({ guidance }: { guidance: Guidance }) {
   const Icon = channelIcons[task.channel];
   return (
     <div className="mt-4 overflow-hidden rounded-xl border border-line bg-white">
-      <div className="flex items-center gap-3 border-b border-line bg-[#f5f8f2] px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3">
         <span className="rounded-lg bg-white p-2 text-primary">
           <Icon size={17} />
         </span>
@@ -36,7 +36,7 @@ export function GuidanceCard({ guidance }: { guidance: Guidance }) {
         </h3>
         <ol className="space-y-3">
           {(kind === "documents" ? task.checklist : task.steps).map((step, index) => (
-            <li key={step} className="flex gap-3 text-xs leading-[1.7] text-muted">
+            <li key={step} className="flex gap-3 text-sm leading-relaxed text-muted">
               <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-surface text-[10px] font-semibold text-primary">
                 {kind === "documents" ? <Check size={12} /> : index + 1}
               </span>
@@ -44,7 +44,7 @@ export function GuidanceCard({ guidance }: { guidance: Guidance }) {
             </li>
           ))}
         </ol>
-        <details className="mt-4 border-t border-line pt-3 text-[10px] text-muted">
+        <details className="mt-4 border-t border-line pt-3 text-xs text-muted">
           <summary className="cursor-pointer rounded py-1 focus-visible:outline-2 focus-visible:outline-primary">
             Mock source · {task.source}
           </summary>

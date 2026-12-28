@@ -1,5 +1,4 @@
 import { CalendarDays, Check, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { formatBookingDate } from "@/lib/dates";
 import { getTask } from "@/lib/demo/scenarios";
 import type { DemoBooking } from "@/types/demo";
@@ -7,13 +6,7 @@ import type { DemoBooking } from "@/types/demo";
 import { BOOKING_REFERENCE_LENGTH } from "@/lib/demo/appointments";
 
 /** Displays the details and preparation checklist for a simulated booking. */
-export function BookingConfirmation({
-  booking,
-  onClose,
-}: {
-  booking: DemoBooking;
-  onClose: () => void;
-}) {
+export function BookingConfirmation({ booking }: { booking: DemoBooking }) {
   return (
     <div>
       <div role="status" className="mb-6 text-center">
@@ -59,9 +52,6 @@ export function BookingConfirmation({
         Your sample preparation checklist is ready in the conversation. This
         confirmation disappears when you refresh the page.
       </p>
-      <Button className="w-full text-xs" onClick={onClose}>
-        Back to conversation
-      </Button>
       <p className="mt-4 text-center text-[10px] text-muted">
         Demo reference: {booking.id.slice(0, BOOKING_REFERENCE_LENGTH).toUpperCase()}
       </p>

@@ -7,6 +7,7 @@
   --color-muted: #41564b;
   --color-line: #dce5df;
   --color-surface: #e6f2eb;
+  --color-canvas: #f5f8f6;
   --color-notice: #123b2a;
   --font-sans: Arial, Helvetica, sans-serif;
 }
@@ -20,7 +21,7 @@
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -48,8 +49,32 @@ button:disabled {
   line-height: 1.6;
   text-transform: uppercase;
 }
-.chat-shell {
-  height: 740px;
+.service-shell {
+  min-height: 100dvh;
+}
+
+.service-shell-active {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: max(100dvh, 36rem);
+}
+
+.conversation-workspace {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  max-width: 58rem;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 3vw, 2rem);
+}
+
+@media (min-width: 64rem) {
+  .conversation-workspace-booking {
+    max-width: 84rem;
+    grid-template-columns: minmax(0, 1fr) clamp(23rem, 32%, 27rem);
+    gap: 1.25rem;
+  }
 }
 .chat-scroll {
   scrollbar-width: thin;
@@ -60,13 +85,14 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 32px;
   border: 1px solid #dfe6d8;
   border-radius: 999px;
-  background: #fcfdfb;
+  background: white;
   padding: 7px 11px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  color: #52624b;
+  color: var(--color-muted);
   transition: background 150ms;
 }
 .suggestion-chip:hover {
@@ -83,9 +109,9 @@ button:disabled {
 .field-label {
   display: block;
   margin-bottom: 9px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  color: #40513e;
+  color: var(--color-ink);
 }
 .field-label.flex {
   display: flex;
@@ -95,12 +121,12 @@ button:disabled {
   width: 100%;
   min-width: 0;
   height: 43px;
-  border: 1px solid #dfe5da;
+  border: 1px solid var(--color-input-line);
   border-radius: 8px;
   background: #fff;
   padding: 0 10px;
-  font-size: 11px;
-  color: #40513e;
+  font-size: 14px;
+  color: var(--color-ink);
 }
 .form-control:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -125,16 +151,6 @@ button:disabled {
     transform: translateY(-3px);
   }
 }
-@media (max-width: 639px) {
-  .chat-shell {
-    height: auto;
-    min-height: 640px;
-  }
-  .chat-scroll {
-    height: 430px;
-    flex: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -143,6 +159,11 @@ button:disabled {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Anchor links focus the landmark so keyboard navigation continues in main. */
+#main:focus {
+  outline: none;
 }
 
 @layer base {
@@ -154,22 +175,35 @@ button:disabled {
 
 .welcome-content {
   width: 100%;
-  max-width: 37rem;
+  max-width: 58rem;
   margin-inline: auto;
-  padding: 1.625rem clamp(1.25rem, 6vw, 2rem) 1.5rem;
+  padding: clamp(1.25rem, 3vw, 1.5rem) clamp(1rem, 3vw, 2rem) 1.5rem;
 }
 
-.welcome-input {
+.composer-input {
   border-color: var(--color-input-line);
 }
 
-.welcome-input:focus-within {
+.composer-input:focus-within {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 2px var(--color-primary);
 }
 
-@media (min-width: 40rem) {
-  .welcome-content {
-    padding-block-start: 2.25rem;
-  }
+.composer-textarea {
+  field-sizing: content;
+  flex: 1;
+  min-width: 0;
+  max-height: 7rem;
+  overflow-y: auto;
+  resize: none;
+  background: transparent;
+  outline: none;
+}
+
+.composer-textarea::placeholder {
+  color: var(--color-muted);
+}
+
+.composer-textarea:disabled {
+  opacity: 0.6;
 }

@@ -58,7 +58,7 @@ export function SuggestedTasks({
       <h2 id="common-questions" className="mb-2 text-sm font-bold text-muted">
         Common questions
       </h2>
-      <ul className="divide-y divide-line">
+      <ul className="grid gap-2.5 sm:grid-cols-2">
         {tasks.map((task) => {
           const Icon = icons[task.id];
           const title = task.id === "general" ? "Explore an appointment" : task.title;
@@ -70,7 +70,7 @@ export function SuggestedTasks({
                 onClick={() => onSelect(task.question)}
                 disabled={disabled}
                 aria-label={title}
-                className="flex min-h-16 w-full items-center gap-3 rounded-sm px-1 py-2 text-left hover:bg-surface disabled:opacity-50"
+                className="flex h-full min-h-16 w-full items-center gap-3 rounded-lg border border-line bg-white px-3 py-2 text-left hover:border-primary/40 hover:bg-surface disabled:opacity-50"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-surface text-primary">
                   <Icon size={17} aria-hidden="true" />

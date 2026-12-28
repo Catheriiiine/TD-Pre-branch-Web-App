@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight, ArrowUp, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowUp, LockKeyhole, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MAX_MESSAGE_LENGTH } from "@/lib/demo/chat";
 
@@ -43,7 +43,7 @@ export function MessageComposer({
     <form
       onSubmit={submitForm}
       className={
-        welcome ? "" : "shrink-0 border-t border-line bg-white px-5 pt-4 pb-4 sm:px-7"
+        welcome ? "" : "shrink-0 border-t border-line bg-white px-4 py-3 sm:px-6"
       }
     >
       <label
@@ -55,8 +55,8 @@ export function MessageComposer({
       <div
         className={
           welcome
-            ? "welcome-input flex flex-col rounded-lg border bg-white p-2"
-            : "flex items-end gap-3 rounded-xl border border-line bg-white p-2 pl-4 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10"
+            ? "composer-input flex items-end gap-2 rounded-xl border bg-white p-2 sm:gap-3"
+            : "composer-input flex items-end gap-2 rounded-xl border bg-white p-1.5 sm:gap-3"
         }
       >
         <textarea
@@ -71,30 +71,22 @@ export function MessageComposer({
           placeholder={
             welcome
               ? "For example, how do I open a chequing account?"
-              : "Ask a question, or try an example above…"
+              : "Ask a follow-up question…"
           }
           className={
             welcome
-              ? "max-h-40 w-full resize-y bg-transparent px-1 py-1 text-base leading-5 text-ink outline-none placeholder:text-muted disabled:opacity-60"
-              : "max-h-32 min-h-12 flex-1 resize-y bg-transparent py-2 text-[13px] leading-6 text-ink outline-none placeholder:text-muted disabled:opacity-60"
+              ? "composer-textarea min-h-14 px-2 py-2 text-base leading-6"
+              : "composer-textarea min-h-10 px-2 py-1 text-base leading-5"
           }
         />
         <Button
           type="submit"
           size="icon"
-          className={
-            welcome
-              ? "size-11 self-end disabled:bg-[#c5cfc9] disabled:text-ink disabled:opacity-100"
-              : "mb-0.5 shrink-0 rounded-lg"
-          }
+          className="size-11 shrink-0"
           aria-label="Send message"
           disabled={disabled || !value.trim() || tooLong}
         >
-          {welcome ? (
-            <ArrowRight size={18} aria-hidden="true" />
-          ) : (
-            <ArrowUp size={19} aria-hidden="true" />
-          )}
+          <ArrowUp size={19} aria-hidden="true" />
         </Button>
       </div>
       {tooLong && (
@@ -115,7 +107,7 @@ export function MessageComposer({
       ) : (
         <div
           id="composer-note"
-          className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted"
+          className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted"
         >
           <span className="flex items-center gap-1.5">
             <LockKeyhole size={11} aria-hidden="true" /> Keep personal and account
