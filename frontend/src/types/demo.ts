@@ -1,5 +1,6 @@
 export type Channel = "online" | "atm" | "phone" | "branch";
-export type TaskId = "chequing" | "debit" | "tfsa" | "cash" | "balance" | "access" | "general";
+export type TaskId =
+  "chequing" | "debit" | "tfsa" | "cash" | "balance" | "access" | "general";
 
 export interface DemoTask {
   id: TaskId;
