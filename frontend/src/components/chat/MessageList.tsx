@@ -43,7 +43,7 @@ export function MessageList({
     <div
       ref={container}
       onScroll={trackScroll}
-      className="chat-scroll focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6"
+      className="chat-scroll focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6"
       role="log"
       tabIndex={0}
       aria-label="Conversation"
@@ -56,9 +56,12 @@ export function MessageList({
         ))}
       </div>
       {pending && (
-        <div role="status" className="mt-6 flex items-center gap-3 text-xs text-muted">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-surface text-primary">
-            <Landmark size={15} />
+        <div
+          role="status"
+          className="mt-6 flex items-center gap-3 text-support text-muted"
+        >
+          <span className="flex size-8 items-center justify-center rounded-sm bg-white text-primary">
+            <Landmark size={18} />
           </span>
           <span className="flex gap-1" aria-hidden="true">
             <i className="loading-dot" />

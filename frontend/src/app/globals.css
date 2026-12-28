@@ -1,19 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #007a42;
-  --color-primary-hover: #005f34;
-  --color-ink: #152b21;
-  --color-muted: #41564b;
-  --color-line: #dce5df;
-  --color-surface: #e6f2eb;
-  --color-canvas: #f5f8f6;
+  --color-primary: #008a00;
+  --color-primary-hover: #007a00;
+  --color-ink: #1c1c1c;
+  --color-muted: #525252;
+  --color-line: #dadada;
+  --color-surface: #f9f9f9;
+  --color-canvas: #ffffff;
+  --color-heading: #1a5336;
+  --color-link: #038203;
+  --color-highlight: #f9fcf4;
+  --color-selected: #f6faf0;
+  --color-error: #b42318;
+  --color-input-line: #8c8c8c;
+  --color-focus: #1a5336;
+  --text-support: 0.8125rem;
+  --text-support--line-height: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
   --color-notice: #123b2a;
   --font-sans: Arial, Helvetica, sans-serif;
 }
 
 :root {
-  --color-input-line: #899c91;
   color-scheme: light;
 }
 * {
@@ -40,7 +50,15 @@ button:disabled {
   cursor: not-allowed;
 }
 ::selection {
-  background: #d0ebda;
+  background: var(--color-line);
+}
+.service-shell .lucide,
+[role="dialog"] .lucide {
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+.form-control:enabled:hover {
+  border-color: var(--color-heading);
 }
 .eyebrow {
   font-size: 9px;
@@ -78,38 +96,57 @@ button:disabled {
 }
 .chat-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #d4dfce transparent;
+  scrollbar-color: var(--color-input-line) transparent;
   overscroll-behavior: contain;
 }
 .suggestion-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  min-height: 32px;
-  border: 1px solid #dfe6d8;
-  border-radius: 999px;
+  min-height: 44px;
+  border: 1px solid var(--color-link);
+  border-radius: 4px;
   background: white;
-  padding: 7px 11px;
-  font-size: 12px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-muted);
+  color: var(--color-link);
   transition: background 150ms;
 }
-.suggestion-chip:hover {
-  background: #edf3e7;
-  border-color: #b5c9a7;
+@media (max-width: 39.99rem) {
+  .suggestion-chip {
+    padding: 4px 8px;
+    font-size: var(--text-support);
+    line-height: 1.25rem;
+  }
+}
+.suggestion-navigation {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.suggestion-navigation[aria-expanded="true"] {
+  background: var(--color-selected);
+  color: var(--color-heading);
+}
+.suggestion-chip:enabled:hover {
+  background: var(--color-highlight);
+  border-color: var(--color-heading);
 }
 .suggestion-chip:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 .suggestion-chip:disabled {
-  opacity: 0.45;
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-muted);
 }
 .field-label {
   display: block;
-  margin-bottom: 9px;
-  font-size: 14px;
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-ink);
 }
@@ -120,23 +157,23 @@ button:disabled {
   display: block;
   width: 100%;
   min-width: 0;
-  height: 43px;
+  height: 44px;
   border: 1px solid var(--color-input-line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: #fff;
   padding: 0 10px;
-  font-size: 14px;
+  font-size: 1rem;
   color: var(--color-ink);
 }
 .form-control:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 .loading-dot {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #809772;
+  background: var(--color-primary);
   animation: pulse 1s infinite ease-in-out;
 }
 @keyframes pulse {
@@ -168,7 +205,7 @@ button:disabled {
 
 @layer base {
   :where(a, button, input, select, summary, textarea):focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
 }
@@ -186,7 +223,7 @@ button:disabled {
 
 .composer-input:focus-within {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-focus);
 }
 
 .composer-textarea {

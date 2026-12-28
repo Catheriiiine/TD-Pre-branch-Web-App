@@ -69,13 +69,15 @@ export function ChatWorkspace() {
         >
           <section
             aria-label="Banking assistant"
-            className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-white"
+            className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-sm border border-line bg-white"
           >
             <div className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface text-primary">
-                <Landmark size={19} aria-hidden="true" />
+              <span className="flex shrink-0 items-center text-primary">
+                <Landmark size={24} aria-hidden="true" />
               </span>
-              <h1 className="text-base font-bold text-ink">Your conversation</h1>
+              <h1 className="text-[22px] leading-[31px] font-medium text-heading">
+                Your conversation
+              </h1>
             </div>
             <MessageList
               messages={conversation.messages}
@@ -84,7 +86,7 @@ export function ChatWorkspace() {
             {conversation.error && (
               <div
                 role="alert"
-                className="mx-5 mb-3 flex items-center justify-between gap-3 rounded-lg bg-red-50 p-3 text-xs text-red-800"
+                className="mx-5 mb-3 flex items-center justify-between gap-3 rounded-sm bg-red-50 p-3 text-support text-error"
               >
                 <p>{conversation.error}</p>
                 <Button
@@ -93,13 +95,13 @@ export function ChatWorkspace() {
                   onClick={() => void conversation.retry()}
                   disabled={busy}
                 >
-                  <RotateCcw size={12} />
+                  <RotateCcw size={18} />
                   Retry
                 </Button>
               </div>
             )}
-            <div className="shrink-0 border-t border-line/70 px-5 py-3 sm:px-7">
-              <div className="flex flex-wrap gap-2">
+            <div className="shrink-0 border-t border-line px-4 py-3 sm:px-6 max-h-[40dvh] sm:max-h-[36dvh] overflow-y-auto scroll-py-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {conversation.activeTask && (
                   <button
                     className="suggestion-chip"
@@ -115,7 +117,7 @@ export function ChatWorkspace() {
                     disabled={busy}
                     onClick={() => void send(followUpQuestions.steps)}
                   >
-                    Next steps <ArrowRight size={11} />
+                    Next steps <ArrowRight size={18} />
                   </button>
                 )}
                 {conversation.booking && (
@@ -128,17 +130,21 @@ export function ChatWorkspace() {
                   </button>
                 )}
                 <button
-                  className="suggestion-chip"
+                  className="suggestion-chip suggestion-navigation"
                   disabled={busy}
                   aria-expanded={showExamples}
                   onClick={() => setShowExamples((value) => !value)}
                 >
-                  <CircleHelp size={12} />
+                  <CircleHelp size={18} />
                   Explore another task
                 </button>
                 {!conversation.panelOpen && (
-                  <button className="suggestion-chip" onClick={book} disabled={busy}>
-                    <CalendarDays size={14} aria-hidden="true" />
+                  <button
+                    className="suggestion-chip suggestion-navigation"
+                    onClick={book}
+                    disabled={busy}
+                  >
+                    <CalendarDays size={18} aria-hidden="true" />
                     {booking.confirmation
                       ? "View simulated booking"
                       : "Explore an appointment"}

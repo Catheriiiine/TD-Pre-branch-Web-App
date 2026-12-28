@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowUp, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowUp, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MAX_MESSAGE_LENGTH } from "@/lib/demo/chat";
 
@@ -48,15 +48,17 @@ export function MessageComposer({
     >
       <label
         htmlFor="chat-message"
-        className={welcome ? "mb-2 block text-sm font-bold text-ink" : "sr-only"}
+        className={
+          welcome ? "mb-2 block text-body font-semibold text-heading" : "sr-only"
+        }
       >
         {welcome ? "What would you like to do?" : "Your banking question"}
       </label>
       <div
         className={
           welcome
-            ? "composer-input flex items-end gap-2 rounded-xl border bg-white p-2 sm:gap-3"
-            : "composer-input flex items-end gap-2 rounded-xl border bg-white p-1.5 sm:gap-3"
+            ? "composer-input flex items-end gap-2 rounded-sm border bg-white p-2 sm:gap-3"
+            : "composer-input flex items-end gap-2 rounded-sm border bg-white p-1.5 sm:gap-3"
         }
       >
         <textarea
@@ -76,21 +78,21 @@ export function MessageComposer({
           className={
             welcome
               ? "composer-textarea min-h-14 px-2 py-2 text-base leading-6"
-              : "composer-textarea min-h-10 px-2 py-1 text-base leading-5"
+              : "composer-textarea min-h-11 px-2 py-1 text-base leading-5"
           }
         />
         <Button
           type="submit"
           size="icon"
-          className="size-11 shrink-0"
+          className="size-11 shrink-0 disabled:border disabled:border-input-line disabled:bg-surface disabled:text-muted"
           aria-label="Send message"
           disabled={disabled || !value.trim() || tooLong}
         >
-          <ArrowUp size={19} aria-hidden="true" />
+          <ArrowUp size={18} aria-hidden="true" />
         </Button>
       </div>
       {tooLong && (
-        <p id="composer-error" role="alert" className="mt-2 text-xs text-red-700">
+        <p id="composer-error" role="alert" className="mt-2 text-support text-error">
           Keep your question to {MAX_MESSAGE_LENGTH.toLocaleString("en-CA")} characters
           or fewer.
         </p>
@@ -98,20 +100,20 @@ export function MessageComposer({
       {welcome ? (
         <p
           id="composer-note"
-          className="mt-3 flex items-start gap-2 text-xs leading-4 text-muted"
+          className="mt-3 flex items-start gap-2 text-support leading-5 text-muted"
         >
-          <ShieldCheck size={15} className="shrink-0 text-primary" aria-hidden="true" />
+          <ShieldCheck size={18} className="shrink-0 text-primary" aria-hidden="true" />
           For your security, don’t include account numbers, passwords, or other
           sensitive information.
         </p>
       ) : (
         <div
           id="composer-note"
-          className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted"
+          className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-support text-muted"
         >
           <span className="flex items-center gap-1.5">
-            <LockKeyhole size={11} aria-hidden="true" /> Keep personal and account
-            details private.
+            <ShieldCheck className="text-primary" size={18} aria-hidden="true" /> Keep
+            personal and account details private.
           </span>
           <span>Scripted demo · Not live banking advice</span>
         </div>

@@ -1,12 +1,12 @@
 import {
+  Banknote,
   CalendarDays,
+  ChartNoAxesCombined,
   ChevronRight,
   CreditCard,
-  Globe2,
   Landmark,
+  Monitor,
   Phone,
-  Sprout,
-  Wallet,
 } from "lucide-react";
 import { tasks } from "@/lib/demo/scenarios";
 import type { TaskId } from "@/types/demo";
@@ -14,12 +14,22 @@ import type { TaskId } from "@/types/demo";
 const icons = {
   chequing: Landmark,
   debit: CreditCard,
-  tfsa: Sprout,
-  cash: Wallet,
-  balance: Globe2,
+  tfsa: ChartNoAxesCombined,
+  cash: Banknote,
+  balance: Monitor,
   access: Phone,
   general: CalendarDays,
 } satisfies Record<TaskId, typeof Landmark>;
+
+const cardDescriptions = {
+  chequing: "Review opening steps and sample ID",
+  debit: "See what to bring to the branch",
+  tfsa: "Prepare for a TFSA appointment",
+  cash: "Review ATM withdrawal steps",
+  balance: "Find your balance in online banking",
+  access: "Prepare for a phone support call",
+  general: "Try a simulated appointment",
+} satisfies Record<TaskId, string>;
 
 /** Displays scripted questions as welcome rows or compact conversation chips. */
 export function SuggestedTasks({
@@ -33,7 +43,10 @@ export function SuggestedTasks({
 }) {
   if (compact) {
     return (
-      <div className="flex flex-wrap gap-2" aria-label="Example banking tasks">
+      <div
+        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+        aria-label="Example banking tasks"
+      >
         {tasks
           .filter((task) => task.id !== "general")
           .map((task) => (
@@ -55,10 +68,10 @@ export function SuggestedTasks({
       aria-labelledby="common-questions"
       className="mt-5 border-t border-line pt-4"
     >
-      <h2 id="common-questions" className="mb-2 text-sm font-bold text-muted">
+      <h2 id="common-questions" className="mb-2 text-lg font-medium text-heading">
         Common questions
       </h2>
-      <ul className="grid gap-2.5 sm:grid-cols-2">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {tasks.map((task) => {
           const Icon = icons[task.id];
           const title = task.id === "general" ? "Explore an appointment" : task.title;
@@ -70,20 +83,22 @@ export function SuggestedTasks({
                 onClick={() => onSelect(task.question)}
                 disabled={disabled}
                 aria-label={title}
-                className="flex h-full min-h-16 w-full items-center gap-3 rounded-lg border border-line bg-white px-3 py-2 text-left hover:border-primary/40 hover:bg-surface disabled:opacity-50"
+                className="flex h-full min-h-16 w-full items-center gap-3 rounded-sm border border-line bg-white px-3 py-2 text-left hover:border-primary hover:bg-highlight disabled:opacity-50"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-surface text-primary">
-                  <Icon size={17} aria-hidden="true" />
+                <span className="flex size-9 shrink-0 items-center justify-center text-primary">
+                  <Icon size={24} aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-bold text-ink">{title}</span>
-                  <span className="mt-0.5 block text-xs leading-4 text-muted">
-                    {task.description}
+                  <span className="block text-body font-semibold text-heading">
+                    {title}
+                  </span>
+                  <span className="mt-0.5 block text-support leading-5 text-muted">
+                    {cardDescriptions[task.id]}
                   </span>
                 </span>
                 <ChevronRight
-                  size={15}
-                  className="shrink-0 text-ink"
+                  size={18}
+                  className="shrink-0 text-primary"
                   aria-hidden="true"
                 />
               </button>

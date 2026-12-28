@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { getTask } from "../../src/lib/demo/scenarios";
 import { ISO_DATE_LENGTH, SATURDAY } from "../../src/lib/dates";
 
 test("TFSA conversation leads to one simulated booking and contextual checklist", async ({
@@ -59,4 +60,37 @@ test("closing the panel preserves choices and weekends have no sample slots", as
     .getByLabel("Choose a date")
     .fill(weekend.toISOString().slice(0, ISO_DATE_LENGTH));
   await expect(page.getByText(/No sample times for this date/)).toBeVisible();
+});
+
+test("a chequing branch visit preserves the earlier online recommendation", async ({
+  page,
+}) => {
+  const task = getTask("chequing");
+  await page.goto("/");
+  await page.getByRole("button", { name: task.title }).click();
+  const messages = page
+    .getByRole("log")
+    .getByRole("article", { name: "Assistant message" });
+  const original = messages.filter({ hasText: "Your next steps" });
+  await expect(original.getByText("Online banking", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Explore an appointment" }).click();
+  await page.getByRole("radio", { name: "14:00" }).check();
+  await page.getByRole("button", { name: "Confirm simulated booking" }).click();
+
+  const confirmation = messages.filter({ hasText: "Simulation reference:" });
+  await expect(
+    confirmation.getByText("Simulated branch visit", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    confirmation.getByText("Branch appointment", { exact: true }),
+  ).toBeVisible();
+  await expect(confirmation).not.toContainText("Sample recommended channel");
+  await expect(confirmation).not.toContainText("Online banking");
+  await expect(confirmation.getByRole("listitem")).toHaveText(task.checklist);
+  await expect(confirmation.locator("summary")).toHaveText(
+    `Mock source · ${task.source}`,
+  );
+  await expect(original).toContainText("Sample recommended channel");
+  await expect(original.getByText("Online banking", { exact: true })).toBeVisible();
 });
