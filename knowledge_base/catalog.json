@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "files": [
-    "mock/banking_tasks.json",
+    "procedures/banking_tasks.json",
     "education/concepts.json"
   ],
   "topics": [
@@ -166,37 +166,37 @@
   "tasks": [
     {
       "id": "open_chequing",
-      "name": "Open a sample chequing account",
+      "name": "Open a chequing account",
       "topic": "chequing"
     },
     {
       "id": "replace_debit",
-      "name": "Replace a damaged sample debit card",
+      "name": "Replace a damaged debit card",
       "topic": "debit"
     },
     {
       "id": "open_tfsa",
-      "name": "Open a sample TFSA",
+      "name": "Open a TFSA",
       "topic": "tfsa"
     },
     {
       "id": "withdraw_cash",
-      "name": "Withdraw sample cash",
+      "name": "Withdraw cash",
       "topic": "atm"
     },
     {
       "id": "check_balance",
-      "name": "Check a sample account balance",
+      "name": "Check an account balance",
       "topic": "balance"
     },
     {
       "id": "online_access",
-      "name": "Get help with sample online banking access",
+      "name": "Get help with online banking access",
       "topic": "online_banking"
     },
     {
       "id": "general_appointment",
-      "name": "Prepare a general sample branch appointment",
+      "name": "Book a branch appointment",
       "topic": "appointment"
     }
   ]
