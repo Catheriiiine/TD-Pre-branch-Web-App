@@ -43,5 +43,29 @@ export function useConversation() {
     } });
   };
 
-  return { ...state, send, reset, confirmBooking, retry: () => send(lastText.current, true), setPanelOpen: (open: boolean) => dispatch({ type: "panel", open }) };
+  /**
+   * Tell the chat a booking was cancelled.
+   * @param booking The cancelled booking.
+   * @param next The booking "Where is my appointment?" should talk about now, if any.
+   */
+  const cancelBooking = (booking: DemoBooking, next: DemoBooking | null) => {
+    dispatch({ type: "cancel", next, event: { id: crypto.randomUUID(), type: "appointment.cancelled", booking, isMock: true }, message: {
+      id: crypto.randomUUID(), role: "assistant",
+      content: `Your simulated appointment at ${booking.branch.name} on ${formatBookingDate(booking.date)} at ${booking.time} is cancelled. That time is open again. No real appointment was affected.`,
+    } });
+  };
+
+  /**
+   * Tell the chat a booking moved to a new time.
+   * @param booking The booking after the change.
+   * @param previous The booking before the change.
+   */
+  const changeBooking = (booking: DemoBooking, previous: DemoBooking) => {
+    dispatch({ type: "reschedule", event: { id: crypto.randomUUID(), type: "appointment.rescheduled", booking, isMock: true }, message: {
+      id: crypto.randomUUID(), role: "assistant", booking,
+      content: `Your simulated appointment is changed to ${booking.branch.name} on ${formatBookingDate(booking.date)} at ${booking.time} (Toronto time). Your old time, ${formatBookingDate(previous.date)} at ${previous.time}, is open again. No real appointment was affected.`,
+    } });
+  };
+
+  return { ...state, send, reset, confirmBooking, cancelBooking, changeBooking, retry: () => send(lastText.current, true), setPanelOpen: (open: boolean) => dispatch({ type: "panel", open }) };
 }

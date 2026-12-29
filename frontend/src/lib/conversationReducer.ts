@@ -21,6 +21,8 @@ type Action =
   | { type: "retry" }
   | { type: "panel"; open: boolean }
   | { type: "booking"; event: BookingEvent; message: Message }
+  | { type: "cancel"; event: BookingEvent; next: DemoBooking | null; message: Message }
+  | { type: "reschedule"; event: BookingEvent; message: Message }
   | { type: "reset" };
 
 export function conversationReducer(state: ConversationState, action: Action): ConversationState {
@@ -33,6 +35,12 @@ export function conversationReducer(state: ConversationState, action: Action): C
     case "booking":
       if (state.events.some((event) => event.booking.id === action.event.booking.id)) return state;
       return { ...state, booking: action.event.booking, activeTask: action.event.booking.purpose, events: [...state.events, action.event], messages: [...state.messages, action.message] };
+    case "cancel":
+      if (state.events.some((event) => event.id === action.event.id)) return state;
+      return { ...state, booking: state.booking?.id === action.event.booking.id ? action.next : state.booking, events: [...state.events, action.event], messages: [...state.messages, action.message] };
+    case "reschedule":
+      if (state.events.some((event) => event.id === action.event.id)) return state;
+      return { ...state, booking: state.booking?.id === action.event.booking.id || !state.booking ? action.event.booking : state.booking, events: [...state.events, action.event], messages: [...state.messages, action.message] };
     case "reset": return { ...initialConversation };
   }
 }

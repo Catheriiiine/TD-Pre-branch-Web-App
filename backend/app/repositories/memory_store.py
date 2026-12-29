@@ -7,7 +7,12 @@ from uuid import uuid4
 from pydantic import BaseModel
 
 from app.api.errors import DomainError
-from app.schemas.appointments import Booking, BookingConfirmedEvent
+from app.schemas.appointments import (
+    Booking,
+    BookingCancelledEvent,
+    BookingConfirmedEvent,
+    BookingRescheduledEvent,
+)
 from app.schemas.chat import ChatMessage, Session
 from app.schemas.common import TaskIntent
 
@@ -29,7 +34,7 @@ class ConversationContext:
 class SessionState:
     session: Session
     context: ConversationContext = field(default_factory=ConversationContext)
-    events: list[BookingConfirmedEvent] = field(default_factory=list)
+    events: list[BookingConfirmedEvent | BookingCancelledEvent | BookingRescheduledEvent] = field(default_factory=list)
     requests: dict[str, tuple[dict, BaseModel]] = field(default_factory=dict)
 
 

@@ -8,12 +8,15 @@ test("TFSA conversation leads to one simulated booking and contextual checklist"
   await expect(page.getByLabel("What brings you in?")).toHaveValue("tfsa");
   await page.getByRole("button", { name: "What should I bring?" }).click();
   await expect(page.getByText("Your sample preparation checklist", { exact: true })).toBeVisible();
-  await panel.getByRole("button", { name: "Confirm simulated booking" }).click();
-  await expect(panel.getByRole("alert")).toContainText("Choose an available time");
-  await page.getByRole("radio", { name: "14:00" }).check();
+  // Step 1: branch
   await page.getByLabel("Choose a branch").selectOption("maple");
-  await expect(page.getByRole("radio", { name: "13:30" })).not.toBeChecked();
+  await panel.getByRole("button", { name: "Next: choose a time" }).click();
+  // Step 2: date and time — cannot continue without a time
+  await expect(panel.getByRole("button", { name: "Next: review" })).toBeDisabled();
   await page.getByRole("radio", { name: "13:30" }).check();
+  await panel.getByRole("button", { name: "Next: review" }).click();
+  // Step 3: review and confirm (double-click must still book once)
+  await expect(panel.getByText("Maple Square", { exact: true })).toBeVisible();
   await panel.getByRole("button", { name: "Confirm simulated booking" }).dblclick();
   await expect(panel.getByText("Your demo visit is planned.")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("booking-desktop.png"), fullPage: true });
@@ -24,18 +27,99 @@ test("TFSA conversation leads to one simulated booking and contextual checklist"
   await expect(page.getByRole("log").getByText(/No real appointment has been made/).last()).toBeVisible();
 });
 
-test("closing the panel preserves choices and weekends have no sample slots", async ({ page }) => {
+test("back keeps choices, closing the panel preserves them, and weekends have no sample slots", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Explore an appointment" }).click();
   await page.getByLabel("Choose a branch").selectOption("cedar");
+  await page.getByRole("button", { name: "Next: choose a time" }).click();
   await page.getByRole("radio", { name: "14:00" }).check();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByLabel("Choose a branch")).toHaveValue("cedar");
   await page.getByRole("button", { name: "Close appointment panel" }).click();
   await page.getByRole("button", { name: "Explore an appointment" }).click();
   await expect(page.getByLabel("Choose a branch")).toHaveValue("cedar");
+  await page.getByRole("button", { name: "Next: choose a time" }).click();
   await expect(page.getByRole("radio", { name: "14:00" })).toBeChecked();
   const currentDate = await page.getByLabel("Choose a date").inputValue();
   const weekend = new Date(`${currentDate}T12:00:00Z`);
   while (weekend.getUTCDay() !== 6) weekend.setUTCDate(weekend.getUTCDate() + 1);
   await page.getByLabel("Choose a date").fill(weekend.toISOString().slice(0, 10));
   await expect(page.getByText(/No sample times for this date/)).toBeVisible();
+});
+
+test("book two appointments, cancel one, and its time opens up again", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Explore an appointment" }).click();
+  const panel = page.getByRole("region", { name: "Appointment booking" });
+  const bookAt = async (time: string) => {
+    await panel.getByRole("button", { name: "Next: choose a time" }).click();
+    await page.getByRole("radio", { name: time }).check();
+    await panel.getByRole("button", { name: "Next: review" }).click();
+    await panel.getByRole("button", { name: "Confirm simulated booking" }).click();
+    await expect(panel.getByText("Your demo visit is planned.")).toBeVisible();
+  };
+  await bookAt("10:00");
+  await panel.getByRole("button", { name: "Book another appointment" }).click();
+  await bookAt("11:00");
+  const list = panel.getByRole("region", { name: "Your appointments" });
+  await expect(list.getByRole("listitem")).toHaveCount(2);
+  await list.getByRole("button", { name: /Cancel Harbour Centre at 10:00/ }).click();
+  await expect(list.getByText("Cancelled")).toBeVisible();
+  await expect(page.getByRole("log").getByText(/at 10:00 is cancelled/)).toHaveCount(1);
+  await expect(list.getByRole("button", { name: /Cancel Harbour Centre at 11:00/ })).toBeVisible();
+  // The cancelled time can be booked again.
+  await panel.getByRole("button", { name: "Book another appointment" }).click();
+  await panel.getByRole("button", { name: "Next: choose a time" }).click();
+  await expect(page.getByRole("radio", { name: "10:00" })).toBeVisible();
+  await expect(page.getByRole("radio", { name: "11:00" })).toHaveCount(0);
+});
+
+test("change a booking to a new time; the old time opens up", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Explore an appointment" }).click();
+  const panel = page.getByRole("region", { name: "Appointment booking" });
+  await panel.getByRole("button", { name: "Next: choose a time" }).click();
+  await page.getByRole("radio", { name: "12:00" }).check();
+  await panel.getByRole("button", { name: "Next: review" }).click();
+  await panel.getByRole("button", { name: "Confirm simulated booking" }).click();
+  await expect(panel.getByText("Your demo visit is planned.")).toBeVisible();
+  const list = panel.getByRole("region", { name: "Your appointments" });
+  await list.getByRole("button", { name: /Change Harbour Centre at 12:00/ }).click();
+  await expect(panel.getByText(/Changing your appointment at/)).toBeVisible();
+  await panel.getByRole("button", { name: "Next: choose a time" }).click();
+  await page.getByRole("radio", { name: "12:30" }).check();
+  await panel.getByRole("button", { name: "Next: review" }).click();
+  await expect(panel.getByText("Was", { exact: true })).toBeVisible();
+  await panel.getByRole("button", { name: "Confirm new time" }).dblclick();
+  await expect(panel.getByText("Your demo visit is updated.")).toBeVisible();
+  await expect(page.getByRole("log").getByText(/is changed to Harbour Centre/)).toHaveCount(1);
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await expect(list.getByText(/Harbour Centre · 12:30/)).toBeVisible();
+  await panel.getByRole("button", { name: "Book another appointment" }).click();
+  await panel.getByRole("button", { name: "Next: choose a time" }).click();
+  await expect(page.getByRole("radio", { name: "12:00" })).toBeVisible();
+  await expect(page.getByRole("radio", { name: "12:30" })).toHaveCount(0);
+});
+
+test("at most 3 bookings in 15 days, and bookings are still there after a refresh", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Explore an appointment" }).click();
+  const panel = page.getByRole("region", { name: "Appointment booking" });
+  for (const [index, time] of ["15:00", "15:30", "09:30"].entries()) {
+    if (index > 0) await panel.getByRole("button", { name: "Book another appointment" }).click();
+    await panel.getByRole("button", { name: "Next: choose a time" }).click();
+    await page.getByRole("radio", { name: time }).check();
+    await panel.getByRole("button", { name: "Next: review" }).click();
+    await panel.getByRole("button", { name: "Confirm simulated booking" }).click();
+    await expect(panel.getByText("Your demo visit is planned.")).toBeVisible();
+  }
+  await expect(panel.getByRole("button", { name: "Book another appointment" })).toBeDisabled();
+  await page.reload();
+  await page.getByRole("button", { name: /Explore an appointment|View simulated bookings/ }).first().click();
+  const list = page.getByRole("region", { name: "Your appointments" });
+  await expect(list.getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByText(/You already have 3 appointments/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next: choose a time" })).toBeDisabled();
+  await list.getByRole("button", { name: /Cancel Harbour Centre at 09:30/ }).click();
+  await expect(page.getByRole("button", { name: "Next: choose a time" })).toBeEnabled();
 });

@@ -12,7 +12,9 @@ test("mobile booking sheet closes to chat and retains a confirmation", async ({ 
   await page.getByRole("button", { name: "What should I bring?" }).click();
   await expect(page.getByText("Your sample preparation checklist", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Explore an appointment" }).click();
+  await page.getByRole("button", { name: "Next: choose a time" }).click();
   await page.getByRole("radio", { name: "14:00" }).check();
+  await page.getByRole("button", { name: "Next: review" }).click();
   await page.getByRole("button", { name: "Confirm simulated booking" }).click();
   await expect(sheet.getByText("Your demo visit is planned.")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("booking-mobile.png") });

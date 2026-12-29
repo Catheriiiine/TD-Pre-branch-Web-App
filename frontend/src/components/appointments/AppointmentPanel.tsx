@@ -3,6 +3,7 @@
 import { CalendarDays, X } from "lucide-react";
 import { AppointmentForm, type AppointmentState } from "@/components/appointments/AppointmentForm";
 import { BookingConfirmation } from "@/components/appointments/BookingConfirmation";
+import { BookingList } from "@/components/appointments/BookingList";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -10,7 +11,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export function AppointmentPanel({ open, onClose, booking, disabled }: { open: boolean; onClose: () => void; booking: AppointmentState; disabled: boolean }) {
   const mobile = useMediaQuery("(max-width: 1023px)");
-  const body = booking.confirmation ? <BookingConfirmation booking={booking.confirmation} onClose={onClose} /> : <AppointmentForm booking={booking} disabled={disabled} />;
+  const body = <>{booking.confirmation ? <BookingConfirmation booking={booking.confirmation} onClose={onClose} onBookAnother={booking.bookAnother} changed={booking.lastAction === "changed"} atLimit={booking.atLimit} /> : <AppointmentForm key={booking.changing?.id ?? "new"} booking={booking} disabled={disabled} />}<BookingList booking={booking} /></>;
   if (mobile) return <Dialog open={open} onOpenChange={(value) => { if (!value) onClose(); }}><DialogContent sheet onCloseAutoFocus={(event) => { event.preventDefault(); document.getElementById("chat-message")?.focus(); }}>
     <p className="eyebrow mb-2 text-primary">Your next step</p><DialogTitle className="pr-6 text-xl font-semibold tracking-tight">Plan a branch visit</DialogTitle><DialogDescription className="mb-7 mt-2 text-xs leading-5 text-muted">A fictional branch. A sample time. A clearer plan.</DialogDescription>{body}
   </DialogContent></Dialog>;

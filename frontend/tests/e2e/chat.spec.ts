@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test("welcome, scripted questions, and all four sample channels", async ({ page }, testInfo) => {
   const externalRequests: string[] = [];
-  page.on("request", (request) => { if (!request.url().startsWith("http://127.0.0.1:3100")) externalRequests.push(request.url()); });
+  // Only the app itself and our own booking API (when configured) may be contacted.
+  const allowed = ["http://127.0.0.1:3100", process.env.NEXT_PUBLIC_API_BASE_URL].filter((url): url is string => !!url);
+  page.on("request", (request) => { if (!allowed.some((prefix) => request.url().startsWith(prefix))) externalRequests.push(request.url()); });
   await page.goto("/");
   await expect(page.getByText("University prototype", { exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("welcome-desktop.png"), fullPage: true });

@@ -16,7 +16,7 @@ import { followUpQuestions } from "@/lib/demo/scenarios";
 
 export function ChatWorkspace() {
   const conversation = useConversation();
-  const booking = useAppointmentBooking(conversation.confirmBooking);
+  const booking = useAppointmentBooking(conversation.confirmBooking, conversation.cancelBooking, conversation.changeBooking);
   const [version, setVersion] = useState(0);
   const [showExamples, setShowExamples] = useState(false);
   const busy = conversation.pending || booking.pending;
@@ -28,7 +28,7 @@ export function ChatWorkspace() {
   };
   const reset = () => { conversation.reset(); booking.reset(); setVersion((value) => value + 1); setShowExamples(false); };
   const closePanel = () => { conversation.setPanelOpen(false); requestAnimationFrame(() => document.getElementById("chat-message")?.focus()); };
-  const book = () => { if (booking.confirmation) conversation.setPanelOpen(true); else void send(followUpQuestions.booking); };
+  const book = () => { if (booking.hasActive) conversation.setPanelOpen(true); else void send(followUpQuestions.booking); };
 
   return <>
     <AppHeader onReset={reset} />
@@ -62,7 +62,7 @@ export function ChatWorkspace() {
         </section>
         {conversation.panelOpen ? <AppointmentPanel open onClose={closePanel} booking={booking} disabled={conversation.pending} /> : <JourneyOverview taskId={conversation.activeTask} onBook={book} disabled={busy} />}
       </div>
-      <div className="mt-4 flex justify-center lg:hidden"><Button variant="outline" className="w-full max-w-sm text-xs" onClick={book} disabled={busy}><CalendarDays size={15} />{booking.confirmation ? "View simulated booking" : "Explore an appointment"}</Button></div>
+      <div className="mt-4 flex justify-center lg:hidden"><Button variant="outline" className="w-full max-w-sm text-xs" onClick={book} disabled={busy}><CalendarDays size={15} />{booking.hasActive ? "View simulated bookings" : "Explore an appointment"}</Button></div>
       <footer className="mt-7 flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted"><p>Built for learning. Designed around you.</p><p>TD-inspired university project <span className="mx-2 text-[#b6bfb0]">·</span> No bank connection</p></footer>
     </main>
   </>;

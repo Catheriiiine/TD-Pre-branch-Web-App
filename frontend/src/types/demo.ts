@@ -33,12 +33,12 @@ export interface DemoBooking {
   time: string;
   purpose: TaskId;
   timezone: "America/Toronto";
-  status: "simulated_confirmed";
+  status: "simulated_confirmed" | "simulated_cancelled";
 }
 
 export interface BookingEvent {
   id: string;
-  type: "appointment.confirmed";
+  type: "appointment.confirmed" | "appointment.cancelled" | "appointment.rescheduled";
   booking: DemoBooking;
   isMock: true;
 }
