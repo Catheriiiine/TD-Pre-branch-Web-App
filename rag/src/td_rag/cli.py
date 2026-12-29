@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import time
+from pathlib import Path
 
 import httpx
 from pydantic import ValidationError
@@ -24,6 +25,11 @@ from td_rag.generation.ollama import OllamaGenerator
 from td_rag.ingestion.chunker import chunkRecords
 from td_rag.ingestion.contracts import recordSchema
 from td_rag.ingestion.loader import loadKnowledgeBase
+from td_rag.ingestion.source_drafts import (
+    generatedAt,
+    generateSourceDrafts,
+    writeDrafts,
+)
 from td_rag.ingestion.validation import validateBundle
 from td_rag.intent import resolveIntent
 from td_rag.pipeline import RagPipeline
@@ -38,7 +44,7 @@ from td_rag.timing import measurements
 async def interactiveChat(pipeline: RagPipeline, debug: bool = False) -> None:
     """Keep only bounded in-process context; quit or restart clears it."""
     print(
-        "Public education and simulated procedures only. No verified TD policy or personal advice. Do not enter personal data. /help for commands."
+        "Public education and source-referenced procedures. Procedure sources are not independently verified. Not personal financial advice. Do not enter personal data. /help for commands."
     )
     context = ConversationContext()
     response = None
@@ -138,6 +144,29 @@ async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
         )
         print(json.dumps(schema, indent=2))
         return 0
+    if args.command == "draft-sources":
+        output = Path(args.output)
+        if not output.is_absolute():
+            output = REPO_ROOT / output
+        drafts = await generateSourceDrafts(
+            REPO_ROOT / "knowledge_base/procedures/banking_tasks.json",
+            REPO_ROOT / "knowledge_base/sources/source_registry.json",
+            settings,
+        )
+        writeDrafts(output, drafts, force=args.force)
+        print(
+            json.dumps(
+                {
+                    "draft_records": len(drafts),
+                    "output": str(output),
+                    "generated_at": generatedAt(),
+                    "model": settings.ollama_model,
+                    "status": "draft; inactive until reviewed",
+                },
+                indent=2,
+            )
+        )
+        return 0
     if args.command == "validate-kb":
         knowledge = loadKnowledgeBase(settings, allow_drafts=args.allow_drafts)
         if (
@@ -146,13 +175,18 @@ async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
         ):
             validateBundle(knowledge)
         drafts = sum(record.review_status == "draft" for record in knowledge.records)
+        needs_review = sum(
+            record.review_status == "source_review_required"
+            for record in knowledge.records
+        )
         print(
             json.dumps(
                 {
                     "valid": True,
                     "records": len(knowledge.records),
                     "drafts": drafts,
-                    "runtime_ready": drafts == 0,
+                    "source_review_required": needs_review,
+                    "runtime_ready": drafts == 0 and needs_review == 0,
                     "corpus_hash": knowledge.identity,
                 },
                 indent=2,
@@ -359,11 +393,12 @@ async def runPipeline(
 
 def main() -> int:
     """Parse documented CLI commands and render operational failures clearly."""
-    parser = argparse.ArgumentParser(description="Local mock-policy RAG")
+    parser = argparse.ArgumentParser(description="Local source-referenced RAG")
     subcommands = parser.add_subparsers(dest="command", required=True)
     for name in (
         "validate-kb",
         "kb-schema",
+        "draft-sources",
         "prepare",
         "index",
         "calibrate",
@@ -376,13 +411,22 @@ def main() -> int:
         "evaluate-turns",
     ):
         command = subcommands.add_parser(name)
-        if name != "kb-schema":
+        if name not in {"kb-schema", "draft-sources"}:
             command.add_argument(
                 "--catalog", type=str, help="Path to the knowledge catalogue"
             )
         if name == "kb-schema":
             command.add_argument(
                 "--kind", choices=["records", "catalog"], default="records"
+            )
+        if name == "draft-sources":
+            command.add_argument(
+                "--output",
+                default="knowledge_base/drafts/generated_procedures.json",
+                help="Draft output file, outside the active catalogue",
+            )
+            command.add_argument(
+                "--force", action="store_true", help="Replace an existing draft file"
             )
         if name == "validate-kb":
             command.add_argument(
