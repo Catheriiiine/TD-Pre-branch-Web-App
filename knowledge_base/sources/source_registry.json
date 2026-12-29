@@ -1,58 +1,72 @@
 [
   {
     "source_id": "mock-chequing",
-    "source_reference": "mock://banking/chequing",
-    "title": "Open a sample chequing account",
-    "provenance": "mock",
-    "version": "2",
-    "reviewed_at": "2026-12-18"
+    "source_reference": "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts",
+    "title": "Open a chequing account",
+    "provenance": "official_public_source_reference",
+    "version": "4",
+    "reviewed_at": null,
+    "review_status": "source_review_required",
+    "source_title": "Chequing Account | Open an Account Online | TD Canada Trust"
   },
   {
     "source_id": "mock-debit",
-    "source_reference": "mock://banking/debit",
-    "title": "Replace a damaged sample debit card",
-    "provenance": "mock",
-    "version": "3",
-    "reviewed_at": "2026-12-19"
+    "source_reference": "https://www.td.com/ca/en/personal-banking/day-to-day-banking/manage-your-debit-card",
+    "title": "Replace a damaged debit card",
+    "provenance": "official_public_source_reference",
+    "version": "4",
+    "reviewed_at": null,
+    "review_status": "source_review_required",
+    "source_title": "How to Manage Your Debit Card | TD Canada Trust"
   },
   {
     "source_id": "mock-tfsa",
-    "source_reference": "mock://banking/tfsa",
-    "title": "Open a sample TFSA",
-    "provenance": "mock",
-    "version": "2",
-    "reviewed_at": "2026-12-18"
+    "source_reference": "https://www.td.com/ca/en/investing/direct-investing/articles/how-to-invest-with-tfsa",
+    "title": "Open a TFSA",
+    "provenance": "official_public_source_reference",
+    "version": "4",
+    "reviewed_at": null,
+    "review_status": "source_review_required",
+    "source_title": "How to invest with a TFSA | TD Direct Investing"
   },
   {
     "source_id": "mock-cash",
-    "source_reference": "mock://banking/cash",
-    "title": "Withdraw sample cash",
-    "provenance": "mock",
-    "version": "2",
-    "reviewed_at": "2026-12-18"
+    "source_reference": "https://www.td.com/ca/en/personal-banking/solutions/ways-to-bank/branch-atm",
+    "title": "Withdraw cash",
+    "provenance": "official_public_source_reference",
+    "version": "4",
+    "reviewed_at": null,
+    "review_status": "source_review_required",
+    "source_title": "Branch and ATM Banking | TD Canada Trust"
   },
   {
     "source_id": "mock-balance",
-    "source_reference": "mock://banking/balance",
-    "title": "Check a sample account balance",
-    "provenance": "mock",
-    "version": "2",
-    "reviewed_at": "2026-12-18"
+    "source_reference": "https://td.intelliresponse.com/cbaw/index.jsp?requestType=NormalRequest&source=100&id=596&question=How+do+I+view+my+account+balance",
+    "title": "Check an account balance",
+    "provenance": "official_public_source_reference",
+    "version": "4",
+    "reviewed_at": null,
+    "review_status": "source_review_required",
+    "source_title": "How do I view my account balance? – TD Canada Trust FAQ"
   },
   {
     "source_id": "mock-access",
-    "source_reference": "mock://banking/access",
-    "title": "Get help with sample online banking access",
-    "provenance": "mock",
-    "version": "3",
-    "reviewed_at": "2026-12-19"
+    "source_reference": "https://td.intelliresponse.com/login/?requestType=NormalRequest&source=2&id=1417&uuid=null&question=It+is+my+first+time+logging+into+Digital+Banking.+What+do+I+need+to+do",
+    "title": "Get help signing in to online banking",
+    "provenance": "official_public_source_reference",
+    "version": "4",
+    "reviewed_at": null,
+    "review_status": "source_review_required",
+    "source_title": "It is my first time logging into Digital Banking. What do I need to do? – TD Canada Trust"
   },
   {
     "source_id": "mock-appointment",
-    "source_reference": "mock://banking/appointment",
-    "title": "Prepare a general sample branch appointment",
-    "provenance": "mock",
-    "version": "2",
-    "reviewed_at": "2026-12-18"
+    "source_reference": "https://www.td.com/ca/en/personal-banking/book-appointment?lang=en",
+    "title": "Book a branch appointment",
+    "provenance": "official_public_source_reference",
+    "version": "4",
+    "reviewed_at": null,
+    "review_status": "source_review_required",
+    "source_title": "Book an appointment | TD Canada Trust"
   }
 ]
