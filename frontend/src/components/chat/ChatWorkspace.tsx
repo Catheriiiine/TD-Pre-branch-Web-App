@@ -9,6 +9,7 @@ import { MessageList } from "@/components/chat/MessageList";
 import { MessageComposer } from "@/components/chat/MessageComposer";
 import { JourneyOverview } from "@/components/chat/JourneyOverview";
 import { AppointmentPanel } from "@/components/appointments/AppointmentPanel";
+import { MyAppointments } from "@/components/appointments/MyAppointments";
 import { Button } from "@/components/ui/button";
 import { useConversation } from "@/hooks/useConversation";
 import { useAppointmentBooking } from "@/hooks/useAppointmentBooking";
@@ -31,7 +32,7 @@ export function ChatWorkspace() {
   const book = () => { if (booking.hasActive) conversation.setPanelOpen(true); else void send(followUpQuestions.booking); };
 
   return <>
-    <AppHeader onReset={reset} />
+    <AppHeader onReset={reset} appointments={<MyAppointments bookings={booking.bookings} onManage={() => conversation.setPanelOpen(true)} />} />
     <PrototypeNotice />
     <main id="main" className="mx-auto max-w-[1320px] px-5 pb-8 pt-8 sm:px-9 sm:pt-10">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-8">

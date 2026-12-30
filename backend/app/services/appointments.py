@@ -146,6 +146,7 @@ class AppointmentService:
                 starts_at=slot.starts_at,
                 ends_at=slot.ends_at,
                 timezone=branch.timezone,
+                note=cleanNote(request.note),
             )
             event = BookingConfirmedEvent(
                 id=str(uuid4()),
@@ -266,7 +267,12 @@ class AppointmentService:
             branch, slot = self.checkChoice(
                 request.branch_id, request.slot_id, request.purpose, own_slot=old_slot
             )
-            if slot.id == old_slot and request.purpose == current.purpose:
+            note = current.note if request.note is None else cleanNote(request.note)
+            if (
+                slot.id == old_slot
+                and request.purpose == current.purpose
+                and note == current.note
+            ):
                 raise DomainError(
                     422,
                     "nothing_changed",
@@ -282,6 +288,7 @@ class AppointmentService:
                     "starts_at": slot.starts_at,
                     "ends_at": slot.ends_at,
                     "timezone": branch.timezone,
+                    "note": note,
                 }
             )
             event = BookingRescheduledEvent(
@@ -470,6 +477,8 @@ class AppointmentService:
     def acknowledgement(self, branch: Branch, booking: Booking) -> str:
         """Write the chat message that confirms the booking and lists the checklist."""
         purpose = self.titles.get(booking.purpose, booking.purpose.replace("_", " "))
+        if booking.note:
+            purpose = f"Other: {booking.note}"
         when = self.formatWhen(booking)
         checklist = self.checklists.get(booking.purpose, FALLBACK_CHECKLIST)
         lines = "\n".join(f"- {item}" for item in checklist)
@@ -484,6 +493,12 @@ class AppointmentService:
         """Format a booking time like 'Thursday, December 17 at 10:00'."""
         start = booking.starts_at
         return f"{start:%A, %B} {start.day} at {start:%H:%M}"
+
+
+def cleanNote(value: str | None) -> str | None:
+    """Trim the 'Other' topic; an empty note becomes None."""
+    text = " ".join((value or "").split())
+    return text or None
 
 
 def slotTaken() -> DomainError:

@@ -64,7 +64,8 @@ test("book two appointments, cancel one, and its time opens up again", async ({ 
   const list = panel.getByRole("region", { name: "Your appointments" });
   await expect(list.getByRole("listitem")).toHaveCount(2);
   await list.getByRole("button", { name: /Cancel Harbour Centre at 10:00/ }).click();
-  await expect(list.getByText("Cancelled")).toBeVisible();
+  await expect(list.getByRole("listitem")).toHaveCount(1); // cancelled one is gone from view
+  await expect(list.getByText(/Harbour Centre · 10:00/)).toHaveCount(0);
   await expect(page.getByRole("log").getByText(/at 10:00 is cancelled/)).toHaveCount(1);
   await expect(list.getByRole("button", { name: /Cancel Harbour Centre at 11:00/ })).toBeVisible();
   // The cancelled time can be booked again.
@@ -122,4 +123,35 @@ test("at most 3 bookings in 15 days, and bookings are still there after a refres
   await expect(page.getByRole("button", { name: "Next: choose a time" })).toBeDisabled();
   await list.getByRole("button", { name: /Cancel Harbour Centre at 09:30/ }).click();
   await expect(page.getByRole("button", { name: "Next: choose a time" })).toBeEnabled();
+});
+
+
+test("'Other' needs a short description, and My appointments stays visible at the top right", async ({ page }) => {
+  await page.goto("/");
+  const badge = page.getByRole("button", { name: /^My appointments:/ });
+  await expect(badge).toHaveAccessibleName(/0 booked/);
+  await page.getByRole("button", { name: "Explore an appointment" }).click();
+  const panel = page.getByRole("region", { name: "Appointment booking" });
+  await page.getByLabel("What brings you in?").selectOption("other");
+  await expect(panel.getByRole("button", { name: "Next: choose a time" })).toBeDisabled();
+  await page.getByLabel("What would you like to discuss?").fill("Adding my partner to my account");
+  await page.getByLabel("Choose a branch").selectOption("cedar");
+  await panel.getByRole("button", { name: "Next: choose a time" }).click();
+  await page.getByRole("radio", { name: "10:00" }).check();
+  await panel.getByRole("button", { name: "Next: review" }).click();
+  await expect(panel.getByText("Other: Adding my partner to my account")).toBeVisible();
+  await panel.getByRole("button", { name: "Confirm simulated booking" }).click();
+  await expect(page.getByRole("log").getByText(/Topic: Adding my partner to my account/)).toBeVisible();
+  const list = panel.getByRole("region", { name: "Your appointments" });
+  await expect(list.getByText(/Other: Adding my partner/)).toBeVisible();
+  // The header badge updates and stays on screen while scrolling.
+  await expect(badge).toHaveAccessibleName(/1 booked, next on/);
+  await page.mouse.wheel(0, 4000);
+  await expect(badge).toBeInViewport();
+  await badge.click();
+  const dropdown = page.getByRole("region", { name: "My appointments list" });
+  await expect(dropdown.getByText("Cedar Park")).toBeVisible();
+  await expect(dropdown.getByText(/Other: Adding my partner/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dropdown).toHaveCount(0);
 });

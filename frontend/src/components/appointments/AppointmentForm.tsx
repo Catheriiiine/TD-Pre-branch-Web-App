@@ -11,11 +11,15 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { demoBranches } from "@/lib/demo/appointments";
-import { getTask, tasks } from "@/lib/demo/scenarios";
 import { addDays, formatBookingDate, localDemoDate } from "@/lib/dates";
-import { BOOKABLE_PURPOSES } from "@/lib/api/appointments";
+import {
+  NOTE_MAX_LENGTH,
+  NOTE_MIN_LENGTH,
+  PURPOSE_OPTIONS,
+  purposeLabel,
+  type PurposeChoice,
+} from "@/lib/purposes";
 import type { useAppointmentBooking } from "@/hooks/useAppointmentBooking";
-import type { TaskId } from "@/types/demo";
 
 export type AppointmentState = ReturnType<typeof useAppointmentBooking>;
 
@@ -58,7 +62,7 @@ export function AppointmentForm({
       onSubmit={(event) => {
         event.preventDefault();
         // Enter on an earlier screen moves forward instead of booking.
-        if (step === "branch" && !blocked) setStep("time");
+        if (step === "branch" && !blocked && booking.noteValid) setStep("time");
         else if (step === "time" && booking.time) setStep("review");
         else if (step === "review") void booking.confirm();
       }}
@@ -109,19 +113,45 @@ export function AppointmentForm({
               </label>
               <select
                 id="appointment-purpose"
-                value={booking.purpose}
-                onChange={(event) => booking.setPurpose(event.target.value as TaskId)}
+                value={booking.purposeChoice}
+                onChange={(event) =>
+                  booking.setPurpose(event.target.value as PurposeChoice)
+                }
                 className="form-control"
               >
-                {tasks
-                  .filter((task) => BOOKABLE_PURPOSES[task.id])
-                  .map((task) => (
-                    <option key={task.id} value={task.id}>
-                      {task.title}
-                    </option>
-                  ))}
+                {PURPOSE_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
               </select>
             </div>
+            {booking.purposeChoice === "other" && (
+              <div>
+                <label className="field-label" htmlFor="appointment-note">
+                  What would you like to discuss?
+                </label>
+                <textarea
+                  id="appointment-note"
+                  value={booking.note}
+                  onChange={(event) => booking.setNote(event.target.value)}
+                  maxLength={NOTE_MAX_LENGTH}
+                  rows={3}
+                  placeholder="For example: adding someone to my account"
+                  aria-describedby="appointment-note-hint"
+                  className="form-control h-auto min-h-20 resize-none py-2 leading-5"
+                />
+                <p
+                  id="appointment-note-hint"
+                  className="mt-1.5 flex justify-between gap-2 text-[10px] text-muted"
+                >
+                  <span>Don&apos;t include account numbers, passwords or PINs.</span>
+                  <span>
+                    {booking.note.length}/{NOTE_MAX_LENGTH}
+                  </span>
+                </p>
+              </div>
+            )}
             <div>
               <label className="field-label" htmlFor="appointment-branch">
                 Choose a branch
@@ -154,9 +184,19 @@ export function AppointmentForm({
                 one below to book another.
               </p>
             )}
-            <Button type="submit" className="w-full text-xs" disabled={blocked}>
+            <Button
+              type="submit"
+              className="w-full text-xs"
+              disabled={blocked || !booking.noteValid}
+            >
               Next: choose a time
             </Button>
+            {!booking.noteValid && (
+              <p className="-mt-3 text-center text-[10px] text-muted">
+                Describe your visit in at least {NOTE_MIN_LENGTH} characters to
+                continue.
+              </p>
+            )}
           </>
         )}
 
@@ -254,7 +294,13 @@ export function AppointmentForm({
               <div>
                 <dt className="text-muted">Purpose</dt>
                 <dd className="font-semibold text-ink">
-                  {getTask(booking.purpose).title}
+                  {purposeLabel({
+                    purpose: booking.purpose,
+                    note:
+                      booking.purposeChoice === "other"
+                        ? booking.note.trim()
+                        : undefined,
+                  })}
                 </dd>
               </div>
               <div>

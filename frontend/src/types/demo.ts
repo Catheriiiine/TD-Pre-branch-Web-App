@@ -34,6 +34,8 @@ export interface DemoBooking {
   purpose: TaskId;
   timezone: "America/Toronto";
   status: "simulated_confirmed" | "simulated_cancelled";
+  /** Free-text topic when the person chose "Other". */
+  note?: string;
 }
 
 export interface BookingEvent {

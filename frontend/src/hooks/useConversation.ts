@@ -38,7 +38,7 @@ export function useConversation() {
     const task = getTask(booking.purpose);
     dispatch({ type: "booking", event: { id: crypto.randomUUID(), type: "appointment.confirmed", booking, isMock: true }, message: {
       id: crypto.randomUUID(), role: "assistant", booking,
-      content: `You're all set for the demo. Your simulated appointment at ${booking.branch.name} is on ${formatBookingDate(booking.date)} at ${booking.time} (Toronto time). No real appointment has been made. Here's your sample preparation checklist.`,
+      content: `You're all set for the demo. Your simulated appointment at ${booking.branch.name} is on ${formatBookingDate(booking.date)} at ${booking.time} (Toronto time).${booking.note ? ` Topic: ${booking.note}.` : ""} No real appointment has been made. Here's your sample preparation checklist.`,
       guidance: { task, kind: "documents" },
     } });
   };

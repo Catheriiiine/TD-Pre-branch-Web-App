@@ -17,6 +17,7 @@ import {
 } from "@/lib/api/appointments";
 import { demoBranches, demoTimes } from "@/lib/demo/appointments";
 import { firstDemoDate } from "@/lib/dates";
+import { NOTE_MAX_LENGTH, NOTE_MIN_LENGTH, type PurposeChoice } from "@/lib/purposes";
 import type { DemoBooking, TaskId } from "@/types/demo";
 
 const DEMO_DELAY_MS = 400;
@@ -61,6 +62,8 @@ export function useAppointmentBooking(
   const [date, setDate] = useState(firstDemoDate);
   const [time, setTime] = useState("");
   const [purpose, setPurpose] = useState<TaskId>("general");
+  const [other, setOther] = useState(false);
+  const [note, setNote] = useState("");
   const [confirmation, setConfirmation] = useState<DemoBooking | null>(null);
   const [lastAction, setLastAction] = useState<"booked" | "changed">("booked");
   const [bookings, setBookings] = useState<DemoBooking[]>([]);
@@ -91,15 +94,18 @@ export function useAppointmentBooking(
         if (cancelled) return;
         sessionId.current = saved;
         setBookings(
-          items.map((item) => ({
-            id: item.id,
-            branch: branchById(item.branchId),
-            date: item.date,
-            time: item.time,
-            purpose: item.purpose,
-            timezone: "America/Toronto",
-            status: item.status,
-          })),
+          items
+            .filter((item) => item.status === "simulated_confirmed")
+            .map((item) => ({
+              id: item.id,
+              branch: branchById(item.branchId),
+              date: item.date,
+              time: item.time,
+              purpose: item.purpose,
+              timezone: "America/Toronto",
+              status: item.status,
+              note: item.note,
+            })),
         );
       })
       .catch(() => {
@@ -142,6 +148,8 @@ export function useAppointmentBooking(
   const activeCount = bookings.filter(
     (item) => item.status === "simulated_confirmed",
   ).length;
+  const trimmedNote = note.trim();
+  const noteValid = !other || trimmedNote.length >= NOTE_MIN_LENGTH;
   const changing = bookings.find((item) => item.id === changingId) ?? null;
 
   /**
@@ -165,6 +173,8 @@ export function useAppointmentBooking(
     setDate(firstDemoDate());
     setTime("");
     setPurpose("general");
+    setOther(false);
+    setNote("");
     setConfirmation(null);
     setChangingId(null);
     setCancellingId(null);
@@ -181,6 +191,7 @@ export function useAppointmentBooking(
     const next = toBookable(value);
     if (next !== purpose && !submitting.current && !changingId) {
       setPurpose(next);
+      setOther(false);
       setTime("");
       setConfirmation(null);
       setError(null);
@@ -221,6 +232,7 @@ export function useAppointmentBooking(
         branchId,
         slotId: slot.id,
         purpose,
+        note: other ? trimmedNote : "",
       });
       return changing.id;
     }
@@ -230,6 +242,7 @@ export function useAppointmentBooking(
       branchId,
       slotId: slot.id,
       purpose,
+      note: other ? trimmedNote : undefined,
     });
     return result.id;
   };
@@ -248,6 +261,10 @@ export function useAppointmentBooking(
     if (submitting.current || confirmation) return;
     if (!slots.includes(time)) {
       setError("Choose an available time before confirming.");
+      return;
+    }
+    if (!noteValid) {
+      setError("Tell us briefly what you'd like to discuss.");
       return;
     }
     if (!changing && activeCount >= MAX_ACTIVE_BOOKINGS) {
@@ -272,6 +289,7 @@ export function useAppointmentBooking(
         purpose,
         timezone: "America/Toronto",
         status: "simulated_confirmed",
+        note: other ? trimmedNote : undefined,
       };
       setConfirmation(booking);
       requestId.current = null; // the next booking is a new attempt
@@ -328,6 +346,8 @@ export function useAppointmentBooking(
     setBranchId(target.branch.id);
     setDate(target.date);
     setPurpose(target.purpose);
+    setOther(Boolean(target.note));
+    setNote(target.note ?? "");
     setTime("");
     setConfirmation(null);
     setError(null);
@@ -378,11 +398,10 @@ export function useAppointmentBooking(
     }
     if (currentGeneration !== generation.current) return;
     const cancelled: DemoBooking = { ...target, status: "simulated_cancelled" };
-    const updated = bookings.map((item) => (item.id === id ? cancelled : item));
-    const next =
-      [...updated].reverse().find((item) => item.status === "simulated_confirmed") ??
-      null;
-    setBookings(updated);
+    // Cancelled bookings disappear from the view (the backend still keeps the record).
+    const remaining = bookings.filter((item) => item.id !== id);
+    const next = remaining.at(-1) ?? null;
+    setBookings(remaining);
     if (confirmation?.id === id) setConfirmation(null);
     if (changingId === id) setChangingId(null);
     setCancellingId(null);
@@ -403,10 +422,24 @@ export function useAppointmentBooking(
   const chooseDate = (value: string) => change(() => setDate(value));
 
   /**
-   * Pick an appointment purpose; clears the chosen time.
-   * @param value Frontend task ID.
+   * Pick what brings them in. "Other" is sent as a general appointment with a short note.
+   * @param value A bookable task ID or "other".
    */
-  const choosePurpose = (value: TaskId) => change(() => setPurpose(value));
+  const choosePurpose = (value: PurposeChoice) =>
+    change(() => {
+      setOther(value === "other");
+      setPurpose(value === "other" ? "general" : value);
+    });
+
+  /**
+   * Type the "Other" description (capped at the backend's limit).
+   * @param value What they'd like to discuss.
+   */
+  const chooseNote = (value: string) => {
+    setNote(value.slice(0, NOTE_MAX_LENGTH));
+    setError(null);
+    requestId.current = null;
+  };
 
   /**
    * Pick a time slot. A new time means a new attempt (new requestId).
@@ -423,6 +456,9 @@ export function useAppointmentBooking(
     date,
     time,
     purpose,
+    purposeChoice: (other ? "other" : purpose) as PurposeChoice,
+    note,
+    noteValid,
     confirmation,
     lastAction,
     bookings,
@@ -446,6 +482,7 @@ export function useAppointmentBooking(
     setBranch: chooseBranch,
     setDate: chooseDate,
     setPurpose: choosePurpose,
+    setNote: chooseNote,
     setTime: chooseTime,
   };
 }

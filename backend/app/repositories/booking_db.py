@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     ends_at     TEXT NOT NULL,
     timezone    TEXT NOT NULL,
     status      TEXT NOT NULL,
-    created_at  TEXT NOT NULL
+    created_at  TEXT NOT NULL,
+    note        TEXT
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_booking_per_slot
     ON bookings (slot_id) WHERE status = 'simulated_confirmed';
@@ -41,6 +42,14 @@ class BookingDatabase:
         self.connection = sqlite3.connect(str(path), check_same_thread=False)
         self.connection.row_factory = sqlite3.Row
         self.connection.executescript(SCHEMA)
+        # Files made by the earlier version have no note column: add it once.
+        columns = {
+            row["name"]
+            for row in self.connection.execute("PRAGMA table_info(bookings)")
+        }
+        if "note" not in columns:
+            with self.connection:
+                self.connection.execute("ALTER TABLE bookings ADD COLUMN note TEXT")
 
     # ---------- writing ----------
 
@@ -51,7 +60,9 @@ class BookingDatabase:
         try:
             with self.connection:
                 self.connection.execute(
-                    "INSERT INTO bookings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    """INSERT INTO bookings (id, session_id, slot_id, branch_id, purpose, starts_at,
+                       ends_at, timezone, status, created_at, note)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (
                         booking.id,
                         session_id,
@@ -63,6 +74,7 @@ class BookingDatabase:
                         booking.timezone,
                         booking.status,
                         created_at.isoformat(),
+                        booking.note,
                     ),
                 )
         except sqlite3.IntegrityError as error:
@@ -74,7 +86,7 @@ class BookingDatabase:
             with self.connection:
                 self.connection.execute(
                     """UPDATE bookings SET slot_id = ?, branch_id = ?, purpose = ?, starts_at = ?,
-                       ends_at = ?, timezone = ?, status = ? WHERE id = ?""",
+                       ends_at = ?, timezone = ?, status = ?, note = ? WHERE id = ?""",
                     (
                         slot_id,
                         booking.branch_id,
@@ -83,6 +95,7 @@ class BookingDatabase:
                         booking.ends_at.isoformat(),
                         booking.timezone,
                         booking.status,
+                        booking.note,
                         booking.id,
                     ),
                 )
@@ -149,4 +162,5 @@ def toBooking(row: sqlite3.Row) -> Booking:
         ends_at=datetime.fromisoformat(row["ends_at"]),
         timezone=row["timezone"],
         status=row["status"],
+        note=row["note"],
     )

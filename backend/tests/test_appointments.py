@@ -476,3 +476,78 @@ def test_http_reschedule(client, store):
     response = client.post(f"/api/v1/appointments/{booking_id}/reschedule", json=change)
     assert response.status_code == 200
     assert response.json()["booking"]["starts_at"].startswith("2026-12-14T11:00")
+
+
+# ---------- "Other" topic ----------
+
+
+def test_other_topic_is_saved_and_shown_in_chat(service, store):
+    session = store.create_session()
+    request = makeRequest(session.session_id, purpose="general_appointment")
+    request = request.model_copy(update={"note": "  Question about   a joint account "})
+    response = service.book(request)
+    assert response.booking.note == "Question about a joint account"
+    assert (
+        "Other: Question about a joint account"
+        in response.chat_turn.messages[0].content
+    )
+    assert (
+        service.listBookings(session.session_id)[0].note
+        == "Question about a joint account"
+    )
+
+
+def test_change_keeps_note_unless_a_new_one_is_given(service, store):
+    session = store.create_session()
+    request = makeRequest(session.session_id, purpose="general_appointment")
+    booked = service.book(request.model_copy(update={"note": "Joint account"}))
+    moved = service.reschedule(
+        booked.booking.id,
+        rescheduleRequest(
+            session.session_id,
+            "harbour:2026-12-14T10:00",
+            purpose="general_appointment",
+        ),
+    )
+    assert moved.booking.note == "Joint account"
+    # Same time, new topic only: that's a real change.
+    retopic = rescheduleRequest(
+        session.session_id, "harbour:2026-12-14T10:00", purpose="general_appointment"
+    ).model_copy(update={"note": "Power of attorney"})
+    assert (
+        service.reschedule(booked.booking.id, retopic).booking.note
+        == "Power of attorney"
+    )
+
+
+def test_note_longer_than_200_characters_is_rejected():
+    with pytest.raises(ValueError):
+        BookingRequest(
+            session_id=uuid4(),
+            request_id=uuid4(),
+            branch_id="harbour",
+            slot_id="harbour:2026-12-14T09:00",
+            purpose="general_appointment",
+            note="x" * 201,
+        )
+
+
+def test_old_database_file_gets_the_note_column(tmp_path):
+    import sqlite3  # pylint: disable=import-outside-toplevel
+
+    path = tmp_path / "old.sqlite3"
+    old = sqlite3.connect(path)
+    old.executescript(
+        """CREATE TABLE bookings (id TEXT PRIMARY KEY, session_id TEXT NOT NULL,
+        slot_id TEXT NOT NULL, branch_id TEXT NOT NULL, purpose TEXT NOT NULL,
+        starts_at TEXT NOT NULL, ends_at TEXT NOT NULL, timezone TEXT NOT NULL,
+        status TEXT NOT NULL, created_at TEXT NOT NULL);
+        INSERT INTO bookings VALUES ('b1', 's1', 'harbour:2026-12-14T09:00', 'harbour',
+        'open_tfsa', '2026-12-14T09:00:00-05:00', '2026-12-14T09:30:00-05:00',
+        'America/Toronto', 'simulated_confirmed', '2026-12-11T12:00:00+00:00');"""
+    )
+    old.commit()
+    old.close()
+    database = BookingDatabase(path)
+    assert database.get("b1")[2].note is None
+    assert database.isTaken("harbour:2026-12-14T09:00")

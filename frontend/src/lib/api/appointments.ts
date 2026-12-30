@@ -104,6 +104,7 @@ export async function fetchSlots(branchId: string, date: string): Promise<ApiSlo
  * @param input.slotId Slot ID from fetchSlots.
  * @param input.purpose Frontend task ID; must be bookable.
  * @returns The confirmed booking ID and slot ID.
+ * @param input.note Optional "Other" topic.
  */
 export async function createBooking(input: {
   sessionId: string;
@@ -111,6 +112,7 @@ export async function createBooking(input: {
   branchId: string;
   slotId: string;
   purpose: TaskId;
+  note?: string;
 }): Promise<ApiBooking> {
   const purpose = BOOKABLE_PURPOSES[input.purpose];
   if (!purpose)
@@ -126,6 +128,7 @@ export async function createBooking(input: {
       branch_id: input.branchId,
       slot_id: input.slotId,
       purpose,
+      note: input.note ?? null,
     }),
   });
   return { id: body.booking.id, slotId: input.slotId };
@@ -157,6 +160,7 @@ export interface ApiSavedBooking {
   date: string;
   time: string;
   status: "simulated_confirmed" | "simulated_cancelled";
+  note?: string;
 }
 
 /**
@@ -184,6 +188,7 @@ export async function listBookings(sessionId: string): Promise<ApiSavedBooking[]
       purpose: string;
       starts_at: string;
       status: ApiSavedBooking["status"];
+      note?: string | null;
     }[]
   >(`/sessions/${encodeURIComponent(sessionId)}/appointments`);
   return body.map((item) => ({
@@ -194,6 +199,7 @@ export async function listBookings(sessionId: string): Promise<ApiSavedBooking[]
     date: item.starts_at.split("T")[0],
     time: item.starts_at.split("T")[1].split(":").slice(0, 2).join(":"),
     status: item.status,
+    note: item.note ?? undefined,
   }));
 }
 
@@ -206,6 +212,7 @@ export async function listBookings(sessionId: string): Promise<ApiSavedBooking[]
  * @param input.branchId New branch ID.
  * @param input.slotId New slot ID from fetchSlots.
  * @param input.purpose Frontend task ID; must be bookable.
+ * @param input.note "Other" topic; an empty string clears it.
  */
 export async function rescheduleBooking(input: {
   sessionId: string;
@@ -214,6 +221,7 @@ export async function rescheduleBooking(input: {
   branchId: string;
   slotId: string;
   purpose: TaskId;
+  note?: string;
 }): Promise<void> {
   await request(`/appointments/${encodeURIComponent(input.bookingId)}/reschedule`, {
     method: "POST",
@@ -223,6 +231,7 @@ export async function rescheduleBooking(input: {
       branch_id: input.branchId,
       slot_id: input.slotId,
       purpose: BOOKABLE_PURPOSES[input.purpose] ?? "general_appointment",
+      note: input.note ?? "",
     }),
   });
 }

@@ -1,7 +1,7 @@
 import { CalendarDays, Check, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatBookingDate } from "@/lib/dates";
-import { getTask } from "@/lib/demo/scenarios";
+import { purposeLabel } from "@/lib/purposes";
 import type { DemoBooking } from "@/types/demo";
 
 /**
@@ -18,7 +18,7 @@ export function BookingConfirmation({ booking, onClose, onBookAnother, changed =
     <div className="space-y-4 rounded-xl border border-line bg-[#fafbf8] p-4">
       <div className="flex gap-3"><MapPin size={17} className="mt-0.5 shrink-0 text-primary" /><div><p className="text-sm font-semibold">{booking.branch.name}</p><p className="mt-1 text-xs leading-5 text-muted">{booking.branch.address}<br />Fictional branch</p></div></div>
       <div className="flex gap-3"><CalendarDays size={17} className="mt-0.5 shrink-0 text-primary" /><div><p className="text-xs font-semibold">{formatBookingDate(booking.date)}</p><p className="mt-1 text-xs text-muted">{booking.time} · 30 minutes · Toronto time</p></div></div>
-      <p className="border-t border-line pt-3 text-xs leading-5 text-muted">Purpose: <span className="font-medium text-ink">{getTask(booking.purpose).title}</span></p>
+      <p className="border-t border-line pt-3 text-xs leading-5 text-muted">Purpose: <span className="font-medium text-ink">{purposeLabel(booking)}</span></p>
     </div>
     <p className="my-5 text-xs leading-6 text-muted">Your sample preparation checklist is ready in the conversation. Your appointments are saved, so they are still here if you refresh.</p>
     <Button className="w-full text-xs" onClick={onClose}>Back to conversation</Button>

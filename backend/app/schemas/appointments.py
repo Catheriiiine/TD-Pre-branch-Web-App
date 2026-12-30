@@ -47,6 +47,8 @@ class BookingRequest(Schema):
     branch_id: str = Field(min_length=1, max_length=100)
     slot_id: str = Field(min_length=1, max_length=200)
     purpose: TaskIntent
+    # Free-text topic when the person picks "Other". No personal or account details.
+    note: str | None = Field(default=None, max_length=200)
 
 
 class Booking(Schema):
@@ -57,6 +59,7 @@ class Booking(Schema):
     ends_at: datetime
     timezone: str
     status: Literal["simulated_confirmed", "simulated_cancelled"] = "simulated_confirmed"
+    note: str | None = None
 
 
 class BookingConfirmedEvent(Schema):
@@ -101,6 +104,8 @@ class RescheduleRequest(Schema):
     branch_id: str = Field(min_length=1, max_length=100)
     slot_id: str = Field(min_length=1, max_length=200)
     purpose: TaskIntent
+    # Free-text topic when the person picks "Other". None keeps the current note.
+    note: str | None = Field(default=None, max_length=200)
 
 
 class BookingRescheduledEvent(Schema):

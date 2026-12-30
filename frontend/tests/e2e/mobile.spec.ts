@@ -21,5 +21,6 @@ test("mobile booking sheet closes to chat and retains a confirmation", async ({ 
   await page.getByRole("button", { name: "Back to conversation" }).click();
   await expect(sheet).toHaveCount(0);
   await expect(page.getByRole("button", { name: "View simulated booking" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^My appointments: 1 booked/ })).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });

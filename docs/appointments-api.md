@@ -24,6 +24,9 @@ Schemas live in `backend/app/schemas/appointments.py`.
 
 - Slots: Monday–Friday, 09:00–16:00 Toronto time, 30 minutes, tomorrow to 14 days ahead (`backend/app/data/availability_rules.json`).
 - Slot ID format: `{branch_id}:{YYYY-MM-DD}T{HH:MM}`, e.g. `harbour:2026-12-17T14:00`.
+- **"Other" topic:** `BookingRequest` and `RescheduleRequest` take an optional `note` (max 200 characters,
+  whitespace tidied). The frontend's "Other" option sends `general_appointment` plus the note, which is saved,
+  returned by the list endpoint and shown as "Other: …" in chat. On reschedule, leaving `note` out keeps it; `""` clears it.
 - Bookable purposes: records in `knowledge_base/knowledge_base.json` with a non-null `appointment_purpose`
   (`open_chequing`, `replace_debit`, `open_tfsa`, `general_appointment`).
 - Checklist: `preparation_checklist` of that record; a generic fallback is used until the knowledge base adds it.
@@ -60,7 +63,11 @@ Codes: `branch_not_found` (404), `session_expired` (404), `invalid_slot` (422),
 3. **Review** – summary, then "Confirm simulated booking" posts to `/appointments`.
 4. **Return to conversation** – `BookingConfirmation.tsx` shows the confirmation and the chat gets one acknowledgement.
 5. **Book another appointment** – button on the confirmation screen starts a fresh booking.
-6. **Your appointments** – `BookingList.tsx` lists every booking with **Change** and **Cancel**; each action posts one chat message.
+6. **Your appointments** – `BookingList.tsx` lists active bookings with **Change** and **Cancel**; each action posts one chat
+   message. Cancelled bookings disappear from the view (the backend keeps the record with status `simulated_cancelled`).
+   "What brings you in?" options live in `frontend/src/lib/purposes.ts` (including **Other** with a short description).
+   - **My appointments badge** – `MyAppointments.tsx` sits at the top right of the sticky header on every screen,
+     showing the count and the next appointment; clicking it lists all bookings and opens the panel.
 7. **Change** – the 3-step form opens in change mode ("Changing your appointment at…"), review shows Was → New time.
 8. **Saved for this browser** – the session ID is kept in `localStorage`, so after a refresh the panel reloads the
    bookings from `GET /sessions/{id}/appointments`. After a backend restart, sessions that own saved bookings come back.

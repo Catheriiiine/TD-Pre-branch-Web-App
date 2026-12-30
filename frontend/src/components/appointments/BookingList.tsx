@@ -1,7 +1,7 @@
 import { CalendarX2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatBookingDate } from "@/lib/dates";
-import { getTask } from "@/lib/demo/scenarios";
+import { purposeLabel } from "@/lib/purposes";
 import type { AppointmentState } from "@/components/appointments/AppointmentForm";
 
 /**
@@ -40,7 +40,7 @@ export function BookingList({ booking }: { booking: AppointmentState }) {
                   {item.branch.name} · {item.time}
                 </p>
                 <p className="mt-0.5 text-muted">
-                  {formatBookingDate(item.date)} · {getTask(item.purpose).title}
+                  {formatBookingDate(item.date)} · {purposeLabel(item)}
                 </p>
               </div>
               {cancelled ? (
