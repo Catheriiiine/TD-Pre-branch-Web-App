@@ -52,3 +52,9 @@ def test_unknown_session_returns_404():
     )
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "session_expired"
+
+
+def test_docs_show_team_error_shape():
+    responses = app.openapi()["paths"]["/api/v1/chat"]["post"]["responses"]
+    schema = responses["422"]["content"]["application/json"]["schema"]
+    assert schema["$ref"].endswith("/ApiError")

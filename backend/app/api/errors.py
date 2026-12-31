@@ -4,6 +4,15 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+# Documents the shared error shape in /docs and in the generated TypeScript types,
+# so the frontend sees {"error": {...}} instead of FastAPI's default 422 body.
+ERROR_RESPONSES: dict[int | str, dict] = {
+    404: {"model": ApiError, "description": "Session or booking not found"},
+    409: {"model": ApiError, "description": "Request ID reused or time taken"},
+    422: {"model": ApiError, "description": "Invalid request"},
+    503: {"model": ApiError, "description": "Assistant unavailable"},
+}
+
 
 class DomainError(Exception):
     def __init__(self, status: int, code: str, message: str):
