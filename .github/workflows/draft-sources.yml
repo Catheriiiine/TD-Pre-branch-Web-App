@@ -1,0 +1,57 @@
+name: Draft procedures from TD sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: draft-td-sources
+  cancel-in-progress: false
+
+jobs:
+  generate-drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install source extraction dependencies
+        run: |
+          python -m venv rag/.venv
+          rag/.venv/bin/python -m pip install -c rag/constraints.txt -e './rag[source-extraction]'
+          rag/.venv/bin/python -m playwright install --with-deps chromium
+
+      - name: Install and start local Ollama
+        run: |
+          curl --fail --silent --show-error --location https://ollama.com/install.sh | sh
+          ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:11434/api/tags >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:11434/api/tags >/dev/null
+          ollama pull qwen3:1.7b
+
+      - name: Extract pages and generate inactive drafts
+        env:
+          PYTHONPATH: rag/src
+          RAG_GENERATOR: ollama
+        run: |
+          rag/.venv/bin/python -m td_rag draft-sources \
+            --output "$RUNNER_TEMP/generated_procedures.json"
+
+      - name: Upload generated draft records
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-procedure-drafts
+          path: ${{ runner.temp }}/generated_procedures.json
+          if-no-files-found: error
+          retention-days: 7
