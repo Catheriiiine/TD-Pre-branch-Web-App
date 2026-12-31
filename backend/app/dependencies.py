@@ -9,6 +9,7 @@ from app.repositories.dev_records import DEV_RECORDS
 from app.repositories.memory_store import MemoryStore
 from app.schemas.knowledge import KnowledgeRecord
 from app.services.chat_service import ChatService
+from app.services.engines import AnswerEngine, RuleBasedEngine
 from app.services.rag.local_retriever import LocalRetriever
 from app.services.rag.mock_generator import MockGenerator
 from app.services.rag.rule_based_intent import RuleBasedIntentDetector
@@ -55,6 +56,20 @@ def getGenerator() -> MockGenerator:
 
 
 @lru_cache
+def getEngine() -> AnswerEngine:
+    """Return the answer engine chosen by the ANSWER_ENGINE setting."""
+    if getSettings().answer_engine == "td_rag":
+        # Imported only in this mode, so rule-based runs and tests need no models.
+        from td_rag import buildPipeline
+        from td_rag.config import Settings as RagSettings
+
+        from app.services.td_rag_engine import TdRagEngine
+
+        return TdRagEngine(buildPipeline(RagSettings()))
+    return RuleBasedEngine(getDetector(), getRetriever(), getGenerator())
+
+
+@lru_cache
 def getChatService() -> ChatService:
-    """Return the chat service, wired to the shared store and RAG parts."""
-    return ChatService(getStore(), getDetector(), getRetriever(), getGenerator())
+    """Return the chat service, wired to the shared store and answer engine."""
+    return ChatService(getStore(), getEngine())

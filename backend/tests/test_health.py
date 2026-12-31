@@ -8,7 +8,7 @@ def test_health_reports_ok():
     client = TestClient(app)
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "mode": "mock"}
+    assert response.json() == {"status": "ok", "mode": "rules"}
 
 
 def test_unknown_url_uses_team_error_shape():

@@ -15,5 +15,7 @@ class Settings(BaseSettings):
     intent_provider: Literal["rules"] = "rules"
     retrieval_provider: Literal["local"] = "local"
     generation_provider: Literal["mock"] = "mock"
+    # "rules" = keyword baseline; "td_rag" = the team's RAG pipeline in rag/.
+    answer_engine: Literal["rules", "td_rag"] = "rules"
     session_ttl_minutes: int = Field(default=60, ge=1, le=1440)
     data_directory: Path = Path(__file__).parent / "data"
