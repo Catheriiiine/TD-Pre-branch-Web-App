@@ -4,9 +4,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.errors import installErrorHandlers
-from app.config import Settings
+from app.api.routes import chat, sessions
+from app.dependencies import getSettings
 
-settings = Settings()
+settings = getSettings()
+
+# Every application route lives under this path (plan.md section 4).
+API_PREFIX = "/api/v1"
 
 app = FastAPI(
     title="Pre-branch Assistant API",
@@ -26,3 +30,7 @@ app.add_middleware(
 def getHealth() -> dict[str, str]:
     """Report that the server is running and which generator it uses."""
     return {"status": "ok", "mode": settings.generation_provider}
+
+
+app.include_router(sessions.router, prefix=API_PREFIX)
+app.include_router(chat.router, prefix=API_PREFIX)
