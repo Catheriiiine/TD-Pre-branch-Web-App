@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "files": [
+    "education.json",
+    "procedure.json"
+  ],
+  "topics": [
+    {
+      "id": "example_topic",
+      "name": "Example banking topic",
+      "aliases": [
+        "example banking topic"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "example_task",
+      "name": "Example banking procedure",
+      "topic": "example_topic"
+    }
+  ]
+}

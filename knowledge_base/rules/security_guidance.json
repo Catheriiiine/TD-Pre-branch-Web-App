@@ -1,0 +1,9 @@
+{
+  "provenance": "mock",
+  "version": "1",
+  "review_status": "sample_reviewed",
+  "sensitive_information": "Do not share passwords, PINs, security codes or account numbers here. This demo cannot collect or verify them.",
+  "lost_or_stolen_card": "This demo does not cover lost or stolen cards. Use your bank’s official lost or stolen card process immediately.",
+  "compromised_account": "This demo cannot secure an account. Contact your bank through its official fraud or security channel. Do not share credentials or security codes.",
+  "real_password_reset": "This demo cannot reset a real password or verify your identity. Do not send a password or security code."
+}

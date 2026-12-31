@@ -1,6 +1,6 @@
 # Architecture
 
-## Current milestone: standalone frontend
+## Web application: standalone frontend
 
 One Next.js application provides the UI. It does not call a banking API, a Python process, or an LLM. The production page can be rendered by Next.js; interactive behaviour runs in the browser.
 
@@ -20,10 +20,12 @@ flowchart TD
     Event --> ChatHook
     State --> Components
 
-    subgraph Deferred and disconnected
+    subgraph Deferred
         Backend[backend: preserved drafts]
-        Rag[rag: future design]
-        KB[knowledge_base: future source requirements]
+    end
+    subgraph Standalone RAG - not connected to frontend
+        CLI[Python caller or CLI] --> Rag[rag: local retrieval and generation]
+        KB[Mock procedures and source-backed definitions] --> Rag
     end
 ```
 
@@ -72,7 +74,7 @@ The structured event is a frontend object. It does not reach a backend or reserv
 
 The mobile panel uses Radix Dialog for keyboard focus and focus trapping. On close, focus returns to the message composer. The desktop panel is an adjacent region.
 
-## Deliberate limits
+## Web application limits
 
 - No authentication, real customer information, account access, or payments.
 - No FastAPI server, API client, retrieval, intent classifier, embeddings, LLM, or vector database.
@@ -82,6 +84,6 @@ The mobile panel uses Radix Dialog for keyboard focus and focus trapping. On clo
 
 ## Future integration boundary
 
-If approved later, `backend/` will own HTTP routes and business services, `rag/` will own intent/retrieval/generation adapters, and `knowledge_base/` will own reviewed source data. The active frontend mock functions can then be replaced by a typed API client. That work requires new approval.
+`rag/` now owns a standalone retrieval and generation package, and `knowledge_base/` contains mock procedures and separate source-backed definitions. See [RAG architecture](rag-architecture.md). `backend/` remains reserved for future HTTP routes and business services. The active frontend mock functions can then be replaced by a typed API client. That work requires new approval.
 
 Some draft RAG files currently remain under `backend/app/services/rag/`, as created before the scope change. They are inactive. Moving them to the future top-level ownership structure is deferred because the user requested preservation of existing changes.

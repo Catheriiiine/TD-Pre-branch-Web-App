@@ -1,0 +1,77 @@
+{
+  "log_id": "change-log-banking-scenarios-v2",
+  "changes": [
+    {
+      "change_id": "kb-008",
+      "version": "3",
+      "date": "2026-12-19",
+      "file": "knowledge_base/mock/banking_tasks.json",
+      "summary": "Added matching phrases for physical damage, replacement and sign-in help. The simulated instructions are unchanged.",
+      "provenance": "mock",
+      "review_status": "sample_reviewed"
+    },
+    {
+      "change_id": "kb-007",
+      "version": "2",
+      "date": "2026-12-18",
+      "file": "knowledge_base/mock/banking_tasks.json",
+      "summary": "Updated seven fictional scenarios, alternatives and preparation guidance. Prior source drafts and routing proposals are archived under drafts/.",
+      "provenance": "mock",
+      "review_status": "sample_reviewed"
+    },
+    {
+      "change_id": "kb-006",
+      "version": "3",
+      "date": "2026-12-11",
+      "file": "knowledge_base/knowledge_base.json",
+      "summary": "Aligned seven mock banking scenarios with the supplied TD public URLs and channel guidance.",
+      "provenance": "mock",
+      "review_status": "draft"
+    },
+    {
+      "change_id": "kb-001",
+      "version": "2",
+      "date": "2026-12-09",
+      "file": "knowledge_base/banking_tasks.json",
+      "summary": "Enriched seven task records with channels, checklists, limitations, and source metadata.",
+      "provenance": "mock",
+      "review_status": "draft"
+    },
+    {
+      "change_id": "kb-002",
+      "version": "1",
+      "date": "2026-12-09",
+      "file": "knowledge_base/source_registry.json",
+      "summary": "Added a mock source registry.",
+      "provenance": "mock",
+      "review_status": "draft"
+    },
+    {
+      "change_id": "kb-003",
+      "version": "1",
+      "date": "2026-12-09",
+      "file": "knowledge_base/decision_rules.json",
+      "summary": "Added simulated channel-routing and escalation rules.",
+      "provenance": "mock",
+      "review_status": "draft"
+    },
+    {
+      "change_id": "kb-004",
+      "version": "1",
+      "date": "2026-12-09",
+      "file": "knowledge_base/security_guidance.json",
+      "summary": "Added simulated credential and sensitive-information safeguards.",
+      "provenance": "mock",
+      "review_status": "draft"
+    },
+    {
+      "change_id": "kb-005",
+      "version": "1",
+      "date": "2026-12-09",
+      "file": "knowledge_base/test_cases.jsonl",
+      "summary": "Added mock acceptance, clarification, negative, and security test cases.",
+      "provenance": "mock",
+      "review_status": "draft"
+    }
+  ]
+}

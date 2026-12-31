@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "TaskEntry": {
+      "additionalProperties": false,
+      "description": "One stable task ID belongs to one registered topic.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "topic": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Topic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "topic"
+      ],
+      "title": "TaskEntry",
+      "type": "object"
+    },
+    "TopicEntry": {
+      "additionalProperties": false,
+      "description": "Names and literal aliases identify a topic without supplying answer facts.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Aliases",
+          "type": "array"
+        },
+        "channel_modifier": {
+          "default": false,
+          "title": "Channel Modifier",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "aliases"
+      ],
+      "title": "TopicEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned authoring contract; all references are checked before indexing.",
+  "properties": {
+    "format_version": {
+      "default": 1,
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "files": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Files",
+      "type": "array"
+    },
+    "topics": {
+      "items": {
+        "$ref": "#/$defs/TopicEntry"
+      },
+      "minItems": 1,
+      "title": "Topics",
+      "type": "array"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/TaskEntry"
+      },
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "files",
+    "topics"
+  ],
+  "title": "KnowledgeCatalog",
+  "type": "object"
+}
