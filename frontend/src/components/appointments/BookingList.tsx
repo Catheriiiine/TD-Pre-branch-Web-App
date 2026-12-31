@@ -13,7 +13,12 @@ import type { AppointmentState } from "@/components/appointments/AppointmentForm
 export function BookingList({ booking }: { booking: AppointmentState }) {
   if (!booking.bookings.length) return null;
   return (
-    <section aria-label="Your appointments" className="mt-6 border-t border-line pt-5">
+    <section
+      id="your-appointments"
+      tabIndex={-1}
+      aria-label="Your appointments"
+      className="mt-6 scroll-mt-28 rounded-lg border-t border-line pt-5 outline-none transition-shadow"
+    >
       <h3 className="field-label">Your appointments</h3>
       <p className="-mt-1 mb-2 text-[10px] text-muted">
         Saved for this browser · up to 3 in the next 15 days

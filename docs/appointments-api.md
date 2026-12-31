@@ -67,7 +67,9 @@ Codes: `branch_not_found` (404), `session_expired` (404), `invalid_slot` (422),
    message. Cancelled bookings disappear from the view (the backend keeps the record with status `simulated_cancelled`).
    "What brings you in?" options live in `frontend/src/lib/purposes.ts` (including **Other** with a short description).
    - **My appointments badge** – `MyAppointments.tsx` sits at the top right of the sticky header on every screen,
-     showing the count and the next appointment; clicking it lists all bookings and opens the panel.
+     showing the count and the next appointment. Its dropdown lists every booking with **Change** and **Cancel**;
+     **Change** jumps to the form in change mode, and **Go to my appointments** scrolls to the list
+     (`frontend/src/lib/reveal.ts` scrolls, focuses and briefly highlights the target).
 7. **Change** – the 3-step form opens in change mode ("Changing your appointment at…"), review shows Was → New time.
 8. **Saved for this browser** – the session ID is kept in `localStorage`, so after a refresh the panel reloads the
    bookings from `GET /sessions/{id}/appointments`. After a backend restart, sessions that own saved bookings come back.

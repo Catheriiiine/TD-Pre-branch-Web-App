@@ -12,15 +12,24 @@ import type { DemoBooking } from "@/types/demo";
  * Shows how many appointments are booked and the next one; opens a list on click.
  * @param props Component props.
  * @param props.bookings Active (not cancelled) bookings.
- * @param props.onManage Opens the booking panel.
+ * @param props.onManage Opens the booking panel at the "Your appointments" list.
+ * @param props.onChange Opens the booking panel in change mode for one booking.
+ * @param props.onCancel Cancels one booking.
+ * @param props.cancellingId The booking currently being cancelled, if any.
  * @returns The header button and its dropdown.
  */
 export function MyAppointments({
   bookings,
   onManage,
+  onChange,
+  onCancel,
+  cancellingId,
 }: {
   bookings: DemoBooking[];
   onManage: () => void;
+  onChange: (id: string) => void;
+  onCancel: (id: string) => void;
+  cancellingId: string | null;
 }) {
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
@@ -55,10 +64,19 @@ export function MyAppointments({
     };
   }, [open]);
 
-  /** Close the dropdown and open the booking panel. */
+  /** Close the dropdown and jump to "Your appointments" in the booking panel. */
   const manage = () => {
     setOpen(false);
     onManage();
+  };
+
+  /**
+   * Close the dropdown and jump to the form, ready to change this booking.
+   * @param id Booking ID.
+   */
+  const change = (id: string) => {
+    setOpen(false);
+    onChange(id);
   };
 
   return (
@@ -123,6 +141,28 @@ export function MyAppointments({
                     {item.branch.name}
                   </p>
                   <p className="mt-0.5 truncate text-muted">{purposeLabel(item)}</p>
+                  <div className="mt-2 flex gap-1.5">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-7 flex-1 bg-white text-[11px]"
+                      disabled={cancellingId !== null}
+                      onClick={() => change(item.id)}
+                      aria-label={`Change ${item.branch.name} at ${item.time} on ${formatBookingDate(item.date)}`}
+                    >
+                      Change
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-7 flex-1 bg-white text-[11px]"
+                      disabled={cancellingId !== null}
+                      onClick={() => onCancel(item.id)}
+                      aria-label={`Cancel ${item.branch.name} at ${item.time} on ${formatBookingDate(item.date)}`}
+                    >
+                      {cancellingId === item.id ? "Cancelling…" : "Cancel"}
+                    </Button>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -133,7 +173,7 @@ export function MyAppointments({
           )}
           <Button className="mt-3 w-full text-xs" onClick={manage}>
             {upcoming.length ? (
-              "Change, cancel or book"
+              "Go to my appointments"
             ) : (
               <>
                 <CalendarPlus size={14} />

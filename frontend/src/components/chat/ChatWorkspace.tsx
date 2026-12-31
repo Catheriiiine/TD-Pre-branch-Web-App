@@ -10,6 +10,7 @@ import { MessageComposer } from "@/components/chat/MessageComposer";
 import { JourneyOverview } from "@/components/chat/JourneyOverview";
 import { AppointmentPanel } from "@/components/appointments/AppointmentPanel";
 import { MyAppointments } from "@/components/appointments/MyAppointments";
+import { revealWhenReady } from "@/lib/reveal";
 import { Button } from "@/components/ui/button";
 import { useConversation } from "@/hooks/useConversation";
 import { useAppointmentBooking } from "@/hooks/useAppointmentBooking";
@@ -29,10 +30,17 @@ export function ChatWorkspace() {
   };
   const reset = () => { conversation.reset(); booking.reset(); setVersion((value) => value + 1); setShowExamples(false); };
   const closePanel = () => { conversation.setPanelOpen(false); requestAnimationFrame(() => document.getElementById("chat-message")?.focus()); };
+  /** Open the panel and scroll to "Your appointments" (or the form when there are none). */
+  const goToAppointments = () => { if (booking.confirmation) booking.bookAnother(); conversation.setPanelOpen(true); revealWhenReady(booking.hasActive ? "your-appointments" : "appointment-form"); };
+  /**
+   * Open the panel in change mode for one booking and scroll to the form.
+   * @param id Booking ID.
+   */
+  const changeFromHeader = (id: string) => { booking.startChange(id); conversation.setPanelOpen(true); revealWhenReady("appointment-form"); };
   const book = () => { if (booking.hasActive) conversation.setPanelOpen(true); else void send(followUpQuestions.booking); };
 
   return <>
-    <AppHeader onReset={reset} appointments={<MyAppointments bookings={booking.bookings} onManage={() => conversation.setPanelOpen(true)} />} />
+    <AppHeader onReset={reset} appointments={<MyAppointments bookings={booking.bookings} onManage={goToAppointments} onChange={changeFromHeader} onCancel={(id) => void booking.cancel(id)} cancellingId={booking.cancellingId} />} />
     <PrototypeNotice />
     <main id="main" className="mx-auto max-w-[1320px] px-5 pb-8 pt-8 sm:px-9 sm:pt-10">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-8">

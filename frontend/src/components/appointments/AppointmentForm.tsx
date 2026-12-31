@@ -59,6 +59,9 @@ export function AppointmentForm({
 
   return (
     <form
+      id="appointment-form"
+      tabIndex={-1}
+      className="scroll-mt-28 rounded-lg outline-none transition-shadow"
       onSubmit={(event) => {
         event.preventDefault();
         // Enter on an earlier screen moves forward instead of booking.

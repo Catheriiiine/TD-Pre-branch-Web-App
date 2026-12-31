@@ -179,3 +179,39 @@ test("a booking the backend no longer has is cleaned up instead of getting stuck
   await expect(list).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^My appointments:/ })).toHaveAccessibleName(/0 booked/);
 });
+
+test("My appointments dropdown: Go to, Change and Cancel take you straight there", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Explore an appointment" }).click();
+  const panel = page.getByRole("region", { name: "Appointment booking" });
+  await page.getByLabel("Choose a branch").selectOption("maple");
+  for (const [index, time] of ["10:30", "11:30"].entries()) {
+    if (index > 0) await panel.getByRole("button", { name: "Book another appointment" }).click();
+    await panel.getByRole("button", { name: "Next: choose a time" }).click();
+    await page.getByRole("radio", { name: time }).check();
+    await panel.getByRole("button", { name: "Next: review" }).click();
+    await panel.getByRole("button", { name: "Confirm simulated booking" }).click();
+    await expect(panel.getByText("Your demo visit is planned.")).toBeVisible();
+  }
+  const badge = page.getByRole("button", { name: /^My appointments:/ });
+  const dropdown = page.getByRole("region", { name: "My appointments list" });
+
+  // "Go to my appointments" scrolls to the list and focuses it.
+  await page.mouse.wheel(0, -4000);
+  await badge.click();
+  await dropdown.getByRole("button", { name: "Go to my appointments" }).click();
+  const list = page.getByRole("region", { name: "Your appointments" });
+  await expect(list).toBeInViewport();
+  await expect(list).toBeFocused();
+
+  // "Change" opens the form in change mode.
+  await badge.click();
+  await dropdown.getByRole("button", { name: /Change Maple Square at 10:30/ }).click();
+  await expect(panel.getByText(/Changing your appointment at/)).toBeInViewport();
+
+  // "Cancel" cancels right from the header.
+  await badge.click();
+  await dropdown.getByRole("button", { name: /Cancel Maple Square at 11:30/ }).click();
+  await expect(badge).toHaveAccessibleName(/1 booked/);
+  await expect(page.getByRole("log").getByText(/at 11:30 is cancelled/)).toHaveCount(1);
+});
