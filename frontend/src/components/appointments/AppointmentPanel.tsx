@@ -9,6 +9,16 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
+/**
+ * Booking panel: a side column on desktop, a bottom sheet on phones.
+ * Shows the 3-step form (or the confirmation) plus the "Your appointments" list.
+ * @param props Component props.
+ * @param props.open Whether the panel is showing.
+ * @param props.onClose Closes the panel and returns to the conversation.
+ * @param props.booking State and actions from useAppointmentBooking.
+ * @param props.disabled Disables the form while the chat is busy.
+ * @returns The panel.
+ */
 export function AppointmentPanel({ open, onClose, booking, disabled }: { open: boolean; onClose: () => void; booking: AppointmentState; disabled: boolean }) {
   const mobile = useMediaQuery("(max-width: 1023px)");
   const body = <>{booking.confirmation ? <BookingConfirmation booking={booking.confirmation} onClose={onClose} onBookAnother={booking.bookAnother} changed={booking.lastAction === "changed"} atLimit={booking.atLimit} /> : <AppointmentForm key={booking.changing?.id ?? "new"} booking={booking} disabled={disabled} />}<BookingList booking={booking} /></>;

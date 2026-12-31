@@ -2,6 +2,9 @@ import { CalendarDays, Check, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatBookingDate } from "@/lib/dates";
 import { purposeLabel } from "@/lib/purposes";
+
+/** How many characters of the booking ID to show as the demo reference. */
+const REFERENCE_LENGTH = 8;
 import type { DemoBooking } from "@/types/demo";
 
 /**
@@ -24,6 +27,6 @@ export function BookingConfirmation({ booking, onClose, onBookAnother, changed =
     <Button className="w-full text-xs" onClick={onClose}>Back to conversation</Button>
     <Button variant="outline" className="mt-2 w-full text-xs" onClick={onBookAnother} disabled={atLimit}>Book another appointment</Button>
     {atLimit && <p className="mt-2 text-center text-[10px] text-muted">You have 3 appointments in the next 15 days. Cancel or change one to book another.</p>}
-    <p className="mt-4 text-center text-[10px] text-muted">Demo reference: {booking.id.slice(0, 8).toUpperCase()}</p>
+    <p className="mt-4 text-center text-[10px] text-muted">Demo reference: {booking.id.slice(0, REFERENCE_LENGTH).toUpperCase()}</p>
   </div>;
 }

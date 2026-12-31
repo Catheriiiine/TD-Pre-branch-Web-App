@@ -313,10 +313,25 @@ export function useAppointmentBooking(
         requestId.current = null;
         setReloadCount((count) => count + 1);
       }
+      if (
+        previous &&
+        (apiError?.code === "booking_not_found" ||
+          apiError?.code === "booking_cancelled")
+      ) {
+        // The booking being changed no longer exists: drop it and start a fresh booking.
+        setBookings((list) => list.filter((item) => item.id !== previous.id));
+        setChangingId(null);
+        setError("That appointment no longer exists. You can book a new time instead.");
+      }
       if (apiError?.code === "session_expired") {
         sessionId.current = null;
         rememberSession(null);
         requestId.current = null;
+        if (previous) {
+          setBookings([]);
+          setChangingId(null);
+          setError("Your saved appointments have expired. You can book a new time.");
+        }
       }
     } finally {
       if (currentGeneration === generation.current) {
@@ -384,8 +399,10 @@ export function useAppointmentBooking(
       }
     } catch (caught) {
       const apiError = caught instanceof AppointmentApiError ? caught : null;
-      // Already cancelled elsewhere: treat it as done. Anything else: show the error.
-      if (apiError?.code !== "already_cancelled") {
+      // Already cancelled, or the backend no longer has it (e.g. demo data was reset):
+      // treat it as gone. Anything else: show the error.
+      const gone = ["already_cancelled", "booking_not_found", "session_expired"];
+      if (!gone.includes(apiError?.code ?? "")) {
         if (currentGeneration === generation.current) {
           setCancelError(
             apiError?.message ??

@@ -155,3 +155,27 @@ test("'Other' needs a short description, and My appointments stays visible at th
   await page.keyboard.press("Escape");
   await expect(dropdown).toHaveCount(0);
 });
+
+test("a booking the backend no longer has is cleaned up instead of getting stuck", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Explore an appointment" }).click();
+  const panel = page.getByRole("region", { name: "Appointment booking" });
+  await page.getByLabel("Choose a branch").selectOption("maple");
+  await panel.getByRole("button", { name: "Next: choose a time" }).click();
+  await page.getByRole("radio", { name: "09:00" }).check();
+  await panel.getByRole("button", { name: "Next: review" }).click();
+  await panel.getByRole("button", { name: "Confirm simulated booking" }).click();
+  await expect(panel.getByText("Your demo visit is planned.")).toBeVisible();
+  // Pretend the demo data was reset on the server.
+  await page.route("**/appointments/*/cancel", (route) =>
+    route.fulfill({
+      status: 404,
+      contentType: "application/json",
+      body: JSON.stringify({ error: { code: "booking_not_found", message: "We couldn't find that appointment.", field_errors: null } }),
+    }),
+  );
+  const list = panel.getByRole("region", { name: "Your appointments" });
+  await list.getByRole("button", { name: /Cancel Maple Square at 09:00/ }).click();
+  await expect(list).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^My appointments:/ })).toHaveAccessibleName(/0 booked/);
+});
