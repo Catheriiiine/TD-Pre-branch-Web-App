@@ -4,8 +4,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.errors import installErrorHandlers
-from app.api.routes import chat, sessions
-from app.dependencies import getChatService, getSettings
+from app.api.routes import appointments, chat, sessions
+from app.dependencies import getChatService, getSettings, getStore
+from app.services.appointments import buildAppointmentService
 
 settings = getSettings()
 
@@ -34,6 +35,11 @@ def getHealth() -> dict[str, str]:
 
 app.include_router(sessions.router, prefix=API_PREFIX)
 app.include_router(chat.router, prefix=API_PREFIX)
+
+
+# Bookings share the chat's session store, so a booking is part of the conversation.
+app.state.appointments = buildAppointmentService(getStore())
+app.include_router(appointments.router)
 
 
 # Build the chat service now, so the RAG models load at startup, not on the
