@@ -1,0 +1,38 @@
+[
+  {
+    "id": "harbour",
+    "name": "Harbour Centre",
+    "display_address": "100 Sample Street, Toronto, ON",
+    "timezone": "America/Toronto",
+    "supported_purposes": [
+      "open_chequing",
+      "replace_debit",
+      "open_tfsa",
+      "general_appointment"
+    ]
+  },
+  {
+    "id": "maple",
+    "name": "Maple Square",
+    "display_address": "200 Example Avenue, Toronto, ON",
+    "timezone": "America/Toronto",
+    "supported_purposes": [
+      "open_chequing",
+      "replace_debit",
+      "open_tfsa",
+      "general_appointment"
+    ]
+  },
+  {
+    "id": "cedar",
+    "name": "Cedar Park",
+    "display_address": "300 Demo Road, Ottawa, ON",
+    "timezone": "America/Toronto",
+    "supported_purposes": [
+      "open_chequing",
+      "replace_debit",
+      "open_tfsa",
+      "general_appointment"
+    ]
+  }
+]
