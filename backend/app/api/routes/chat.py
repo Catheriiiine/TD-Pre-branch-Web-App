@@ -9,8 +9,8 @@ router = APIRouter(tags=["chat"])
 
 
 @router.post("/chat", response_model=ChatTurn)
-def postChat(
+async def postChat(
     request: ChatRequest, service: ChatService = Depends(getChatService)
 ) -> ChatTurn:
     """Send one customer message and return the assistant's turn."""
-    return service.handleMessage(request)
+    return await service.handleMessage(request)

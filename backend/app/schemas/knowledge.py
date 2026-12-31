@@ -8,7 +8,7 @@ class SourceReference(Schema):
     policy_id: str
     title: str
     excerpt: str
-    provenance: Literal["mock"] = "mock"
+    provenance: Literal["mock", "public_education"] = "mock"
 
 
 class KnowledgeRecord(Schema):

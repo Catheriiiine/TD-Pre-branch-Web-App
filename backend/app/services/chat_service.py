@@ -1,29 +1,22 @@
-"""Run one chat turn: detect the task, retrieve policies, generate, then save."""
+"""Run one chat turn: ask the answer engine, then save the turn."""
 
+from copy import deepcopy
 from typing import Literal
 from uuid import uuid4
 
 from app.repositories.memory_store import MemoryStore
 from app.schemas.chat import ChatMessage, ChatRequest, ChatTurn
-from app.services.rag.interfaces import Generator, IntentDetector, Retriever
+from app.services.engines import AnswerEngine
 
 
 class ChatService:
-    """Coordinate the conversation store and the three RAG parts for each message."""
+    """Coordinate the conversation store and the answer engine for each message."""
 
-    def __init__(
-        self,
-        store: MemoryStore,
-        detector: IntentDetector,
-        retriever: Retriever,
-        generator: Generator,
-    ):
+    def __init__(self, store: MemoryStore, engine: AnswerEngine):
         self.store = store
-        self.detector = detector
-        self.retriever = retriever
-        self.generator = generator
+        self.engine = engine
 
-    def handleMessage(self, request: ChatRequest) -> ChatTurn:
+    async def handleMessage(self, request: ChatRequest) -> ChatTurn:
         """Answer one customer message using the conversation so far."""
         session_id = str(request.session_id)
         request_id = str(request.request_id)
@@ -33,22 +26,27 @@ class ChatService:
             saved = self.store.replay(state, request_id, payload)
             if saved is not None:
                 return saved
+            context = deepcopy(state.context)
 
-            context = state.context
-            intent = self.detector.detect(request.message, context)
-            policies = self.retriever.retrieve(request.message, intent, context)
-            draft = self.generator.generate(request.message, context, intent, policies)
+        # The engine can take seconds, so the store is not locked while it works.
+        result = await self.engine.reply(request.message, context)
 
+        with self.store.lock:
+            state = self.store.getSession(session_id)
+            saved = self.store.replay(state, request_id, payload)
+            if saved is not None:
+                return saved
             user_message = self.makeMessage("user", request.message)
-            assistant_message = self.makeMessage("assistant", draft.content)
-            self.store.addTurn(state, user_message, assistant_message, intent.intent)
-
+            assistant_message = self.makeMessage("assistant", result.draft.content)
+            self.store.addTurn(state, user_message, assistant_message, result.intent)
+            if result.engine_state is not None:
+                state.context.engine_state = result.engine_state
             turn = ChatTurn(
                 session_id=session_id,
                 request_id=request_id,
                 messages=[user_message, assistant_message],
-                guidance=draft.guidance,
-                actions=draft.actions,
+                guidance=result.draft.guidance,
+                actions=result.draft.actions,
             )
             self.store.remember(state, request_id, payload, turn)
             return turn

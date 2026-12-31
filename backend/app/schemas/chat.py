@@ -26,12 +26,15 @@ class ChatMessage(Schema):
 
 
 class Guidance(Schema):
-    intent: TaskIntent
-    recommended_channel: Channel
-    reason: str
-    steps: list[str]
-    checklist: list[str]
-    sources: list[SourceReference]
+    # Every field can be empty: a checklist-only or definition-only answer
+    # still carries its sources, so the [1] markers in the reply resolve.
+    intent: TaskIntent | None = None
+    recommended_channel: Channel | None = None
+    alternative_channels: list[Channel] = []
+    reason: str = ""
+    steps: list[str] = []
+    checklist: list[str] = []
+    sources: list[SourceReference] = []
 
 
 class OpenBookingAction(Schema):

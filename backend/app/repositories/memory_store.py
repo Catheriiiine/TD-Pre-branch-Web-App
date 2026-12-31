@@ -2,6 +2,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from threading import RLock
+from typing import Any
 from uuid import uuid4
 
 from app.api.errors import DomainError
@@ -25,6 +26,8 @@ class ConversationContext:
     messages: list[ChatMessage] = field(default_factory=list)
     active_intent: TaskIntent | None = None
     booking: Booking | None = None
+    # Private state the answer engine keeps between turns (td_rag's next_context).
+    engine_state: Any = None
 
 
 @dataclass
