@@ -2,10 +2,9 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import Field
-
 from app.schemas.common import Channel, Schema, TaskIntent
 from app.schemas.knowledge import SourceReference
+from pydantic import Field
 
 
 class Session(Schema):

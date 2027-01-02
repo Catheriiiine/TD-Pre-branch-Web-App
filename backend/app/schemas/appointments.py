@@ -2,10 +2,9 @@ from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import Field
-
 from app.schemas.chat import ChatTurn
 from app.schemas.common import Schema, TaskIntent
+from pydantic import Field
 
 
 class Branch(Schema):

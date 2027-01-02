@@ -3,7 +3,15 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 Channel = Literal["online", "atm", "phone", "branch"]
-TaskIntent = Literal["open_chequing", "replace_debit", "open_tfsa", "withdraw_cash", "check_balance", "online_access", "general_appointment"]
+TaskIntent = Literal[
+    "open_chequing",
+    "replace_debit",
+    "open_tfsa",
+    "withdraw_cash",
+    "check_balance",
+    "online_access",
+    "general_appointment",
+]
 
 
 class Schema(BaseModel):
