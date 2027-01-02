@@ -1,12 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #2d632f;
-  --color-primary-hover: #244f26;
-  --color-ink: #25352c;
-  --color-muted: #707c70;
-  --color-line: #e3e8df;
-  --color-surface: #f3f6ef;
+  --color-primary: #008a00;
+  --color-primary-hover: #007a00;
+  --color-ink: #1c1c1c;
+  --color-muted: #525252;
+  --color-line: #dadada;
+  --color-surface: #f9f9f9;
+  --color-canvas: #ffffff;
+  --color-heading: #1a5336;
+  --color-link: #038203;
+  --color-highlight: #f9fcf4;
+  --color-selected: #f6faf0;
+  --color-error: #b42318;
+  --color-input-line: #8c8c8c;
+  --color-focus: #1a5336;
+  --text-support: 0.8125rem;
+  --text-support--line-height: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --color-notice: #123b2a;
   --font-sans: Arial, Helvetica, sans-serif;
 }
 
@@ -18,9 +31,9 @@
 }
 body {
   margin: 0;
-  background: #f8faf5;
+  background: var(--color-canvas);
   color: var(--color-ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 button,
@@ -37,7 +50,15 @@ button:disabled {
   cursor: not-allowed;
 }
 ::selection {
-  background: #d9e9cf;
+  background: var(--color-line);
+}
+.service-shell .lucide,
+[role="dialog"] .lucide {
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+.form-control:enabled:hover {
+  border-color: var(--color-heading);
 }
 .eyebrow {
   font-size: 9px;
@@ -46,44 +67,88 @@ button:disabled {
   line-height: 1.6;
   text-transform: uppercase;
 }
-.chat-shell {
-  height: 740px;
+.service-shell {
+  min-height: 100dvh;
+}
+
+.service-shell-active {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: max(100dvh, 36rem);
+}
+
+.conversation-workspace {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  max-width: 58rem;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 3vw, 2rem);
+}
+
+@media (min-width: 64rem) {
+  .conversation-workspace-booking {
+    max-width: 84rem;
+    grid-template-columns: minmax(0, 1fr) clamp(23rem, 32%, 27rem);
+    gap: 1.25rem;
+  }
 }
 .chat-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #d4dfce transparent;
+  scrollbar-color: var(--color-input-line) transparent;
   overscroll-behavior: contain;
 }
 .suggestion-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  border: 1px solid #dfe6d8;
-  border-radius: 999px;
-  background: #fcfdfb;
-  padding: 7px 11px;
-  font-size: 10px;
+  min-height: 44px;
+  border: 1px solid var(--color-link);
+  border-radius: 4px;
+  background: white;
+  padding: 8px 12px;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: #52624b;
+  color: var(--color-link);
   transition: background 150ms;
 }
-.suggestion-chip:hover {
-  background: #edf3e7;
-  border-color: #b5c9a7;
+@media (max-width: 39.99rem) {
+  .suggestion-chip {
+    padding: 4px 8px;
+    font-size: var(--text-support);
+    line-height: 1.25rem;
+  }
+}
+.suggestion-navigation {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.suggestion-navigation[aria-expanded="true"] {
+  background: var(--color-selected);
+  color: var(--color-heading);
+}
+.suggestion-chip:enabled:hover {
+  background: var(--color-highlight);
+  border-color: var(--color-heading);
 }
 .suggestion-chip:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 .suggestion-chip:disabled {
-  opacity: 0.45;
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-muted);
 }
 .field-label {
   display: block;
-  margin-bottom: 9px;
-  font-size: 11px;
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
   font-weight: 600;
-  color: #40513e;
+  color: var(--color-ink);
 }
 .field-label.flex {
   display: flex;
@@ -92,23 +157,23 @@ button:disabled {
   display: block;
   width: 100%;
   min-width: 0;
-  height: 43px;
-  border: 1px solid #dfe5da;
-  border-radius: 8px;
+  height: 44px;
+  border: 1px solid var(--color-input-line);
+  border-radius: 4px;
   background: #fff;
   padding: 0 10px;
-  font-size: 11px;
-  color: #40513e;
+  font-size: 1rem;
+  color: var(--color-ink);
 }
 .form-control:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 .loading-dot {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #809772;
+  background: var(--color-primary);
   animation: pulse 1s infinite ease-in-out;
 }
 @keyframes pulse {
@@ -123,16 +188,6 @@ button:disabled {
     transform: translateY(-3px);
   }
 }
-@media (max-width: 639px) {
-  .chat-shell {
-    height: auto;
-    min-height: 640px;
-  }
-  .chat-scroll {
-    height: 430px;
-    flex: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -141,4 +196,51 @@ button:disabled {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Anchor links focus the landmark so keyboard navigation continues in main. */
+#main:focus {
+  outline: none;
+}
+
+@layer base {
+  :where(a, button, input, select, summary, textarea):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
+
+.welcome-content {
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 1.5rem) clamp(1rem, 3vw, 2rem) 1.5rem;
+}
+
+.composer-input {
+  border-color: var(--color-input-line);
+}
+
+.composer-input:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-focus);
+}
+
+.composer-textarea {
+  field-sizing: content;
+  flex: 1;
+  min-width: 0;
+  max-height: 7rem;
+  overflow-y: auto;
+  resize: none;
+  background: transparent;
+  outline: none;
+}
+
+.composer-textarea::placeholder {
+  color: var(--color-muted);
+}
+
+.composer-textarea:disabled {
+  opacity: 0.6;
 }

@@ -1,9 +1,37 @@
-import { ArrowUpRight, CreditCard, Landmark, Sprout, Wallet } from "lucide-react";
-import { additionalTasks, featuredTasks, tasks } from "@/lib/demo/scenarios";
+import {
+  Banknote,
+  CalendarDays,
+  ChartNoAxesCombined,
+  ChevronRight,
+  CreditCard,
+  Landmark,
+  Monitor,
+  Phone,
+} from "lucide-react";
+import { tasks } from "@/lib/demo/scenarios";
+import type { TaskId } from "@/types/demo";
 
-const icons = [Landmark, CreditCard, Sprout, Wallet];
+const icons = {
+  chequing: Landmark,
+  debit: CreditCard,
+  tfsa: ChartNoAxesCombined,
+  cash: Banknote,
+  balance: Monitor,
+  access: Phone,
+  general: CalendarDays,
+} satisfies Record<TaskId, typeof Landmark>;
 
-/** Displays sample questions as cards or compact buttons. */
+const cardDescriptions = {
+  chequing: "Review opening steps and sample ID",
+  debit: "See what to bring to the branch",
+  tfsa: "Prepare for a TFSA appointment",
+  cash: "Review ATM withdrawal steps",
+  balance: "Find your balance in online banking",
+  access: "Prepare for a phone support call",
+  general: "Try a simulated appointment",
+} satisfies Record<TaskId, string>;
+
+/** Displays scripted questions as welcome rows or compact conversation chips. */
 export function SuggestedTasks({
   onSelect,
   disabled,
@@ -13,9 +41,12 @@ export function SuggestedTasks({
   disabled: boolean;
   compact?: boolean;
 }) {
-  if (compact)
+  if (compact) {
     return (
-      <div className="flex flex-wrap gap-2" aria-label="Example banking tasks">
+      <div
+        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+        aria-label="Example banking tasks"
+      >
         {tasks
           .filter((task) => task.id !== "general")
           .map((task) => (
@@ -30,52 +61,51 @@ export function SuggestedTasks({
           ))}
       </div>
     );
+  }
+
   return (
-    <div>
-      <div className="mb-3 flex items-center justify-between">
-        <p className="eyebrow">Start with a question</p>
-        <span className="text-[11px] text-muted">Sample scenarios</span>
-      </div>
-      <div className="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2">
-        {featuredTasks.map((task, index) => {
-          const Icon = icons[index];
+    <section
+      aria-labelledby="common-questions"
+      className="mt-5 border-t border-line pt-4"
+    >
+      <h2 id="common-questions" className="mb-2 text-lg font-medium text-heading">
+        Common questions
+      </h2>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {tasks.map((task) => {
+          const Icon = icons[task.id];
+          const title = task.id === "general" ? "Explore an appointment" : task.title;
+
           return (
-            <button
-              key={task.id}
-              onClick={() => onSelect(task.question)}
-              disabled={disabled}
-              className="group rounded-xl border border-line bg-white p-4 text-left transition-all hover:border-primary/40 hover:bg-[#f8fbf7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <Icon size={20} strokeWidth={1.6} className="text-primary" />
-                <ArrowUpRight
-                  size={15}
-                  className="text-[#a0aaa2] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+            <li key={task.id}>
+              <button
+                type="button"
+                onClick={() => onSelect(task.question)}
+                disabled={disabled}
+                aria-label={title}
+                className="flex h-full min-h-16 w-full items-center gap-3 rounded-sm border border-line bg-white px-3 py-2 text-left hover:border-primary hover:bg-highlight disabled:opacity-50"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center text-primary">
+                  <Icon size={24} aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-body font-semibold text-heading">
+                    {title}
+                  </span>
+                  <span className="mt-0.5 block text-support leading-5 text-muted">
+                    {cardDescriptions[task.id]}
+                  </span>
+                </span>
+                <ChevronRight
+                  size={18}
+                  className="shrink-0 text-primary"
+                  aria-hidden="true"
                 />
-              </div>
-              <span className="block text-[13px] font-semibold text-ink">
-                {task.title}
-              </span>
-              <span className="mt-1 block text-[11px] text-muted">
-                {task.description}
-              </span>
-            </button>
+              </button>
+            </li>
           );
         })}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
-        <span>Also explore</span>
-        {additionalTasks.map((task) => (
-          <button
-            key={task.id}
-            onClick={() => onSelect(task.question)}
-            disabled={disabled}
-            className="rounded text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary disabled:opacity-50"
-          >
-            {task.title}
-          </button>
-        ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

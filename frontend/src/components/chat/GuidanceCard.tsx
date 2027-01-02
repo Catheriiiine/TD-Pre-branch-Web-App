@@ -1,51 +1,58 @@
-import { Check, Globe2, Landmark, Phone, Wallet } from "lucide-react";
+import { Check, Monitor, Landmark, Phone, Banknote } from "lucide-react";
 import { channels } from "@/lib/demo/scenarios";
 import type { Guidance } from "@/types/demo";
 
 export const channelIcons = {
-  online: Globe2,
-  atm: Wallet,
+  online: Monitor,
+  atm: Banknote,
   phone: Phone,
   branch: Landmark,
 };
 
 /** Shows the sample steps or documents for a task. */
-export function GuidanceCard({ guidance }: { guidance: Guidance }) {
+export function GuidanceCard({
+  guidance,
+  isBookingConfirmation,
+}: {
+  guidance: Guidance;
+  isBookingConfirmation: boolean;
+}) {
   const { task, kind } = guidance;
-  const Icon = channelIcons[task.channel];
+  const branchVisit = isBookingConfirmation && kind === "documents";
+  const Icon = branchVisit ? channelIcons.branch : channelIcons[task.channel];
   return (
-    <div className="mt-4 overflow-hidden rounded-xl border border-line bg-white">
-      <div className="flex items-center gap-3 border-b border-line bg-[#f5f8f2] px-4 py-3">
-        <span className="rounded-lg bg-white p-2 text-primary">
-          <Icon size={17} />
+    <div className="mt-4 overflow-hidden rounded-sm border border-line bg-white">
+      <div className="flex items-center gap-3 border-b border-line bg-highlight px-4 py-3">
+        <span className="text-primary">
+          <Icon size={24} />
         </span>
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[1.2px] text-muted">
-            Sample recommended channel
+          <p className="text-support font-medium text-muted">
+            {branchVisit ? "Simulated branch visit" : "Sample recommended channel"}
           </p>
-          <p className="mt-0.5 text-sm font-semibold text-primary">
-            {channels[task.channel].label}
+          <p className="mt-0.5 text-lg font-medium text-heading">
+            {branchVisit ? "Branch appointment" : channels[task.channel].label}
           </p>
         </div>
       </div>
       <div className="p-4">
-        <h3 className="mb-3 text-xs font-semibold text-ink">
+        <h3 className="mb-3 text-support font-semibold text-ink">
           {kind === "documents"
             ? "Your sample preparation checklist"
             : "Your next steps"}
         </h3>
         <ol className="space-y-3">
           {(kind === "documents" ? task.checklist : task.steps).map((step, index) => (
-            <li key={step} className="flex gap-3 text-xs leading-[1.7] text-muted">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-surface text-[10px] font-semibold text-primary">
-                {kind === "documents" ? <Check size={12} /> : index + 1}
+            <li key={step} className="flex gap-3 text-body leading-relaxed text-muted">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-support font-semibold text-link">
+                {kind === "documents" ? <Check size={16} /> : index + 1}
               </span>
               <span>{step}</span>
             </li>
           ))}
         </ol>
-        <details className="mt-4 border-t border-line pt-3 text-[10px] text-muted">
-          <summary className="cursor-pointer rounded py-1 focus-visible:outline-2 focus-visible:outline-primary">
+        <details className="mt-4 border-t border-line pt-3 text-support text-muted">
+          <summary className="cursor-pointer rounded py-3 text-link underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus">
             Mock source · {task.source}
           </summary>
           <p className="mt-2 leading-5">

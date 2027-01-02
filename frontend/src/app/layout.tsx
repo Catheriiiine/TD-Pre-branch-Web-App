@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Prebranch — Your next step, made simple",
+  title: "Service Assistant | University Prototype",
   description:
     "A TD-inspired university prototype. Explore scripted banking guidance and simulated appointments. Not affiliated with TD.",
 };

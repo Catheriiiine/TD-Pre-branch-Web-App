@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cn("rounded-2xl border border-line bg-white", className)}
+      className={cn("rounded-sm border border-line bg-white", className)}
       {...props}
     />
   );
