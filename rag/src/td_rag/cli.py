@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import time
+from pathlib import Path
 
 import httpx
 from pydantic import ValidationError
@@ -24,6 +25,7 @@ from td_rag.generation.ollama import OllamaGenerator
 from td_rag.ingestion.chunker import chunkRecords
 from td_rag.ingestion.contracts import recordSchema
 from td_rag.ingestion.loader import loadKnowledgeBase
+from td_rag.ingestion.drafting import draftSources
 from td_rag.ingestion.validation import validateBundle
 from td_rag.intent import resolveIntent
 from td_rag.pipeline import RagPipeline
@@ -130,6 +132,16 @@ async def modelMetadata(settings: Settings) -> dict:
 
 async def runCommand(args: argparse.Namespace, settings: Settings) -> int:
     """Execute one command and return a process exit status."""
+    if args.command == "draft-sources":
+        print(
+            await asyncio.to_thread(
+                draftSources,
+                args.output,
+                settings.catalog_path,
+                settings.corpus_path,
+            )
+        )
+        return 0
     if args.command == "kb-schema":
         schema = (
             KnowledgeCatalog.model_json_schema()
@@ -364,6 +376,7 @@ def main() -> int:
     for name in (
         "validate-kb",
         "kb-schema",
+        "draft-sources",
         "prepare",
         "index",
         "calibrate",
@@ -376,6 +389,13 @@ def main() -> int:
         "evaluate-turns",
     ):
         command = subcommands.add_parser(name)
+        if name == "draft-sources":
+            command.add_argument(
+                "--output",
+                type=Path,
+                default=REPO_ROOT / "generated_procedures.json",
+                help="Write inactive draft records to this JSON file",
+            )
         if name != "kb-schema":
             command.add_argument(
                 "--catalog", type=str, help="Path to the knowledge catalogue"
